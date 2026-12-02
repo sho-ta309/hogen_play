@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>にほん方言マップ｜地図でめぐる日本の方言・図鑑・クイズ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <!-- デザイン用CSSと動き用JavaScriptを読み込みます -->
+    <link rel="stylesheet" href="./style.css" />
+    <script src="./script.js" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <!-- ==================== 共通ヘッダー ==================== -->
+      <header class="app-header">
+        <div class="header-inner">
+          <button type="button" id="brand-btn" class="brand-button">
+            <span class="brand-icon" aria-hidden="true">🗾</span>
+            <span class="brand-text-group">
+              <span class="brand-title">にほん方言マップ</span>
+              <span class="brand-subtitle">地図で分類・図鑑・4択クイズ</span>
+            </span>
+          </button>
+
+          <nav class="nav-tabs" aria-label="メインメニュー">
+            <button type="button" class="nav-tab is-active" data-tab="map">
+              <span>方言マップ</span>
+            </button>
+            <button type="button" class="nav-tab" data-tab="dictionary">
+              <span>方言図鑑</span>
+              <span id="header-checked-badge" class="nav-badge">0/36</span>
+            </button>
+            <button type="button" class="nav-tab" data-tab="quiz">
+              <span>4択クイズ</span>
+            </button>
+          </nav>
+        </div>
+      </header>
+
+      <main class="main-container">
+        <!-- ==================== タブ1：方言マップ ==================== -->
+        <section id="tab-map" class="map-workspace" aria-label="方言マップ画面">
+          <div class="card map-card">
+            <div class="map-card-header">
+              <div>
+                <h2 class="section-title">日本の方言区画マップ</h2>
+                <p class="section-subtitle">
+                  都道府県タイルや下の凡例をクリックすると、右側に方言の解説が表示されます
+                </p>
+              </div>
+              <button
+                type="button"
+                id="boundary-toggle-btn"
+                class="boundary-toggle is-on"
+              >
+                <span class="boundary-sample-line" aria-hidden="true"></span>
+                東西方言の境界線
+              </button>
+            </div>
+
+            <!-- 4大グループ絞り込みバー -->
+            <div
+              id="macro-filter-bar"
+              class="macro-filter-bar"
+              role="group"
+              aria-label="大分類フィルター"
+            ></div>
+
+            <!-- 大分類の説明ボックス -->
+            <div
+              id="macro-description-box"
+              class="macro-description-box"
+              hidden
+            ></div>
+
+            <!-- ホバー案内バー -->
+            <div id="map-status-bar" class="map-status-bar">
+              地図上の気になる県をクリックして、言葉の特徴を比べてみましょう
+            </div>
+
+            <!-- SVG日本地図（script.js が中身を自動描画します） -->
+            <div class="svg-map-wrapper">
+              <svg
+                id="japan-map"
+                class="japan-svg-map"
+                role="img"
+                aria-label="47都道府県別の方言区画マップ"
+              ></svg>
+            </div>
+
+            <!-- 10区画の凡例 -->
+            <div class="legend-area">
+              <div class="legend-title">方言区画（10分類）から選ぶ</div>
+              <div id="legend-grid" class="legend-grid"></div>
+            </div>
+          </div>
+
+          <!-- 右側：選択中エリアの詳細パネル -->
+          <aside
+            id="region-detail"
+            class="card detail-card"
+            aria-label="方言エリアの詳細"
+          ></aside>
+        </section>
+
+        <!-- ==================== タブ2：方言図鑑 ==================== -->
+        <section
+          id="tab-dictionary"
+          class="dictionary-page"
+          aria-label="方言図鑑画面"
+          hidden
+        >
+          <div class="card dictionary-hero">
+            <div class="dictionary-hero-top">
+              <div>
+                <h2 class="section-title">日本の方言図鑑</h2>
+                <p class="section-subtitle">
+                  全国の方言をカード形式でチェックして、自分だけの図鑑をコンプリートしよう！
+                </p>
+              </div>
+              <div class="progress-summary">
+                <span id="dict-progress-count" class="progress-count">
+                  0 / 36 語チェック済み
+                </span>
+                <span id="dict-progress-percent" class="progress-percent">0%</span>
+              </div>
+            </div>
+            <div class="progress-track" aria-hidden="true">
+              <div
+                id="dict-progress-fill"
+                class="progress-fill"
+                style="width: 0%"
+              ></div>
+            </div>
+          </div>
+
+          <!-- 検索・絞り込みツールバー -->
+          <div class="card filter-toolbar">
+            <div class="filter-group">
+              <label for="dialect-search" class="filter-label">
+                キーワード検索
+              </label>
+              <input
+                id="dialect-search"
+                type="text"
+                class="text-input"
+                placeholder="例：なまら、片付ける、北海道..."
+              />
+            </div>
+
+            <div class="filter-group">
+              <label for="region-select" class="filter-label">
+                方言区画で絞り込み
+              </label>
+              <select id="region-select" class="select-input"></select>
+            </div>
+
+            <div class="filter-group">
+              <span class="filter-label">学習ステータス</span>
+              <div
+                id="status-pills"
+                class="status-pills"
+                role="group"
+                aria-label="学習ステータス"
+              >
+                <button
+                  type="button"
+                  class="status-pill is-active"
+                  data-status="all"
+                >
+                  すべて
+                </button>
+                <button type="button" class="status-pill" data-status="checked">
+                  覚えた
+                </button>
+                <button
+                  type="button"
+                  class="status-pill"
+                  data-status="unchecked"
+                >
+                  まだ
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="result-count-bar">
+            <span>
+              表示中：<strong id="result-count-num">36</strong> 語
+            </span>
+            <button
+              type="button"
+              id="dict-reset-btn"
+              class="link-reset-btn"
+              hidden
+            >
+              条件をリセット
+            </button>
+          </div>
+
+          <div id="dictionary-grid" class="dictionary-grid"></div>
+        </section>
+
+        <!-- ==================== タブ3：4択クイズ ==================== -->
+        <section
+          id="tab-quiz"
+          class="quiz-page"
+          aria-label="4択クイズ画面"
+          hidden
+        >
+          <div id="quiz-container"></div>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>
