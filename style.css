@@ -1643,7 +1643,12 @@ textarea {
 
 /* ---------------- 方言判定・類似検索画面 ---------------- */
 
+#checker-container {
+  width: 100%;
+}
+
 .checker-inner {
+  width: 100%;
   max-width: 920px;
   margin: 0 auto;
   display: flex;

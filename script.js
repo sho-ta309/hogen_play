@@ -1793,7 +1793,9 @@ function analyzeDialectInput(rawText) {
 
   // 2. 地域特有の語尾・表現パターンが文中に含まれるかをチェック
   const matchedPatterns = [];
-  for (const pat of DIALECT_PATTERNS) {
+  const patterns =
+    typeof DIALECT_PATTERNS !== "undefined" ? DIALECT_PATTERNS : [];
+  for (const pat of patterns) {
     const patNorm = normalizeKana(pat.pattern);
     if (!patNorm) continue;
     if (inputNorm.includes(patNorm)) {
@@ -1892,8 +1894,54 @@ function analyzeDialectInput(rawText) {
   };
 }
 
+/**
+ * もし古い index.html がキャッシュされている場合でも「方言判定」画面が確実に表示されるよう、
+ * 必要な要素（タブボタンや画面セクション）が無ければ自動で補います。
+ */
+function ensureCheckerDom() {
+  const nav = document.querySelector(".nav-tabs");
+  if (nav && !nav.querySelector('[data-tab="checker"]')) {
+    const mapBtn = nav.querySelector('[data-tab="map"]');
+    const checkerBtn = document.createElement("button");
+    checkerBtn.type = "button";
+    checkerBtn.className = "nav-tab";
+    checkerBtn.dataset.tab = "checker";
+    checkerBtn.innerHTML = "<span>方言判定</span>";
+    if (mapBtn && mapBtn.nextSibling) {
+      nav.insertBefore(checkerBtn, mapBtn.nextSibling);
+    } else {
+      nav.appendChild(checkerBtn);
+    }
+  }
+
+  let section = document.getElementById("tab-checker");
+  let container = document.getElementById("checker-container");
+  if (!section || !container) {
+    const main = document.querySelector("main.main-container");
+    if (main && !section) {
+      section = document.createElement("section");
+      section.id = "tab-checker";
+      section.className = "page-section checker-page-wrap";
+      section.setAttribute("aria-label", "方言判定・類似検索画面");
+      section.hidden = state.activeTab !== "checker";
+      section.innerHTML = `
+        <div class="page-topbar">
+          <button type="button" class="back-home-btn" data-go-home>← ホームへ戻る</button>
+          <span class="page-topbar-title">入力した言葉から「どこの方言か・何に似ているか」を検索</span>
+        </div>
+        <div id="checker-container"></div>
+      `;
+      main.appendChild(section);
+      container = document.getElementById("checker-container");
+    }
+  }
+  return container;
+}
+
 function renderChecker() {
-  const container = document.getElementById("checker-container");
+  const container =
+    document.getElementById("checker-container") || ensureCheckerDom();
+  if (!container) return;
   const sampleWords = [
     "なまら",
     "めんごい",
@@ -2154,6 +2202,9 @@ function renderChecker() {
    ============================================================ */
 
 function setupEvents() {
+  // もし古いHTMLから起動されても「方言判定」の枠を用意しておく
+  ensureCheckerDom();
+
   // ヘッダーナビゲーション
   document
     .getElementById("brand-btn")
@@ -2186,54 +2237,57 @@ function setupEvents() {
   });
 
   // 方言判定・類似検索画面のイベント
-  const checkerContainer = document.getElementById("checker-container");
-  checkerContainer.addEventListener("submit", (e) => {
-    if (e.target.id !== "checker-form") return;
-    e.preventDefault();
-    const input = document.getElementById("checker-query-input");
-    state.checkerQuery = input ? input.value.trim() : "";
-    renderChecker();
-  });
-
-  checkerContainer.addEventListener("click", (e) => {
-    const sampleBtn = e.target.closest("[data-sample-query]");
-    if (sampleBtn) {
-      state.checkerQuery = sampleBtn.dataset.sampleQuery;
+  const checkerContainer =
+    document.getElementById("checker-container") || ensureCheckerDom();
+  if (checkerContainer) {
+    checkerContainer.addEventListener("submit", (e) => {
+      if (e.target.id !== "checker-form") return;
+      e.preventDefault();
+      const input = document.getElementById("checker-query-input");
+      state.checkerQuery = input ? input.value.trim() : "";
       renderChecker();
-      return;
-    }
+    });
 
-    const openMapBtn = e.target.closest("[data-open-map-region]");
-    if (openMapBtn) {
-      state.selectedRegionId = openMapBtn.dataset.openMapRegion;
-      const prefName = openMapBtn.dataset.openMapPref;
-      state.selectedPrefecture = prefName || null;
-      state.detailScopeMode = prefName ? "pref" : "region";
-      state.detailSubTab = "words";
-      switchTab("map");
-      return;
-    }
+    checkerContainer.addEventListener("click", (e) => {
+      const sampleBtn = e.target.closest("[data-sample-query]");
+      if (sampleBtn) {
+        state.checkerQuery = sampleBtn.dataset.sampleQuery;
+        renderChecker();
+        return;
+      }
 
-    const addBtn = e.target.closest("[data-checker-add]");
-    if (addBtn) {
-      state.checkerPrefillForAdd = addBtn.dataset.checkerAdd;
-      state.manageSubTab = "manual";
-      state.manageMessage = null;
-      switchTab("manage");
-      return;
-    }
+      const openMapBtn = e.target.closest("[data-open-map-region]");
+      if (openMapBtn) {
+        state.selectedRegionId = openMapBtn.dataset.openMapRegion;
+        const prefName = openMapBtn.dataset.openMapPref;
+        state.selectedPrefecture = prefName || null;
+        state.detailScopeMode = prefName ? "pref" : "region";
+        state.detailSubTab = "words";
+        switchTab("map");
+        return;
+      }
 
-    const speakBtn = e.target.closest("[data-speak]");
-    if (speakBtn) {
-      speakJapanese(speakBtn.dataset.speak);
-      return;
-    }
+      const addBtn = e.target.closest("[data-checker-add]");
+      if (addBtn) {
+        state.checkerPrefillForAdd = addBtn.dataset.checkerAdd;
+        state.manageSubTab = "manual";
+        state.manageMessage = null;
+        switchTab("manage");
+        return;
+      }
 
-    const checkBtn = e.target.closest("[data-check-word]");
-    if (checkBtn) {
-      toggleWordChecked(checkBtn.dataset.checkWord);
-    }
-  });
+      const speakBtn = e.target.closest("[data-speak]");
+      if (speakBtn) {
+        speakJapanese(speakBtn.dataset.speak);
+        return;
+      }
+
+      const checkBtn = e.target.closest("[data-check-word]");
+      if (checkBtn) {
+        toggleWordChecked(checkBtn.dataset.checkWord);
+      }
+    });
+  }
 
   // マップ画面：東西境界線・大分類フィルター
   document
@@ -2714,8 +2768,8 @@ function setupEvents() {
   });
 }
 
-// アプリ起動
-document.addEventListener("DOMContentLoaded", () => {
+// アプリ起動（HTMLの読み込み完了状態に合わせて確実に実行）
+function initApp() {
   pickRandomPickupWord();
   setupEvents();
 
@@ -2725,4 +2779,10 @@ document.addEventListener("DOMContentLoaded", () => {
   if (state.autoSync && state.syncUrl) {
     syncFromExternalUrl(true);
   }
-});
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", initApp);
+} else {
+  initApp();
+}
