@@ -488,3 +488,92 @@ const DEFAULT_DIALECT_WORDS = [
   { id: "p47-3", word: "めんそーれ", reading: "めんそーれ", meaning: "いらっしゃいませ・ようこそ", regionId: "ryukyu", prefecture: "沖縄県", category: "greeting", synonymGroup: "welcome", example: "めんそーれ！ゆっくりくつろいでくださいね。", exampleMeaning: "ようこそいらっしゃいました！ゆっくりくつろいでくださいね。", note: "沖縄の空港や商店などで歓迎の言葉として広く掲げられている温かみのある表現です。" },
   { id: "p47-4", word: "にふぇーでーびる", reading: "にふぇーでーびる", meaning: "ありがとうございます（感謝）", regionId: "ryukyu", prefecture: "沖縄県", category: "greeting", synonymGroup: "thank_you", example: "いつも親切にしてくれて、にふぇーでーびる。", exampleMeaning: "いつも親切にしてくれて、ありがとうございます。", note: "「にふぇー（感謝）」＋「でーびる（〜でございます）」からなる沖縄本島の丁寧な感謝の挨拶です。" },
 ];
+
+/**
+ * 方言判定・類似検索用の「地域ごとの語尾・特徴表現パターン」
+ * 入力された文章やフレーズの中に、これらの語尾や特徴表現が含まれているかを調べます。
+ */
+const DIALECT_PATTERNS = [
+  // 北海道
+  { pattern: "っしょ", regionId: "hokkaido", label: "〜っしょ", note: "北海道でよく使われる確認・推量の語尾（〜でしょう）" },
+  { pattern: "さる", regionId: "hokkaido", label: "〜さる", note: "北海道独特の「つい〜してしまう」を表す自発の助動詞" },
+  { pattern: "なまら", regionId: "hokkaido", label: "なまら", note: "北海道で「とても・すごく」を意味する強調表現" },
+  { pattern: "したっけ", regionId: "hokkaido", label: "したっけ", note: "北海道で「そうしたら・それでは」を意味する接続詞" },
+
+  // 東北
+  { pattern: "だべ", regionId: "tohoku", label: "〜だべ", note: "東北や北関東で広く使われる推量・確認の語尾" },
+  { pattern: "っちゃ", regionId: "tohoku", label: "〜っちゃ", note: "宮城（仙台弁）や東北で使われる強調・同意の語尾" },
+  { pattern: "けろ", regionId: "tohoku", label: "〜けろ", note: "東北で「〜してください・〜して」を表す丁寧・親しみの表現" },
+  { pattern: "んだ", regionId: "tohoku", label: "んだ〜", note: "東北で「そうだ・その通り」を意味する相づち・接続" },
+  { pattern: "めんこ", regionId: "tohoku", label: "めんこ〜", note: "東北〜北海道で「かわいい」を表す語幹" },
+
+  // 関東
+  { pattern: "だっぺ", regionId: "kanto", label: "〜だっぺ", note: "茨城・栃木・千葉など関東でよく使われる語尾" },
+  { pattern: "じゃん", regionId: "kanto", label: "〜じゃん", note: "神奈川・東海から広まった同意を求める語尾" },
+  { pattern: "べらぼう", regionId: "kanto", label: "べらぼう", note: "東京の下町（江戸言葉）の強い強調表現" },
+  { pattern: "おっか", regionId: "kanto", label: "おっか〜", note: "東京・関東圏で使われる「おっかない（怖い）」などの語幹" },
+
+  // 北陸
+  { pattern: "まいけ", regionId: "hokuriku", label: "〜まいけ", note: "富山・石川など北陸で「〜しませんか」を表す勧誘表現" },
+  { pattern: "きときと", regionId: "hokuriku", label: "きときと", note: "富山・北陸で「新鮮な・生き生きした」を表す表現" },
+  { pattern: "きのどく", regionId: "hokuriku", label: "きのどく〜", note: "北陸で「ありがとう・すみません」を表す感謝表現" },
+  { pattern: "あんやと", regionId: "hokuriku", label: "あんやと", note: "石川（金沢弁）で「ありがとう」を意味する挨拶" },
+
+  // 東海・東山
+  { pattern: "ずら", regionId: "tokai_tosan", label: "〜ずら", note: "山梨・長野・静岡で使われる「〜だろう」の語尾" },
+  { pattern: "だら", regionId: "tokai_tosan", label: "〜だら", note: "静岡・三河などで使われる「〜でしょ」の語尾" },
+  { pattern: "だに", regionId: "tokai_tosan", label: "〜だに", note: "長野・静岡・愛知などで使われる「〜だよ」の語尾" },
+  { pattern: "だがや", regionId: "tokai_tosan", label: "〜だがや", note: "愛知（名古屋弁）で使われる「〜だよ」の強調語尾" },
+  { pattern: "みゃあ", regionId: "tokai_tosan", label: "〜みゃあ", note: "名古屋弁などで「〜しよう／〜だろう」を表す語尾" },
+  { pattern: "でら", regionId: "tokai_tosan", label: "でら〜", note: "愛知・名古屋で「とても・すごく」を意味する強調表現" },
+
+  // 近畿（関西）
+  { pattern: "やねん", regionId: "kansai", label: "〜やねん", note: "大阪・関西圏を代表する断定・説明の語尾" },
+  { pattern: "へん", regionId: "kansai", label: "〜へん", note: "関西圏で「〜しない」を表す否定表現" },
+  { pattern: "やん", regionId: "kansai", label: "〜やん", note: "関西圏で「〜じゃないか」を表す親しみの語尾" },
+  { pattern: "さかい", regionId: "kansai", label: "〜さかい", note: "京都・大阪・奈良など関西の伝統的な理由の接続詞（〜だから）" },
+  { pattern: "めっちゃ", regionId: "kansai", label: "めっちゃ", note: "関西から全国に広まった「とても」を表す強調語" },
+  { pattern: "おおきに", regionId: "kansai", label: "おおきに", note: "京都・大阪で使われる感謝の挨拶（ありがとう）" },
+  { pattern: "せや", regionId: "kansai", label: "せや〜", note: "関西で「そうだよ（せやねん・せやな）」を表す相づち" },
+  { pattern: "ほな", regionId: "kansai", label: "ほな", note: "関西で「それでは・じゃあ」を意味する接続詞" },
+  { pattern: "しとう", regionId: "kansai", label: "〜しとう", note: "兵庫（神戸弁）などで「〜している」を表す表現" },
+  { pattern: "あかん", regionId: "kansai", label: "あかん", note: "関西圏で「ダメだ・いけない」を意味する表現" },
+
+  // 中国
+  { pattern: "じゃけぇ", regionId: "chugoku", label: "〜じゃけぇ", note: "広島・山口など山陽地方を代表する理由の語尾（〜だから）" },
+  { pattern: "じゃけん", regionId: "chugoku", label: "〜じゃけん", note: "広島・岡山・愛媛などで使われる理由の語尾" },
+  { pattern: "ぶち", regionId: "chugoku", label: "ぶち", note: "山口・広島で「とても・すごく」を意味する強調表現" },
+  { pattern: "ぼっけぇ", regionId: "chugoku", label: "ぼっけぇ", note: "岡山で「すごく・ものすごく」を意味する強調表現" },
+  { pattern: "ちょる", regionId: "chugoku", label: "〜ちょる", note: "山口・中国地方で使われる進行・状態の表現（〜している）" },
+  { pattern: "だんだん", regionId: "chugoku", label: "だんだん", note: "島根（出雲地方）で使われる感謝の挨拶（ありがとう）" },
+
+  // 四国
+  { pattern: "やき", regionId: "shikoku", label: "〜やき", note: "高知（土佐弁）で「〜だから」を表す理由の語尾" },
+  { pattern: "ぜよ", regionId: "shikoku", label: "〜ぜよ", note: "高知（土佐弁）を代表する断定・念押しの語尾" },
+  { pattern: "よる", regionId: "shikoku", label: "〜よる", note: "四国・中国地方で「今〜している最中」を表す進行形" },
+  { pattern: "でないで", regionId: "shikoku", label: "〜でないで", note: "徳島（阿波弁）で「〜じゃないか」を表す特徴的な語尾" },
+  { pattern: "こじゃんと", regionId: "shikoku", label: "こじゃんと", note: "高知（土佐弁）で「思いっきり・たっぷりと」を表す副詞" },
+  { pattern: "けん", regionId: "shikoku", label: "〜けん", note: "四国・九州・中国地方で広く使われる理由の語尾（〜だから）" },
+
+  // 九州
+  { pattern: "ばい", regionId: "kyushu", label: "〜ばい", note: "福岡・長崎・熊本など九州全域で親しまれる断定・念押しの語尾" },
+  { pattern: "たい", regionId: "kyushu", label: "〜たい", note: "九州全域で使われる「〜だよ・〜なんだ」を表す語尾" },
+  { pattern: "とっと", regionId: "kyushu", label: "〜とっと", note: "福岡・佐賀などで「〜しているの？」を表す表現" },
+  { pattern: "うまか", regionId: "kyushu", label: "うまか", note: "九州のカ語尾（美味しい）を使った表現" },
+  { pattern: "よか", regionId: "kyushu", label: "よか〜", note: "九州全域で「良い・構わない」を意味するカ語尾" },
+  { pattern: "ばり", regionId: "kyushu", label: "ばり", note: "福岡（博多弁）で「とても・すごく」を意味する強調語" },
+  { pattern: "てげ", regionId: "kyushu", label: "てげ", note: "宮崎で「とても・すごく」を意味する強調語" },
+  { pattern: "わっぜ", regionId: "kyushu", label: "わっぜ", note: "鹿児島（薩摩弁）で「ものすごく」を意味する強調語" },
+  { pattern: "どげん", regionId: "kyushu", label: "どげん", note: "九州で「どのように・どう」を意味する疑問詞" },
+  { pattern: "がばい", regionId: "kyushu", label: "がばい", note: "佐賀で「とても・すごく」を意味する強調表現" },
+  { pattern: "しんけん", regionId: "kyushu", label: "しんけん", note: "大分で「とても・本気で」を意味する強調表現" },
+
+  // 琉球・沖縄
+  { pattern: "やさ", regionId: "ryukyu", label: "〜やさ", note: "沖縄で「〜だね・〜だよ」を表す柔らかい語尾" },
+  { pattern: "びーん", regionId: "ryukyu", label: "〜びーん", note: "沖縄の丁寧な語尾（〜でございます）" },
+  { pattern: "ちゅら", regionId: "ryukyu", label: "ちゅら", note: "沖縄で「美しい・清らかな」を意味する言葉" },
+  { pattern: "めんそーれ", regionId: "ryukyu", label: "めんそーれ", note: "沖縄で「いらっしゃいませ・ようこそ」を意味する挨拶" },
+  { pattern: "はいさい", regionId: "ryukyu", label: "はいさい", note: "沖縄で男性が使う親しい挨拶（こんにちは・やあ）" },
+  { pattern: "なんくる", regionId: "ryukyu", label: "なんくる〜", note: "沖縄で「なんとかなる（なんくるないさ）」の表現" },
+  { pattern: "にふぇー", regionId: "ryukyu", label: "にふぇー〜", note: "沖縄本島で「ありがとう（にふぇーでーびる）」の挨拶" },
+];

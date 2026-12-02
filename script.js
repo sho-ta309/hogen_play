@@ -74,12 +74,14 @@ function saveStringStorage(key, value) {
    2. アプリ全体の状態（State）
    ============================================================ */
 
-const VALID_TABS = ["home", "map", "dictionary", "quiz", "manage"];
+const VALID_TABS = ["home", "map", "checker", "dictionary", "quiz", "manage"];
 const DICT_PAGE_SIZE = 24;
 
 const state = {
   activeTab: "home",
   pickupWordId: DEFAULT_DIALECT_WORDS[0].id,
+  checkerQuery: "",
+  checkerPrefillForAdd: "",
 
   // マップ画面の状態
   selectedRegionId: "kansai",
@@ -193,6 +195,7 @@ function toggleWordChecked(wordId) {
   renderHeader();
   if (state.activeTab === "home") renderHome();
   if (state.activeTab === "map") renderRegionDetail();
+  if (state.activeTab === "checker") renderChecker();
   if (state.activeTab === "dictionary") renderDictionary();
   if (state.activeTab === "quiz") renderQuiz();
 }
@@ -229,7 +232,8 @@ function switchTab(tabName, updateHash = true) {
   else if (targetTab === "map") {
     renderMap();
     renderRegionDetail();
-  } else if (targetTab === "dictionary") renderDictionary();
+  } else if (targetTab === "checker") renderChecker();
+  else if (targetTab === "dictionary") renderDictionary();
   else if (targetTab === "quiz") renderQuiz();
   else if (targetTab === "manage") renderManage();
 
@@ -298,7 +302,7 @@ function renderHome() {
       </div>
     </div>
 
-    <!-- 3つのメイン機能ランチャー -->
+    <!-- 4つのメイン機能ランチャー（2×2グリッド） -->
     <div class="home-menu-grid">
       <article class="card home-menu-card">
         <div class="home-menu-icon" aria-hidden="true">🗺️</div>
@@ -308,6 +312,17 @@ function renderHome() {
         </p>
         <button type="button" class="btn-primary home-menu-btn" data-nav="map">
           マップを開く →
+        </button>
+      </article>
+
+      <article class="card home-menu-card is-checker">
+        <div class="home-menu-icon" aria-hidden="true">🔍</div>
+        <h2 class="home-menu-title">方言判定・類似検索</h2>
+        <p class="home-menu-desc">
+          気になる言葉やセリフを入力すると「どこの方言か」「どこの方言と似ているか」を自動で分析して表示します。
+        </p>
+        <button type="button" class="btn-primary home-menu-btn" data-nav="checker">
+          言葉を調べる →
         </button>
       </article>
 
@@ -1415,7 +1430,7 @@ function renderManage() {
       <form id="manual-add-form" class="manage-form-grid">
         <div class="filter-group">
           <label for="add-word" class="filter-label">方言（必須）</label>
-          <input id="add-word" type="text" class="text-input" placeholder="例：めっちゃ" required />
+          <input id="add-word" type="text" class="text-input" value="${escapeHtml(state.checkerPrefillForAdd)}" placeholder="例：めっちゃ" required />
         </div>
         <div class="filter-group">
           <label for="add-reading" class="filter-label">読み（ひらがな）</label>
@@ -1586,6 +1601,555 @@ function renderManage() {
 }
 
 /* ============================================================
+   8.5 方言判定・類似検索（どこの方言？何に似ている？）
+   ============================================================ */
+
+/**
+ * カタカナをひらがなに統一し、記号や空白を取り除く前処理関数です。
+ * 例：「ナマら！」→「なまら」
+ */
+function normalizeKana(text) {
+  return String(text || "")
+    .trim()
+    .replace(/[\u30a1-\u30f6]/g, (ch) =>
+      String.fromCharCode(ch.charCodeAt(0) - 0x60)
+    )
+    .replace(/[〜～・、。！？「」『』()（）\s]/g, "")
+    .toLowerCase();
+}
+
+/**
+ * 濁点・半濁点・小文字・伸ばし棒をゆるく統一した「音の比較用文字列」を作ります。
+ * 例：「めんごい」→「めんこい」、「おっかねえ」→「おつかねえ」
+ * これにより、地域ごとの発音や表記の揺れがあっても似ている言葉を見つけられます。
+ */
+function toFuzzyKana(text) {
+  const dakutenMap = {
+    が: "か", ぎ: "き", ぐ: "く", げ: "け", ご: "こ",
+    ざ: "さ", じ: "し", ず: "す", ぜ: "せ", ぞ: "そ",
+    だ: "た", ぢ: "ち", づ: "つ", で: "て", ど: "と",
+    ば: "は", び: "ひ", ぶ: "ふ", べ: "へ", ぼ: "ほ",
+    ぱ: "は", ぴ: "ひ", ぷ: "ふ", ぺ: "へ", ぽ: "ほ",
+    ゔ: "う",
+    ぁ: "あ", ぃ: "い", ぅ: "う", ぇ: "え", ぉ: "お",
+    ゃ: "や", ゅ: "ゆ", ょ: "よ", っ: "つ", ゎ: "わ",
+  };
+  return normalizeKana(text)
+    .replace(/ー/g, "")
+    .split("")
+    .map((ch) => dakutenMap[ch] || ch)
+    .join("");
+}
+
+/**
+ * 2つの文字列が何文字違いかを計算します（レーベンシュタイン距離）。
+ */
+function levenshteinDistance(a, b) {
+  if (a === b) return 0;
+  if (a.length === 0) return b.length;
+  if (b.length === 0) return a.length;
+
+  const dp = Array.from({ length: a.length + 1 }, () =>
+    new Array(b.length + 1).fill(0)
+  );
+  for (let i = 0; i <= a.length; i += 1) dp[i][0] = i;
+  for (let j = 0; j <= b.length; j += 1) dp[0][j] = j;
+
+  for (let i = 1; i <= a.length; i += 1) {
+    for (let j = 1; j <= b.length; j += 1) {
+      const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+      dp[i][j] = Math.min(
+        dp[i - 1][j] + 1,      // 削除
+        dp[i][j - 1] + 1,      // 挿入
+        dp[i - 1][j - 1] + cost // 置換
+      );
+    }
+  }
+  return dp[a.length][b.length];
+}
+
+/**
+ * 2文字ずつのペア（バイグラム）がどれくらい共通しているかを 0〜1 で返します。
+ */
+function bigramSimilarity(a, b) {
+  if (a.length < 2 || b.length < 2) return a === b ? 1 : 0;
+  const setA = new Set();
+  const setB = new Set();
+  for (let i = 0; i < a.length - 1; i += 1) setA.add(a.slice(i, i + 2));
+  for (let i = 0; i < b.length - 1; i += 1) setB.add(b.slice(i, i + 2));
+  let overlap = 0;
+  for (const bg of setA) {
+    if (setB.has(bg)) overlap += 1;
+  }
+  return (2 * overlap) / (setA.size + setB.size);
+}
+
+/**
+ * 入力された言葉と1つの登録方言との「類似度（0〜100%）」と一致理由を計算します。
+ */
+function computeWordSimilarity(inputNorm, inputFuzzy, wordItem) {
+  const candidates = [
+    { norm: normalizeKana(wordItem.word), fuzzy: toFuzzyKana(wordItem.word) },
+    { norm: normalizeKana(wordItem.reading), fuzzy: toFuzzyKana(wordItem.reading) },
+  ];
+
+  let best = null;
+  for (const target of candidates) {
+    if (!target.norm) continue;
+
+    let result = null;
+    if (inputNorm === target.norm) {
+      result = { score: 100, reason: "完全一致" };
+    } else if (inputFuzzy === target.fuzzy) {
+      result = { score: 94, reason: "発音・濁音違いでほぼ一致" };
+    } else if (
+      inputNorm.length >= 2 &&
+      target.norm.length >= 2 &&
+      (inputNorm.includes(target.norm) || target.norm.includes(inputNorm))
+    ) {
+      const ratio =
+        Math.min(inputNorm.length, target.norm.length) /
+        Math.max(inputNorm.length, target.norm.length);
+      const score = Math.round(80 + ratio * 14);
+      const reason =
+        inputNorm.length > target.norm.length ? "文中に含まれる方言" : "一部一致";
+      result = { score, reason };
+    } else if (
+      inputFuzzy.length >= 2 &&
+      target.fuzzy.length >= 2 &&
+      (inputFuzzy.includes(target.fuzzy) || target.fuzzy.includes(inputFuzzy))
+    ) {
+      const ratio =
+        Math.min(inputFuzzy.length, target.fuzzy.length) /
+        Math.max(inputFuzzy.length, target.fuzzy.length);
+      const score = Math.round(76 + ratio * 14);
+      result = { score, reason: "発音の一部が一致" };
+    } else {
+      const maxNorm = Math.max(inputNorm.length, target.norm.length);
+      const maxFuzzy = Math.max(inputFuzzy.length, target.fuzzy.length);
+      const levNorm = 1 - levenshteinDistance(inputNorm, target.norm) / maxNorm;
+      const levFuzzy =
+        1 - levenshteinDistance(inputFuzzy, target.fuzzy) / maxFuzzy;
+      const bi = bigramSimilarity(inputFuzzy, target.fuzzy);
+      let sharedPrefix = 0;
+      const minLen = Math.min(inputFuzzy.length, target.fuzzy.length);
+      while (
+        sharedPrefix < minLen &&
+        inputFuzzy[sharedPrefix] === target.fuzzy[sharedPrefix]
+      ) {
+        sharedPrefix += 1;
+      }
+      const prefixBonus =
+        sharedPrefix >= 3 && Math.abs(inputFuzzy.length - target.fuzzy.length) <= 1
+          ? 8
+          : 0;
+      const score = Math.min(
+        92,
+        Math.round(
+          Math.max(levNorm * 100, levFuzzy * 95) * 0.65 +
+            bi * 100 * 0.35 +
+            prefixBonus
+        )
+      );
+      if (score >= 42) {
+        result = { score, reason: "音・表記が似ている" };
+      }
+    }
+
+    if (result && (!best || result.score > best.score)) {
+      best = result;
+    }
+  }
+  return best;
+}
+
+/**
+ * 入力テキストを総合分析し、
+ * 「どこの方言か」「どこの方言と似ているか」「同じ意味の全国方言」を返します。
+ */
+function analyzeDialectInput(rawText) {
+  const query = String(rawText || "").trim();
+  const inputNorm = normalizeKana(query);
+  const inputFuzzy = toFuzzyKana(query);
+  const allWords = getAllWords();
+
+  if (!inputNorm) {
+    return null;
+  }
+
+  // 1. 登録方言（145語＋追加語）との類似度を計算
+  const similarWords = [];
+  for (const item of allWords) {
+    const match = computeWordSimilarity(inputNorm, inputFuzzy, item);
+    if (match) {
+      similarWords.push({
+        item,
+        score: match.score,
+        reason: match.reason,
+      });
+    }
+  }
+  similarWords.sort((a, b) => b.score - a.score);
+
+  // 2. 地域特有の語尾・表現パターンが文中に含まれるかをチェック
+  const matchedPatterns = [];
+  for (const pat of DIALECT_PATTERNS) {
+    const patNorm = normalizeKana(pat.pattern);
+    if (!patNorm) continue;
+    if (inputNorm.includes(patNorm)) {
+      const endsWithPattern = inputNorm.endsWith(patNorm);
+      matchedPatterns.push({
+        ...pat,
+        endsWithPattern,
+        weight: 34 + patNorm.length * 7 + (endsWithPattern ? 18 : 0),
+      });
+    }
+  }
+  matchedPatterns.sort((a, b) => b.weight - a.weight);
+
+  // 3. 標準語の意味で検索された場合（例：「ありがとう」「疲れた」）の一覧
+  const meaningMatches =
+    query.length >= 2
+      ? allWords.filter((item) => {
+          const mNorm = normalizeKana(item.meaning);
+          return (
+            item.meaning.includes(query) ||
+            (inputNorm.length >= 2 && mNorm.includes(inputNorm))
+          );
+        })
+      : [];
+
+  // 4. 10個の方言区画ごとの総合スコアを集計
+  const regionScores = {};
+  const regionReasons = {};
+  for (const r of DIALECT_REGIONS) {
+    regionScores[r.id] = 0;
+    regionReasons[r.id] = [];
+  }
+
+  for (const sw of similarWords.slice(0, 12)) {
+    const boost = sw.score >= 90 ? 1.8 : sw.score >= 75 ? 1.25 : 0.7;
+    const pts = Math.max(5, (sw.score - 35) * boost);
+    regionScores[sw.item.regionId] += pts;
+    if (regionReasons[sw.item.regionId].length < 2) {
+      regionReasons[sw.item.regionId].push(
+        `「${sw.item.word}」(${sw.score}%)`
+      );
+    }
+  }
+
+  for (const mp of matchedPatterns) {
+    regionScores[mp.regionId] += mp.weight;
+    if (regionReasons[mp.regionId].length < 3) {
+      regionReasons[mp.regionId].push(`表現 ${mp.label}`);
+    }
+  }
+
+  const rankedRegions = DIALECT_REGIONS.map((region) => ({
+    region,
+    rawScore: regionScores[region.id],
+    reasons: regionReasons[region.id],
+  }))
+    .filter((r) => r.rawScore > 0)
+    .sort((a, b) => b.rawScore - a.rawScore);
+
+  const totalRaw = rankedRegions.reduce((sum, r) => sum + r.rawScore, 0);
+  const topRaw = rankedRegions[0]?.rawScore || 1;
+  const regionRanking = rankedRegions.slice(0, 5).map((entry) => {
+    const sharePct =
+      totalRaw > 0 ? Math.round((entry.rawScore / totalRaw) * 100) : 0;
+    const relPct = Math.round((entry.rawScore / topRaw) * 100);
+    return {
+      ...entry,
+      percent: Math.min(99, Math.round(sharePct * 0.65 + relPct * 0.35)),
+    };
+  });
+
+  // 総合判定メッセージの作成
+  const topEntry = regionRanking[0] || null;
+  const bestWord = similarWords[0] || null;
+  let confidenceLabel = "判定候補";
+  if (bestWord && bestWord.score >= 94) {
+    confidenceLabel = "可能性：高い（図鑑データと一致）";
+  } else if (
+    (bestWord && bestWord.score >= 76) ||
+    matchedPatterns.length > 0
+  ) {
+    confidenceLabel = "可能性：中〜高（語尾・音の特徴が一致）";
+  } else if (topEntry) {
+    confidenceLabel = "参考候補（表記・音が似ている地域）";
+  }
+
+  return {
+    query,
+    similarWords: similarWords.slice(0, 9),
+    matchedPatterns: matchedPatterns.slice(0, 6),
+    meaningMatches: meaningMatches.slice(0, 12),
+    regionRanking,
+    topRegion: topEntry,
+    bestWord,
+    confidenceLabel,
+  };
+}
+
+function renderChecker() {
+  const container = document.getElementById("checker-container");
+  const sampleWords = [
+    "なまら",
+    "めんごい",
+    "雨が降りよるけん",
+    "おっかねえ",
+    "ばりうまかばい",
+    "ありがとう",
+  ];
+  const analysis = state.checkerQuery
+    ? analyzeDialectInput(state.checkerQuery)
+    : null;
+  const canSpeak = isSpeechSupported();
+
+  let resultHtml = "";
+
+  if (!analysis) {
+    resultHtml = `
+      <div class="card checker-section-card empty-state">
+        <p>調べたい方言やフレーズ、または標準語を入力してみてください。</p>
+        <p class="empty-sub">
+          単語だけでなく「雨が降りよるけん」「めっちゃ寒いやん」のような文章や、
+          「めんごい」のように少し音が違う言葉でも、どこの方言と似ているかを判定します。
+        </p>
+      </div>
+    `;
+  } else {
+    const top = analysis.topRegion;
+
+    // 1. 総合判定カード（どこの方言か・どこの方言と似ているか）
+    const verdictHtml = top
+      ? `
+        <div class="card checker-verdict-card" style="border-left-color:${top.region.activeColor}">
+          <div class="verdict-top-row">
+            <div>
+              <span class="verdict-confidence">${escapeHtml(analysis.confidenceLabel)}</span>
+              <h3 class="verdict-region-title">
+                「${escapeHtml(analysis.query)}」は
+                <span style="color:${top.region.activeColor}">${escapeHtml(top.region.name)}</span>
+                ${analysis.bestWord && analysis.bestWord.score >= 94 ? "の方言です" : "の特徴とよく似ています"}
+              </h3>
+              <p class="verdict-reason">
+                ${
+                  analysis.bestWord && analysis.bestWord.score >= 76
+                    ? `もっとも近い方言：<strong>${escapeHtml(analysis.bestWord.item.word)}</strong>（${escapeHtml(analysis.bestWord.item.prefecture)}／意味：${escapeHtml(analysis.bestWord.item.meaning)}）`
+                    : top.reasons.length > 0
+                    ? `一致・類似の根拠：${escapeHtml(top.reasons.join("、"))}`
+                    : "語感や文字の並びからこの地域が候補に挙がりました。"
+                }
+              </p>
+            </div>
+            <button type="button" class="btn-primary" style="flex:0 0 auto;min-width:190px;"
+              data-open-map-region="${top.region.id}"
+              data-open-map-pref="${analysis.bestWord ? escapeHtml(analysis.bestWord.item.prefecture) : ""}">
+              この地域をマップで見る →
+            </button>
+          </div>
+
+          ${
+            analysis.matchedPatterns.length > 0
+              ? `<div class="pattern-match-list">
+                  ${analysis.matchedPatterns
+                    .map((p) => {
+                      const reg = REGION_BY_ID[p.regionId];
+                      return `<span class="pattern-match-chip">
+                        <strong>${escapeHtml(p.label)}</strong>（${escapeHtml(reg.shortName)}）：${escapeHtml(p.note)}
+                      </span>`;
+                    })
+                    .join("")}
+                </div>`
+              : ""
+          }
+
+          <div class="sub-heading" style="margin-top:18px;">どこの方言と似ているか（地域別スコア）</div>
+          <div class="region-score-list">
+            ${analysis.regionRanking
+              .map(
+                (entry) => `
+              <div class="region-score-item">
+                <span class="region-score-name">${escapeHtml(entry.region.name)}</span>
+                <div class="region-score-track">
+                  <div class="region-score-fill" style="width:${entry.percent}%;background-color:${entry.region.activeColor}"></div>
+                </div>
+                <span class="region-score-pct">${entry.percent}%</span>
+              </div>
+            `
+              )
+              .join("")}
+          </div>
+        </div>
+      `
+      : analysis.meaningMatches.length > 0
+      ? `
+        <div class="card checker-verdict-card" style="border-left-color:#10b981">
+          <span class="verdict-confidence" style="background-color:#dcfce7;color:#166534;">標準語の意味から検索</span>
+          <h3 class="verdict-region-title">
+            「${escapeHtml(analysis.query)}」にあたる全国の方言が ${analysis.meaningMatches.length} 件見つかりました
+          </h3>
+          <p class="verdict-reason">
+            下の「同じ意味（標準語）の全国の方言」から、地域ごとの言い方の違いを見比べられます。
+          </p>
+        </div>
+      `
+      : `
+        <div class="card checker-section-card">
+          <h3 class="section-title">一致する方言候補が見つかりませんでした</h3>
+          <p class="section-subtitle">
+            まだ図鑑に登録されていない新しい方言かもしれません。ひらがなに直して検索するか、下のボタンから自分の図鑑に登録できます。
+          </p>
+        </div>
+      `;
+
+    // 2. 音が似ている・一致した方言リスト
+    const similarHtml =
+      analysis.similarWords.length > 0
+        ? `
+        <div class="card checker-section-card">
+          <h3 class="section-title">一致・音が似ている方言（${analysis.similarWords.length}件）</h3>
+          <p class="section-subtitle">
+            発音（濁点・長音など）の違いも考慮して、近い方言を高い順に並べています
+          </p>
+          <div class="similar-word-grid">
+            ${analysis.similarWords
+              .map(({ item, score, reason }) => {
+                const reg = REGION_BY_ID[item.regionId];
+                const isChecked = state.checkedWordIds.includes(item.id);
+                return `
+                  <article class="similar-word-card">
+                    <div class="dict-card-header">
+                      <span class="similarity-pill">類似度 ${score}%・${escapeHtml(reason)}</span>
+                      <button type="button" class="check-btn ${isChecked ? "is-checked" : ""}" data-check-word="${escapeHtml(item.id)}">
+                        ${isChecked ? "✓ 覚えた" : "覚えた！"}
+                      </button>
+                    </div>
+                    <div class="word-main-row">
+                      <span class="word-text">${escapeHtml(item.word)}</span>
+                      ${
+                        item.word !== item.reading
+                          ? `<span class="word-reading">（${escapeHtml(item.reading)}）</span>`
+                          : ""
+                      }
+                    </div>
+                    <div class="dict-tags-group">
+                      ${
+                        reg
+                          ? `<span class="dict-region-tag" style="background-color:${reg.color};border-color:${reg.activeColor}">${escapeHtml(reg.shortName)}</span>`
+                          : ""
+                      }
+                      <span class="category-tag">${escapeHtml(item.prefecture)}</span>
+                    </div>
+                    <div class="word-meaning">意味：${escapeHtml(item.meaning)}</div>
+                    <div class="word-example">
+                      例：「${escapeHtml(item.example)}」
+                    </div>
+                    ${
+                      canSpeak
+                        ? `<div><button type="button" class="icon-action-btn" data-speak="${escapeHtml(item.example)}">🔊 例文を聞く</button></div>`
+                        : ""
+                    }
+                  </article>
+                `;
+              })
+              .join("")}
+          </div>
+        </div>
+      `
+        : "";
+
+    // 3. 標準語の意味から全国の言い方を比較
+    const meaningHtml =
+      analysis.meaningMatches.length > 0
+        ? `
+        <div class="card checker-section-card">
+          <h3 class="section-title">同じ意味（標準語）の全国の方言（${analysis.meaningMatches.length}件）</h3>
+          <p class="section-subtitle">
+            「${escapeHtml(analysis.query)}」に近い意味で使われる各地の方言です
+          </p>
+          <div class="similar-word-grid">
+            ${analysis.meaningMatches
+              .map((item) => {
+                const reg = REGION_BY_ID[item.regionId];
+                return `
+                  <article class="similar-word-card">
+                    <div class="dict-tags-group">
+                      ${
+                        reg
+                          ? `<span class="dict-region-tag" style="background-color:${reg.color};border-color:${reg.activeColor}">${escapeHtml(reg.shortName)}</span>`
+                          : ""
+                      }
+                      <span class="category-tag">${escapeHtml(item.prefecture)}</span>
+                    </div>
+                    <div class="word-text">${escapeHtml(item.word)}</div>
+                    <div class="word-meaning">意味：${escapeHtml(item.meaning)}</div>
+                    <div class="word-example">例：「${escapeHtml(item.example)}」</div>
+                  </article>
+                `;
+              })
+              .join("")}
+          </div>
+        </div>
+      `
+        : "";
+
+    // 4. 新しい方言として登録する導線
+    const addBannerHtml = `
+      <div class="card checker-section-card" style="display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;">
+        <div>
+          <strong>お探しの意味や地域が見つかりませんか？</strong>
+          <div class="empty-sub">「${escapeHtml(analysis.query)}」を新しい方言として図鑑・マップに追加できます。</div>
+        </div>
+        <button type="button" class="btn-secondary" style="flex:0 0 auto;" data-checker-add="${escapeHtml(analysis.query)}">
+          ✏️ この言葉を図鑑に登録する →
+        </button>
+      </div>
+    `;
+
+    resultHtml = `${verdictHtml}${similarHtml}${meaningHtml}${addBannerHtml}`;
+  }
+
+  container.innerHTML = `
+    <div class="checker-inner">
+      <div class="card checker-search-card">
+        <h2 class="section-title">方言判定・類似検索</h2>
+        <p class="section-subtitle">
+          気になった言葉やセリフを入力すると「どこの方言か」「どこの方言と似ているか」を調べられます。
+        </p>
+
+        <form id="checker-form" class="checker-input-row">
+          <input
+            id="checker-query-input"
+            type="text"
+            class="text-input checker-input"
+            value="${escapeHtml(state.checkerQuery)}"
+            placeholder="例：なまら、めんごい、雨が降りよるけん、おっかねえ、ありがとう..."
+          />
+          <button type="submit" class="btn-primary checker-submit-btn">
+            🔍 判定・検索する
+          </button>
+        </form>
+
+        <div class="sample-chips-row">
+          <span class="sample-chips-label">試してみる：</span>
+          ${sampleWords
+            .map(
+              (w) =>
+                `<button type="button" class="sample-chip" data-sample-query="${escapeHtml(w)}">${escapeHtml(w)}</button>`
+            )
+            .join("")}
+        </div>
+      </div>
+
+      ${resultHtml}
+    </div>
+  `;
+}
+
+/* ============================================================
    9. イベント設定と起動処理
    ============================================================ */
 
@@ -1618,6 +2182,56 @@ function setupEvents() {
     const speakBtn = e.target.closest("[data-speak]");
     if (speakBtn) {
       speakJapanese(speakBtn.dataset.speak);
+    }
+  });
+
+  // 方言判定・類似検索画面のイベント
+  const checkerContainer = document.getElementById("checker-container");
+  checkerContainer.addEventListener("submit", (e) => {
+    if (e.target.id !== "checker-form") return;
+    e.preventDefault();
+    const input = document.getElementById("checker-query-input");
+    state.checkerQuery = input ? input.value.trim() : "";
+    renderChecker();
+  });
+
+  checkerContainer.addEventListener("click", (e) => {
+    const sampleBtn = e.target.closest("[data-sample-query]");
+    if (sampleBtn) {
+      state.checkerQuery = sampleBtn.dataset.sampleQuery;
+      renderChecker();
+      return;
+    }
+
+    const openMapBtn = e.target.closest("[data-open-map-region]");
+    if (openMapBtn) {
+      state.selectedRegionId = openMapBtn.dataset.openMapRegion;
+      const prefName = openMapBtn.dataset.openMapPref;
+      state.selectedPrefecture = prefName || null;
+      state.detailScopeMode = prefName ? "pref" : "region";
+      state.detailSubTab = "words";
+      switchTab("map");
+      return;
+    }
+
+    const addBtn = e.target.closest("[data-checker-add]");
+    if (addBtn) {
+      state.checkerPrefillForAdd = addBtn.dataset.checkerAdd;
+      state.manageSubTab = "manual";
+      state.manageMessage = null;
+      switchTab("manage");
+      return;
+    }
+
+    const speakBtn = e.target.closest("[data-speak]");
+    if (speakBtn) {
+      speakJapanese(speakBtn.dataset.speak);
+      return;
+    }
+
+    const checkBtn = e.target.closest("[data-check-word]");
+    if (checkBtn) {
+      toggleWordChecked(checkBtn.dataset.checkWord);
     }
   });
 
@@ -2041,6 +2655,7 @@ function setupEvents() {
     }
 
     state.customWords = [normalized, ...state.customWords];
+    state.checkerPrefillForAdd = "";
     saveJsonStorage(STORAGE_KEYS.customWords, state.customWords);
     state.manageMessage = {
       type: "success",

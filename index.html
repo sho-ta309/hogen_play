@@ -35,6 +35,9 @@
             <button type="button" class="nav-tab" data-tab="map">
               <span>方言マップ</span>
             </button>
+            <button type="button" class="nav-tab" data-tab="checker">
+              <span>方言判定</span>
+            </button>
             <button type="button" class="nav-tab" data-tab="dictionary">
               <span>方言図鑑</span>
               <span id="header-checked-badge" class="nav-badge">0/145</span>
@@ -283,6 +286,23 @@
           </div>
 
           <div id="manage-container"></div>
+        </section>
+
+        <!-- ==================== 画面6：方言判定・類似検索 ==================== -->
+        <section
+          id="tab-checker"
+          class="page-section checker-page-wrap"
+          aria-label="方言判定・類似検索画面"
+          hidden
+        >
+          <div class="page-topbar">
+            <button type="button" class="back-home-btn" data-go-home>
+              ← ホームへ戻る
+            </button>
+            <span class="page-topbar-title">入力した言葉から「どこの方言か・何に似ているか」を検索</span>
+          </div>
+
+          <div id="checker-container"></div>
         </section>
       </main>
     </div>
