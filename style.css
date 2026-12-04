@@ -114,9 +114,16 @@ textarea {
   text-align: left;
 }
 
-.brand-icon {
-  font-size: 1.8rem;
-  line-height: 1;
+.brand-mark {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background-color: #eff6ff;
+  color: var(--primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
 }
 
 .brand-text-group {
@@ -324,9 +331,30 @@ textarea {
   border-top-color: #8b5cf6;
 }
 
-.home-menu-icon {
-  font-size: 2.2rem;
-  line-height: 1;
+.home-menu-icon-wrap {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background-color: #eff6ff;
+  color: var(--primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.home-menu-card.is-checker .home-menu-icon-wrap {
+  background-color: #f5f3ff;
+  color: #7c3aed;
+}
+
+.home-menu-card.is-dict .home-menu-icon-wrap {
+  background-color: #ecfdf5;
+  color: #059669;
+}
+
+.home-menu-card.is-quiz .home-menu-icon-wrap {
+  background-color: #fffbeb;
+  color: #d97706;
 }
 
 .home-menu-title {
@@ -421,17 +449,58 @@ textarea {
   flex: 1;
 }
 
-/* ---------------- マップ画面レイアウト ---------------- */
+/* ---------------- マップ画面レイアウト（選択時に地図が左へ移動し、右パネルがスライド表示） ---------------- */
 
 .map-workspace {
-  display: grid;
-  grid-template-columns: 1.12fr 0.88fr;
-  gap: 22px;
-  align-items: start;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 0;
+  transition: gap 0.35s ease;
 }
 
 .map-card {
   padding: 22px;
+  flex: 1 1 100%;
+  max-width: 860px;
+  width: 100%;
+  transition: flex-basis 0.35s ease, max-width 0.35s ease, transform 0.35s ease;
+}
+
+.detail-card {
+  padding: 0;
+  flex: 0 0 0;
+  width: 0;
+  max-width: 0;
+  opacity: 0;
+  border-width: 0;
+  overflow: hidden;
+  pointer-events: none;
+  transform: translateX(36px);
+  transition: flex-basis 0.35s ease, max-width 0.35s ease, opacity 0.28s ease,
+    transform 0.35s ease;
+}
+
+.map-workspace.is-panel-open {
+  justify-content: flex-start;
+  gap: 22px;
+}
+
+.map-workspace.is-panel-open .map-card {
+  flex: 1 1 56%;
+  max-width: 58%;
+}
+
+.map-workspace.is-panel-open .detail-card {
+  flex: 1 1 44%;
+  width: auto;
+  max-width: 520px;
+  padding: 22px;
+  opacity: 1;
+  border-width: 1px;
+  overflow: visible;
+  pointer-events: auto;
+  transform: translateX(0);
 }
 
 .map-card-header {
@@ -623,6 +692,31 @@ textarea {
 
 .detail-card {
   padding: 22px;
+}
+
+.detail-header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.detail-close-btn {
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-soft);
+  color: var(--text-muted);
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: all 0.15s ease;
+}
+
+.detail-close-btn:hover {
+  background-color: var(--border-color);
+  color: var(--text-main);
 }
 
 .detail-badges {
@@ -1712,6 +1806,21 @@ textarea {
   border-color: #a5b4fc;
 }
 
+.sample-refresh-btn {
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid #cbd5e1;
+  background-color: var(--bg-card);
+  color: var(--primary);
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.sample-refresh-btn:hover {
+  background-color: #eff6ff;
+}
+
 .checker-verdict-card {
   padding: 24px;
   border-left: 6px solid var(--primary);
@@ -1935,7 +2044,28 @@ textarea {
 /* ---------------- レスポンシブ対応（スマホ・タブレット） ---------------- */
 
 @media (max-width: 960px) {
-  .map-workspace,
+  .map-workspace {
+    flex-direction: column;
+  }
+
+  .map-workspace .map-card,
+  .map-workspace.is-panel-open .map-card,
+  .map-workspace.is-panel-open .detail-card {
+    max-width: 100%;
+    width: 100%;
+    flex: none;
+  }
+
+  .detail-card {
+    max-height: 0;
+    transform: translateY(16px);
+  }
+
+  .map-workspace.is-panel-open .detail-card {
+    max-height: none;
+    transform: translateY(0);
+  }
+
   .home-bottom-grid {
     grid-template-columns: 1fr;
   }

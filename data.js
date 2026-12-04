@@ -506,6 +506,8 @@ const DIALECT_PATTERNS = [
   { pattern: "けろ", regionId: "tohoku", label: "〜けろ", note: "東北で「〜してください・〜して」を表す丁寧・親しみの表現" },
   { pattern: "んだ", regionId: "tohoku", label: "んだ〜", note: "東北で「そうだ・その通り」を意味する相づち・接続" },
   { pattern: "めんこ", regionId: "tohoku", label: "めんこ〜", note: "東北〜北海道で「かわいい」を表す語幹" },
+  { pattern: "せば", regionId: "tohoku", label: "せば〜", note: "青森・東北で「それでは（せばな・せばね）」を表す表現" },
+  { pattern: "へば", regionId: "tohoku", label: "へば〜", note: "青森・東北で「それでは（へばな・へばね）」を表す表現" },
 
   // 関東
   { pattern: "だっぺ", regionId: "kanto", label: "〜だっぺ", note: "茨城・栃木・千葉など関東でよく使われる語尾" },

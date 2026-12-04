@@ -82,8 +82,10 @@ const state = {
   pickupWordId: DEFAULT_DIALECT_WORDS[0].id,
   checkerQuery: "",
   checkerPrefillForAdd: "",
+  checkerSamples: [],
 
   // マップ画面の状態
+  isMapPanelOpen: false,      // 最初は大きい日本地図のみ表示し、タップでパネルを開く
   selectedRegionId: "kansai",
   selectedPrefecture: null,
   detailSubTab: "words",      // "words" | "info"
@@ -167,8 +169,10 @@ function getAllWords() {
     ...item,
     _normWord: normalizeKana(item.word),
     _fuzzyWord: toFuzzyKana(item.word),
+    _phonWord: kanaToPhonemes(item.word),
     _normRead: normalizeKana(item.reading || item.word),
     _fuzzyRead: toFuzzyKana(item.reading || item.word),
+    _phonRead: kanaToPhonemes(item.reading || item.word),
     _searchText: `${item.word} ${item.reading} ${item.meaning} ${item.prefecture} ${item.note}`.toLowerCase(),
   }));
 
@@ -265,9 +269,13 @@ function switchTab(tabName, updateHash = true) {
   if (targetTab === "home") renderHome();
   else if (targetTab === "map") {
     renderMap();
-    renderRegionDetail();
-  } else if (targetTab === "checker") renderChecker();
-  else if (targetTab === "dictionary") renderDictionary();
+    if (state.isMapPanelOpen) renderRegionDetail();
+  } else if (targetTab === "checker") {
+    if (state.checkerSamples.length === 0) {
+      state.checkerSamples = generateRandomCheckerSamples();
+    }
+    renderChecker();
+  } else if (targetTab === "dictionary") renderDictionary();
   else if (targetTab === "quiz") renderQuiz();
   else if (targetTab === "manage") renderManage();
 
@@ -339,7 +347,9 @@ function renderHome() {
     <!-- 4つのメイン機能ランチャー（2×2グリッド） -->
     <div class="home-menu-grid">
       <article class="card home-menu-card">
-        <div class="home-menu-icon" aria-hidden="true">🗺️</div>
+        <div class="home-menu-icon-wrap" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"></polygon><line x1="8" y1="2" x2="8" y2="18"></line><line x1="16" y1="6" x2="16" y2="22"></line></svg>
+        </div>
         <h2 class="home-menu-title">方言マップ</h2>
         <p class="home-menu-desc">
           47都道府県を10の方言区画で色分けした日本地図です。東西方言の境界線や県ごとの言葉をゆったり確認できます。
@@ -350,7 +360,9 @@ function renderHome() {
       </article>
 
       <article class="card home-menu-card is-checker">
-        <div class="home-menu-icon" aria-hidden="true">🔍</div>
+        <div class="home-menu-icon-wrap" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+        </div>
         <h2 class="home-menu-title">方言判定・類似検索</h2>
         <p class="home-menu-desc">
           気になる言葉やセリフを入力すると「どこの方言か」「どこの方言と似ているか」を自動で分析して表示します。
@@ -361,7 +373,9 @@ function renderHome() {
       </article>
 
       <article class="card home-menu-card is-dict">
-        <div class="home-menu-icon" aria-hidden="true">📖</div>
+        <div class="home-menu-icon-wrap" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+        </div>
         <h2 class="home-menu-title">方言図鑑</h2>
         <p class="home-menu-desc">
           キーワード・都道府県・カテゴリ別に方言を探せる図鑑です。音声読み上げや「覚えた！」チェックで進捗を残せます。
@@ -372,7 +386,9 @@ function renderHome() {
       </article>
 
       <article class="card home-menu-card is-quiz">
-        <div class="home-menu-icon" aria-hidden="true">🎯</div>
+        <div class="home-menu-icon-wrap" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+        </div>
         <h2 class="home-menu-title">4択クイズ</h2>
         <p class="home-menu-desc">
           意味当て・地域当て・都道府県当ての3モードに対応。図鑑に登録されている方言から自動で問題を作成します。
@@ -392,7 +408,7 @@ function renderHome() {
             <p class="section-subtitle">毎回ランダムに1語ピックアップします</p>
           </div>
           <button type="button" id="pickup-shuffle-btn" class="btn-secondary" style="flex:0 0 auto;min-width:auto;">
-            🎲 別の方言を見る
+            別の方言を見る
           </button>
         </div>
 
@@ -416,7 +432,7 @@ function renderHome() {
                   <div class="pickup-word">${escapeHtml(pickup.word)}</div>
                   ${
                     canSpeak
-                      ? `<button type="button" class="icon-action-btn" data-speak="${escapeHtml(pickup.example)}">🔊 例文を聞く</button>`
+                      ? `<button type="button" class="icon-action-btn" data-speak="${escapeHtml(pickup.example)}">音声で聞く</button>`
                       : ""
                   }
                 </div>
@@ -485,6 +501,11 @@ function updateMapStatusBar() {
 }
 
 function renderMap() {
+  const workspace = document.getElementById("map-workspace");
+  if (workspace) {
+    workspace.classList.toggle("is-panel-open", state.isMapPanelOpen);
+  }
+
   const boundaryBtn = document.getElementById("boundary-toggle-btn");
   boundaryBtn.classList.toggle("is-on", state.showBoundary);
 
@@ -531,8 +552,10 @@ function renderMap() {
     const w = pref.colSpan * TILE_W + (pref.colSpan - 1) * GAP;
     const h = pref.rowSpan * TILE_H + (pref.rowSpan - 1) * GAP;
 
-    const isRegionSelected = state.selectedRegionId === pref.regionId;
-    const isPrefSelected = state.selectedPrefecture === pref.name;
+    const isRegionSelected =
+      state.isMapPanelOpen && state.selectedRegionId === pref.regionId;
+    const isPrefSelected =
+      state.isMapPanelOpen && state.selectedPrefecture === pref.name;
     const isHovered = state.hoveredPrefCode === pref.code;
     const matchesMacro =
       state.macroFilter === "all" || region.macroGroup === state.macroFilter;
@@ -574,7 +597,8 @@ function renderMap() {
 
   const legendGrid = document.getElementById("legend-grid");
   legendGrid.innerHTML = DIALECT_REGIONS.map((region) => {
-    const isSelected = state.selectedRegionId === region.id;
+    const isSelected =
+      state.isMapPanelOpen && state.selectedRegionId === region.id;
     const matchesMacro =
       state.macroFilter === "all" || region.macroGroup === state.macroFilter;
     const swatchColor = isSelected ? region.activeColor : region.color;
@@ -652,11 +676,11 @@ function renderRegionDetail() {
             <div class="word-card-actions">
               ${
                 canSpeak
-                  ? `<button type="button" class="icon-action-btn" data-speak="${escapeHtml(item.example)}" title="例文を音声で聞く">🔊 聞く</button>`
+                  ? `<button type="button" class="icon-action-btn" data-speak="${escapeHtml(item.example)}" title="例文を音声で聞く">聞く</button>`
                   : ""
               }
               <button type="button" class="check-btn ${isChecked ? "is-checked" : ""}" data-check-word="${escapeHtml(item.id)}">
-                ${isChecked ? "✓ 覚えた" : "覚えた！"}
+                ${isChecked ? "覚えた済み" : "覚えた"}
               </button>
             </div>
           </div>
@@ -722,13 +746,18 @@ function renderRegionDetail() {
 
   panel.innerHTML = `
     <div class="detail-header">
-      <div class="detail-badges">
-        ${
-          macroGroup
-            ? `<span class="macro-badge" style="background-color:${macroGroup.badgeColor}">${escapeHtml(macroGroup.name)}</span>`
-            : ""
-        }
-        <span class="region-color-pill" style="background-color:${region.color};border-color:${region.activeColor}">方言区画</span>
+      <div class="detail-header-row">
+        <div class="detail-badges">
+          ${
+            macroGroup
+              ? `<span class="macro-badge" style="background-color:${macroGroup.badgeColor}">${escapeHtml(macroGroup.name)}</span>`
+              : ""
+          }
+          <span class="region-color-pill" style="background-color:${region.color};border-color:${region.activeColor}">方言区画</span>
+        </div>
+        <button type="button" id="detail-close-btn" class="detail-close-btn" aria-label="詳細パネルを閉じる">
+          ✕ 閉じる
+        </button>
       </div>
       <h2 class="detail-title">
         ${escapeHtml(region.name)}
@@ -901,7 +930,7 @@ function renderDictionary() {
               ${sourceBadge}
             </div>
             <button type="button" class="check-btn ${isChecked ? "is-checked" : ""}" data-check-word="${escapeHtml(item.id)}">
-              ${isChecked ? "✓ 覚えた" : "覚えた！"}
+              ${isChecked ? "覚えた済み" : "覚えた"}
             </button>
           </div>
           <div class="dict-word-block">
@@ -922,7 +951,7 @@ function renderDictionary() {
               <span class="dict-example-label">例文</span>
               ${
                 canSpeak
-                  ? `<button type="button" class="icon-action-btn" data-speak="${escapeHtml(item.example)}">🔊 聞く</button>`
+                  ? `<button type="button" class="icon-action-btn" data-speak="${escapeHtml(item.example)}">聞く</button>`
                   : ""
               }
             </div>
@@ -933,8 +962,8 @@ function renderDictionary() {
           <div class="dict-card-footer">
             ${
               item.wiktionaryUrl
-                ? `<a class="external-lookup-link" href="${escapeHtml(item.wiktionaryUrl)}" target="_blank" rel="noopener noreferrer">📖 Wiktionaryで見る ↗</a>`
-                : `<a class="external-lookup-link" href="${searchUrl}" target="_blank" rel="noopener noreferrer">🔎 Webで詳しく調べる ↗</a>`
+                ? `<a class="external-lookup-link" href="${escapeHtml(item.wiktionaryUrl)}" target="_blank" rel="noopener noreferrer">Wiktionaryで見る ↗</a>`
+                : `<a class="external-lookup-link" href="${searchUrl}" target="_blank" rel="noopener noreferrer">Webで詳しく調べる ↗</a>`
             }
           </div>
         </article>
@@ -1203,7 +1232,7 @@ function renderQuiz() {
                   ${
                     qState.showHint
                       ? `<p class="quiz-hint-text">例文ヒント：「${escapeHtml(currentQ.wordItem.example)}」</p>`
-                      : `<button type="button" id="quiz-hint-btn" class="link-reset-btn">💡 例文ヒントを見る</button>`
+                      : `<button type="button" id="quiz-hint-btn" class="link-reset-btn">例文ヒントを見る</button>`
                   }
                 </div>`
               : ""
@@ -1216,7 +1245,7 @@ function renderQuiz() {
           isAnswered
             ? `<div class="quiz-feedback-box ${isCorrect ? "is-correct" : "is-wrong"}">
                 <div class="feedback-headline">
-                  ${isCorrect ? "⭕ 正解！" : "❌ 残念…"}
+                  ${isCorrect ? "正解！" : "残念…"}
                   <span>正解は「<strong>${escapeHtml(currentQ.correctAnswer)}</strong>」</span>
                 </div>
                 <p class="feedback-detail">
@@ -1227,7 +1256,7 @@ function renderQuiz() {
                 </p>
                 <div class="feedback-actions">
                   <button type="button" class="check-btn ${isChecked ? "is-checked" : ""}" data-check-word="${escapeHtml(currentQ.wordItem.id)}">
-                    ${isChecked ? "✓ 図鑑で覚えた済み" : "✓ 図鑑で覚えたにする"}
+                    ${isChecked ? "図鑑で覚えた済み" : "図鑑で覚えたにする"}
                   </button>
                   <button type="button" id="quiz-next-btn" class="btn-primary" style="flex:1;">
                     ${qState.currentIndex + 1 < qState.questions.length ? "次の問題へ（Enter） →" : "結果を見る →"}
@@ -1248,7 +1277,7 @@ function renderQuiz() {
       (entry, idx) => `
       <div class="review-item ${entry.isCorrect ? "is-correct" : "is-wrong"}">
         <div class="review-top">
-          <span>${entry.isCorrect ? "⭕" : "❌"} 第${idx + 1}問：<strong>${escapeHtml(entry.question.wordItem.word)}</strong></span>
+          <span>${entry.isCorrect ? "[正解]" : "[不正解]"} 第${idx + 1}問：<strong>${escapeHtml(entry.question.wordItem.word)}</strong></span>
           <span class="review-region">${escapeHtml(entry.question.region.name)}・${escapeHtml(entry.question.wordItem.prefecture)}</span>
         </div>
         <div class="review-answers">
@@ -1542,20 +1571,20 @@ function renderManage() {
 
       <div class="file-action-row">
         <button type="button" id="download-sample-csv-btn" class="btn-secondary">
-          📄 サンプルCSVをダウンロード
+          サンプルCSVをダウンロード
         </button>
         <label class="btn-primary" style="cursor:pointer;display:inline-flex;align-items:center;justify-content:center;">
-          📥 CSV / JSON ファイルを取り込む
+          CSV / JSON ファイルを取り込む
           <input id="import-file-input" type="file" accept=".csv,.json,text/csv,application/json" hidden />
         </label>
       </div>
 
       <div class="file-action-row">
         <button type="button" id="export-custom-json-btn" class="btn-secondary">
-          💾 追加した方言をJSONで書き出す（${state.customWords.length}語）
+          追加した方言をJSONで書き出す（${state.customWords.length}語）
         </button>
         <button type="button" id="export-all-json-btn" class="btn-secondary">
-          📦 全データをJSONで書き出す（${getAllWords().length}語）
+          全データをJSONで書き出す（${getAllWords().length}語）
         </button>
       </div>
     `;
@@ -1583,7 +1612,7 @@ function renderManage() {
 
       <div class="file-action-row">
         <button type="button" id="sync-now-btn" class="btn-primary">
-          🔄 URLを保存して今すぐ読み込む
+          URLを保存して今すぐ読み込む
         </button>
       </div>
     `;
@@ -1628,13 +1657,13 @@ function renderManage() {
 
         <div class="manage-subtabs" role="tablist">
           <button type="button" class="manage-subtab ${state.manageSubTab === "manual" ? "is-active" : ""}" data-manage-tab="manual">
-            ✏️ 1語ずつ追加
+            1語ずつ追加
           </button>
           <button type="button" class="manage-subtab ${state.manageSubTab === "file" ? "is-active" : ""}" data-manage-tab="file">
-            📁 CSV・JSON 一括取込
+            CSV・JSON 一括取込
           </button>
           <button type="button" class="manage-subtab ${state.manageSubTab === "url" ? "is-active" : ""}" data-manage-tab="url">
-            🌐 外部URL（スプレッドシート等）連携
+            外部URL（スプレッドシート等）連携
           </button>
         </div>
 
@@ -1749,17 +1778,120 @@ function bigramSimilarity(a, b) {
 }
 
 /**
+ * ひらがな1文字を「子音(c) + 母音(v)」の音のペアに分解します。
+ * 例：「せ」→ {c:"s", v:"e"}、「へ」→ {c:"h", v:"e"}、「ば」→ {c:"h", v:"a"}
+ */
+const KANA_PHONEME_TABLE = {
+  あ: ["", "a"], い: ["", "i"], う: ["", "u"], え: ["", "e"], お: ["", "o"],
+  ぁ: ["", "a"], ぃ: ["", "i"], ぅ: ["", "u"], ぇ: ["", "e"], ぉ: ["", "o"],
+  か: ["k", "a"], き: ["k", "i"], く: ["k", "u"], け: ["k", "e"], こ: ["k", "o"],
+  が: ["k", "a"], ぎ: ["k", "i"], ぐ: ["k", "u"], げ: ["k", "e"], ご: ["k", "o"],
+  さ: ["s", "a"], し: ["s", "i"], す: ["s", "u"], せ: ["s", "e"], そ: ["s", "o"],
+  ざ: ["s", "a"], じ: ["s", "i"], ず: ["s", "u"], ぜ: ["s", "e"], ぞ: ["s", "o"],
+  た: ["t", "a"], ち: ["t", "i"], つ: ["t", "u"], て: ["t", "e"], と: ["t", "o"],
+  だ: ["t", "a"], ぢ: ["t", "i"], づ: ["t", "u"], で: ["t", "e"], ど: ["t", "o"],
+  な: ["n", "a"], に: ["n", "i"], ぬ: ["n", "u"], ね: ["n", "e"], の: ["n", "o"],
+  は: ["h", "a"], ひ: ["h", "i"], ふ: ["h", "u"], へ: ["h", "e"], ほ: ["h", "o"],
+  ば: ["h", "a"], び: ["h", "i"], ぶ: ["h", "u"], べ: ["h", "e"], ぼ: ["h", "o"],
+  ぱ: ["h", "a"], ぴ: ["h", "i"], ぷ: ["h", "u"], ぺ: ["h", "e"], ぽ: ["h", "o"],
+  ま: ["m", "a"], み: ["m", "i"], む: ["m", "u"], め: ["m", "e"], も: ["m", "o"],
+  や: ["y", "a"], ゆ: ["y", "u"], よ: ["y", "o"],
+  ゃ: ["y", "a"], ゅ: ["y", "u"], ょ: ["y", "o"],
+  ら: ["r", "a"], り: ["r", "i"], る: ["r", "u"], れ: ["r", "e"], ろ: ["r", "o"],
+  わ: ["w", "a"], を: ["w", "o"], ゎ: ["w", "a"], ん: ["N", "N"], っ: ["Q", "Q"],
+  ゔ: ["", "u"],
+};
+
+function kanaToPhonemes(text) {
+  const norm = normalizeKana(text).replace(/ー/g, "");
+  const out = [];
+  for (const ch of norm) {
+    const ph = KANA_PHONEME_TABLE[ch];
+    out.push(ph ? { c: ph[0], v: ph[1] } : { c: ch, v: ch });
+  }
+  return out;
+}
+
+/**
+ * 音素列どうしの「音としての近さ」を編集距離で測ります。
+ * ・s↔h（例：せば↔へば）のような有名な方言の子音交代は小さな差（0.25）
+ * ・同じ行で母音だけ違う（例：な↔ね、い↔え）は中くらいの差（0.38）
+ * ・同じ母音で別の子音は（0.55）
+ */
+function phoneticEditDistance(phA, phB) {
+  if (phA.length === 0) return phB.length;
+  if (phB.length === 0) return phA.length;
+
+  const dp = Array.from({ length: phA.length + 1 }, () =>
+    new Array(phB.length + 1).fill(0)
+  );
+  for (let i = 0; i <= phA.length; i += 1) dp[i][0] = i;
+  for (let j = 0; j <= phB.length; j += 1) dp[0][j] = j;
+
+  for (let i = 1; i <= phA.length; i += 1) {
+    for (let j = 1; j <= phB.length; j += 1) {
+      const a = phA[i - 1];
+      const b = phB[j - 1];
+      let subCost = 1;
+      if (a.c === b.c && a.v === b.v) {
+        subCost = 0;
+      } else if (
+        a.v === b.v &&
+        ((a.c === "s" && b.c === "h") || (a.c === "h" && b.c === "s"))
+      ) {
+        subCost = 0.25;
+      } else if (a.c === b.c && a.c !== "" && a.c !== "N" && a.c !== "Q") {
+        subCost = 0.38;
+      } else if (a.c === "" && b.c === "") {
+        subCost = 0.38;
+      } else if (a.v === b.v) {
+        subCost = 0.55;
+      }
+
+      dp[i][j] = Math.min(
+        dp[i - 1][j] + 1,
+        dp[i][j - 1] + 1,
+        dp[i - 1][j - 1] + subCost
+      );
+    }
+  }
+  return dp[phA.length][phB.length];
+}
+
+/**
+ * 2つの文字列で「連続して同じ文字が何文字続いているか（最長共通部分文字列）」を返します。
+ */
+function longestCommonSubstringLen(a, b) {
+  if (!a || !b) return 0;
+  let maxLen = 0;
+  const dp = new Array(b.length + 1).fill(0);
+  for (let i = 1; i <= a.length; i += 1) {
+    for (let j = b.length; j >= 1; j -= 1) {
+      if (a[i - 1] === b[j - 1]) {
+        dp[j] = dp[j - 1] + 1;
+        if (dp[j] > maxLen) maxLen = dp[j];
+      } else {
+        dp[j] = 0;
+      }
+    }
+  }
+  return maxLen;
+}
+
+/**
  * 入力された言葉と1つの登録方言との「類似度（0〜100%）」と一致理由を計算します。
  */
-function computeWordSimilarity(inputNorm, inputFuzzy, wordItem) {
+function computeWordSimilarity(inputNorm, inputFuzzy, inputPhon, wordItem) {
   const candidates = [
     {
       norm: wordItem._normWord ?? normalizeKana(wordItem.word),
       fuzzy: wordItem._fuzzyWord ?? toFuzzyKana(wordItem.word),
+      phon: wordItem._phonWord ?? kanaToPhonemes(wordItem.word),
     },
     {
       norm: wordItem._normRead ?? normalizeKana(wordItem.reading),
       fuzzy: wordItem._fuzzyRead ?? toFuzzyKana(wordItem.reading),
+      phon: wordItem._phonRead ?? kanaToPhonemes(wordItem.reading),
     },
   ];
 
@@ -1801,28 +1933,43 @@ function computeWordSimilarity(inputNorm, inputFuzzy, wordItem) {
       const levFuzzy =
         1 - levenshteinDistance(inputFuzzy, target.fuzzy) / maxFuzzy;
       const bi = bigramSimilarity(inputFuzzy, target.fuzzy);
-      let sharedPrefix = 0;
-      const minLen = Math.min(inputFuzzy.length, target.fuzzy.length);
-      while (
-        sharedPrefix < minLen &&
-        inputFuzzy[sharedPrefix] === target.fuzzy[sharedPrefix]
-      ) {
-        sharedPrefix += 1;
-      }
-      const prefixBonus =
-        sharedPrefix >= 3 && Math.abs(inputFuzzy.length - target.fuzzy.length) <= 1
-          ? 8
+
+      // 連続する2文字以上の一致（例：せばな と へばな の「ばな」）
+      const lcsLen = Math.max(
+        longestCommonSubstringLen(inputNorm, target.norm),
+        longestCommonSubstringLen(inputFuzzy, target.fuzzy)
+      );
+      const lcsRatio = lcsLen / maxFuzzy;
+      const lcsScore =
+        lcsLen >= 3 || (lcsLen === 2 && lcsRatio >= 0.4)
+          ? Math.round(46 + lcsRatio * 40)
           : 0;
-      const score = Math.min(
+
+      // 音の近さスコア（例：せばね と へばな、おっかねえ と おっかない）
+      const maxPh = Math.max(inputPhon.length, target.phon.length);
+      const phonScore =
+        maxPh >= 2
+          ? Math.round(
+              (1 - phoneticEditDistance(inputPhon, target.phon) / maxPh) * 90
+            )
+          : 0;
+
+      const textScore = Math.min(
         92,
         Math.round(
-          Math.max(levNorm * 100, levFuzzy * 95) * 0.65 +
-            bi * 100 * 0.35 +
-            prefixBonus
+          Math.max(levNorm * 100, levFuzzy * 95) * 0.65 + bi * 100 * 0.35
         )
       );
-      if (score >= 42) {
-        result = { score, reason: "音・表記が似ている" };
+
+      const bestScore = Math.max(textScore, lcsScore, phonScore);
+      if (bestScore >= 48) {
+        let reason = "表記が似ている";
+        if (lcsScore >= textScore && lcsScore >= phonScore) {
+          reason = `${lcsLen}文字連続一致`;
+        } else if (phonScore >= textScore) {
+          reason = "発音・音が近い";
+        }
+        result = { score: bestScore, reason };
       }
     }
 
@@ -1841,16 +1988,17 @@ function analyzeDialectInput(rawText) {
   const query = String(rawText || "").trim();
   const inputNorm = normalizeKana(query);
   const inputFuzzy = toFuzzyKana(query);
+  const inputPhon = kanaToPhonemes(query);
   const allWords = getAllWords();
 
   if (!inputNorm) {
     return null;
   }
 
-  // 1. 登録方言（145語＋追加語）との類似度を計算
+  // 1. 登録方言との類似度を計算
   const similarWords = [];
   for (const item of allWords) {
-    const match = computeWordSimilarity(inputNorm, inputFuzzy, item);
+    const match = computeWordSimilarity(inputNorm, inputFuzzy, inputPhon, item);
     if (match) {
       similarWords.push({
         item,
@@ -2206,18 +2354,36 @@ function ensureCheckerDom() {
   return container;
 }
 
+const CURATED_CHECKER_SAMPLES = [
+  "なまら", "せばね", "せばな", "めんごい", "おっかねえ", "雨が降りよるけん",
+  "ばりうまかばい", "めっちゃ寒いやん", "今日はなまら寒いっしょ", "おしょうしな",
+  "きのどくな", "きときと", "たわけ", "ぼっけぇ", "こじゃんと", "なんくるないさ",
+  "ちゅら", "おやっとさぁ", "あとぜき", "はわく", "だいじ", "ありがとう",
+  "かわいい", "片付ける"
+];
+
+/**
+ * 「試してみる」の候補6つを毎回ランダムに選び直します。
+ */
+function generateRandomCheckerSamples() {
+  const pool = [...CURATED_CHECKER_SAMPLES];
+  const randomBuiltins = shuffleArray(DEFAULT_DIALECT_WORDS)
+    .slice(0, 6)
+    .map((w) => w.word);
+  for (const w of randomBuiltins) {
+    if (!pool.includes(w)) pool.push(w);
+  }
+  return shuffleArray(pool).slice(0, 6);
+}
+
 function renderChecker() {
   const container =
     document.getElementById("checker-container") || ensureCheckerDom();
   if (!container) return;
-  const sampleWords = [
-    "なまら",
-    "めんごい",
-    "雨が降りよるけん",
-    "おっかねえ",
-    "ばりうまかばい",
-    "ありがとう",
-  ];
+  if (state.checkerSamples.length === 0) {
+    state.checkerSamples = generateRandomCheckerSamples();
+  }
+  const sampleWords = state.checkerSamples;
   const analysis = state.checkerQuery
     ? analyzeDialectInput(state.checkerQuery)
     : null;
@@ -2340,7 +2506,7 @@ function renderChecker() {
                     <div class="dict-card-header">
                       <span class="similarity-pill">類似度 ${score}%・${escapeHtml(reason)}</span>
                       <button type="button" class="check-btn ${isChecked ? "is-checked" : ""}" data-check-word="${escapeHtml(item.id)}">
-                        ${isChecked ? "✓ 覚えた" : "覚えた！"}
+                        ${isChecked ? "覚えた済み" : "覚えた"}
                       </button>
                     </div>
                     <div class="word-main-row">
@@ -2365,7 +2531,7 @@ function renderChecker() {
                     </div>
                     ${
                       canSpeak
-                        ? `<div><button type="button" class="icon-action-btn" data-speak="${escapeHtml(item.example)}">🔊 例文を聞く</button></div>`
+                        ? `<div><button type="button" class="icon-action-btn" data-speak="${escapeHtml(item.example)}">音声で聞く</button></div>`
                         : ""
                     }
                   </article>
@@ -2418,7 +2584,7 @@ function renderChecker() {
       wiktLiveHtml = `
         <div class="card wikt-live-card">
           <div class="wikt-live-header">
-            <h3 class="section-title">🌐 Wiktionary API リアルタイム検索</h3>
+            <h3 class="section-title">Wiktionary API リアルタイム検索</h3>
           </div>
           <div class="wikt-loading">「${escapeHtml(analysis.query)}」を Wiktionary 日本語版から検索中...</div>
         </div>
@@ -2428,7 +2594,7 @@ function renderChecker() {
         <div class="card wikt-live-card">
           <div class="wikt-live-header">
             <div>
-              <h3 class="section-title">🌐 Wiktionary API リアルタイム検索結果（${state.wiktLiveResults.length}件）</h3>
+              <h3 class="section-title">Wiktionary API リアルタイム検索結果（${state.wiktLiveResults.length}件）</h3>
               <p class="section-subtitle">出典：Wiktionary 日本語版（CC BY-SA 4.0）</p>
             </div>
           </div>
@@ -2455,9 +2621,9 @@ function renderChecker() {
                           <div class="word-text">${escapeHtml(wItem.word)}</div>
                           <div class="word-meaning">意味：${escapeHtml(wItem.meaning)}</div>
                           <div class="wikt-result-actions">
-                            <a class="external-lookup-link" href="${escapeHtml(wItem.wiktionaryUrl)}" target="_blank" rel="noopener noreferrer">📖 原文を見る ↗</a>
+                            <a class="external-lookup-link" href="${escapeHtml(wItem.wiktionaryUrl)}" target="_blank" rel="noopener noreferrer">原文を見る ↗</a>
                             <button type="button" class="btn-secondary" style="flex:0 0 auto;min-width:auto;padding:6px 10px;font-size:0.78rem;" data-import-wikt="${idx}">
-                              ${alreadyInDict ? "✓ 図鑑に上書き追加" : "📥 図鑑に取り込む"}
+                              ${alreadyInDict ? "図鑑に上書き追加" : "図鑑に取り込む"}
                             </button>
                           </div>
                         </article>
@@ -2471,7 +2637,7 @@ function renderChecker() {
     } else if (state.wiktLiveStatus === "error" && state.wiktLiveQuery === analysis.query) {
       wiktLiveHtml = `
         <div class="card wikt-live-card">
-          <h3 class="section-title">🌐 Wiktionary API 検索</h3>
+          <h3 class="section-title">Wiktionary API 検索</h3>
           <p class="empty-sub" style="margin-top:8px;">外部通信に失敗しました（${escapeHtml(state.wiktLiveError)}）。オフライン環境では内蔵データのみで検索できます。</p>
         </div>
       `;
@@ -2479,11 +2645,11 @@ function renderChecker() {
       wiktLiveHtml = `
         <div class="card wikt-live-card" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
           <div>
-            <strong>🌐 Wiktionary（オンライン辞書）でもっと詳しく調べますか？</strong>
+            <strong>Wiktionary（オンライン辞書）でもっと詳しく調べますか？</strong>
             <div class="empty-sub">アプリ外の最新データからリアルタイム検索し、ワンクリックで図鑑に取り込めます。</div>
           </div>
           <button type="button" id="wikt-live-search-btn" class="btn-secondary" style="flex:0 0 auto;">
-            🌐 Wiktionary APIで検索する
+            Wiktionary APIで検索する
           </button>
         </div>
       `;
@@ -2497,7 +2663,7 @@ function renderChecker() {
           <div class="empty-sub">「${escapeHtml(analysis.query)}」を新しい方言として図鑑・マップに追加できます。</div>
         </div>
         <button type="button" class="btn-secondary" style="flex:0 0 auto;" data-checker-add="${escapeHtml(analysis.query)}">
-          ✏️ この言葉を図鑑に登録する →
+          この言葉を図鑑に登録する →
         </button>
       </div>
     `;
@@ -2519,10 +2685,10 @@ function renderChecker() {
             type="text"
             class="text-input checker-input"
             value="${escapeHtml(state.checkerQuery)}"
-            placeholder="例：なまら、めんごい、雨が降りよるけん、おっかねえ、ありがとう..."
+            placeholder="例：なまら、せばね、めんごい、雨が降りよるけん、ありがとう..."
           />
           <button type="submit" class="btn-primary checker-submit-btn">
-            🔍 判定・検索する
+            判定・検索する
           </button>
         </form>
 
@@ -2534,6 +2700,9 @@ function renderChecker() {
                 `<button type="button" class="sample-chip" data-sample-query="${escapeHtml(w)}">${escapeHtml(w)}</button>`
             )
             .join("")}
+          <button type="button" id="refresh-samples-btn" class="sample-refresh-btn">
+            別のお題
+          </button>
         </div>
       </div>
 
@@ -2555,7 +2724,15 @@ function setupEvents() {
     .getElementById("brand-btn")
     .addEventListener("click", () => switchTab("home"));
   document.querySelectorAll(".nav-tab").forEach((btn) => {
-    btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+    btn.addEventListener("click", () => {
+      if (btn.dataset.tab === "map") {
+        state.isMapPanelOpen = false;
+        state.selectedPrefecture = null;
+      } else if (btn.dataset.tab === "checker") {
+        state.checkerSamples = generateRandomCheckerSamples();
+      }
+      switchTab(btn.dataset.tab);
+    });
   });
 
   // 各ページの「← ホームへ戻る」ボタン
@@ -2567,6 +2744,12 @@ function setupEvents() {
   document.getElementById("tab-home").addEventListener("click", (e) => {
     const navBtn = e.target.closest("[data-nav]");
     if (navBtn) {
+      if (navBtn.dataset.nav === "map") {
+        state.isMapPanelOpen = false;
+        state.selectedPrefecture = null;
+      } else if (navBtn.dataset.nav === "checker") {
+        state.checkerSamples = generateRandomCheckerSamples();
+      }
       switchTab(navBtn.dataset.nav);
       return;
     }
@@ -2612,6 +2795,12 @@ function setupEvents() {
     });
 
     checkerContainer.addEventListener("click", (e) => {
+      if (e.target.closest("#refresh-samples-btn")) {
+        state.checkerSamples = generateRandomCheckerSamples();
+        renderChecker();
+        return;
+      }
+
       const sampleBtn = e.target.closest("[data-sample-query]");
       if (sampleBtn) {
         runCheckerSearch(sampleBtn.dataset.sampleQuery);
@@ -2652,6 +2841,7 @@ function setupEvents() {
         state.detailScopeMode = prefName ? "pref" : "region";
         state.detailSubTab = "words";
         state.detailVisibleLimit = 15;
+        state.isMapPanelOpen = true;
         switchTab("map");
         return;
       }
@@ -2703,10 +2893,10 @@ function setupEvents() {
     const pref = PREFECTURES.find((p) => p.code === group.dataset.code);
     if (!pref) return;
     state.selectedRegionId = pref.regionId;
-    state.selectedPrefecture =
-      state.selectedPrefecture === pref.name ? null : pref.name;
-    state.detailScopeMode = state.selectedPrefecture ? "pref" : "region";
+    state.selectedPrefecture = pref.name;
+    state.detailScopeMode = "pref";
     state.detailVisibleLimit = 15;
+    state.isMapPanelOpen = true;
     renderMap();
     renderRegionDetail();
   });
@@ -2735,10 +2925,10 @@ function setupEvents() {
     const pref = PREFECTURES.find((p) => p.code === group.dataset.code);
     if (!pref) return;
     state.selectedRegionId = pref.regionId;
-    state.selectedPrefecture =
-      state.selectedPrefecture === pref.name ? null : pref.name;
-    state.detailScopeMode = state.selectedPrefecture ? "pref" : "region";
+    state.selectedPrefecture = pref.name;
+    state.detailScopeMode = "pref";
     state.detailVisibleLimit = 15;
+    state.isMapPanelOpen = true;
     renderMap();
     renderRegionDetail();
   });
@@ -2750,12 +2940,20 @@ function setupEvents() {
     state.selectedRegionId = btn.dataset.regionId;
     state.selectedPrefecture = null;
     state.detailVisibleLimit = 15;
+    state.isMapPanelOpen = true;
     renderMap();
     renderRegionDetail();
   });
 
   // 詳細パネル
   document.getElementById("region-detail").addEventListener("click", (e) => {
+    if (e.target.closest("#detail-close-btn")) {
+      state.isMapPanelOpen = false;
+      state.selectedPrefecture = null;
+      renderMap();
+      return;
+    }
+
     if (e.target.closest("[data-detail-more]")) {
       state.detailVisibleLimit += 20;
       renderRegionDetail();
