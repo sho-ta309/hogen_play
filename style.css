@@ -1832,6 +1832,106 @@ textarea {
   color: #5b21b6;
 }
 
+.source-badge {
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 6px;
+  background-color: #f1f5f9;
+  color: #475569;
+  border: 1px solid #cbd5e1;
+}
+
+.source-badge.is-wikt {
+  background-color: #f0fdf4;
+  color: #166534;
+  border-color: #bbf7d0;
+}
+
+.source-badge.is-custom {
+  background-color: #fef3c7;
+  color: #92400e;
+  border-color: #fde68a;
+}
+
+.map-more-row {
+  margin-top: 12px;
+  display: flex;
+  justify-content: center;
+}
+
+.wikt-live-card {
+  padding: 22px;
+  border-top: 4px solid #0d9488;
+}
+
+.wikt-live-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.wikt-loading {
+  margin-top: 12px;
+  padding: 14px;
+  border-radius: var(--radius-md);
+  background-color: #f0fdfa;
+  color: #0f766e;
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+.wikt-result-item {
+  padding: 16px;
+  border-radius: var(--radius-md);
+  border: 1px solid #ccfbf1;
+  background-color: #f9fffd;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.wikt-result-actions {
+  margin-top: 4px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* ---------------- フッター ---------------- */
+
+.app-footer {
+  margin-top: auto;
+  border-top: 1px solid var(--border-color);
+  background-color: var(--bg-card);
+  padding: 16px 20px;
+}
+
+.footer-inner {
+  max-width: 1240px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-size: 0.8rem;
+  color: var(--text-light);
+}
+
+.footer-inner a {
+  color: var(--primary);
+  text-decoration: none;
+}
+
+.footer-inner a:hover {
+  text-decoration: underline;
+}
+
 /* ---------------- レスポンシブ対応（スマホ・タブレット） ---------------- */
 
 @media (max-width: 960px) {

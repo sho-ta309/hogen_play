@@ -10,10 +10,11 @@
       href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;800&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="./style.css?v=20261203-2" />
-    <!-- マスターデータ（data.js）を先に読み込み、次にアプリ本体（script.js）を読み込みます -->
-    <script src="./data.js?v=20261203-2" defer></script>
-    <script src="./script.js?v=20261203-2" defer></script>
+    <link rel="stylesheet" href="./style.css?v=20261204" />
+    <!-- マスターデータ（data.js + wiktionary-data.js）を先に読み込み、次にアプリ本体（script.js）を読み込みます -->
+    <script src="./data.js?v=20261204" defer></script>
+    <script src="./wiktionary-data.js?v=20261204" defer></script>
+    <script src="./script.js?v=20261204" defer></script>
   </head>
   <body>
     <div class="app-shell">
@@ -305,6 +306,19 @@
           <div id="checker-container"></div>
         </section>
       </main>
+
+      <!-- ==================== フッター（出典・ライセンス表記） ==================== -->
+      <footer class="app-footer">
+        <div class="footer-inner">
+          <span>にほん方言マップ｜47都道府県 方言マップ・図鑑・4択クイズ・方言判定</span>
+          <span>
+            収録データの一部は
+            <a href="https://ja.wiktionary.org/" target="_blank" rel="noopener noreferrer">Wiktionary 日本語版</a>
+            （<a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ja" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>）
+            に基づいています。
+          </span>
+        </div>
+      </footer>
     </div>
   </body>
 </html>

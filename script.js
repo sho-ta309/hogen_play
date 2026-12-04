@@ -88,9 +88,16 @@ const state = {
   selectedPrefecture: null,
   detailSubTab: "words",      // "words" | "info"
   detailScopeMode: "pref",    // "pref" | "region"
+  detailVisibleLimit: 15,     // 1度に表示する方言数（「もっと見る」で拡張）
   hoveredPrefCode: null,
   macroFilter: "all",
   showBoundary: true,
+
+  // Wiktionary リアルタイムAPI検索の状態
+  wiktLiveStatus: "idle",     // "idle" | "loading" | "done" | "error"
+  wiktLiveQuery: "",
+  wiktLiveResults: [],
+  wiktLiveError: "",
 
   // 図鑑画面の状態
   dictSearch: "",
@@ -129,16 +136,43 @@ const state = {
    3. データの統合・補助関数
    ============================================================ */
 
+let cachedAllWords = null;
+
 /**
- * 標準データ + 手動/ファイル追加データ + 外部URL同期データ を
- * 1つの配列にまとめて返します（同じIDがある場合は後のデータで上書き）。
+ * 単語リストのキャッシュを破棄します（追加・削除・外部同期したときに呼び出します）。
+ */
+function invalidateWordsCache() {
+  cachedAllWords = null;
+}
+
+/**
+ * 標準データ + Wiktionary一括収録データ + 外部URL同期データ + マイ追加データ を
+ * 1つの配列にまとめて返します（1,000語以上でも高速に検索できるよう前計算をキャッシュします）。
  */
 function getAllWords() {
+  if (cachedAllWords) return cachedAllWords;
+
   const byId = new Map();
-  for (const w of DEFAULT_DIALECT_WORDS) byId.set(w.id, w);
-  for (const w of state.syncedWords) byId.set(w.id, w);
-  for (const w of state.customWords) byId.set(w.id, w);
-  return Array.from(byId.values());
+  const wiktList =
+    typeof WIKTIONARY_DIALECT_WORDS !== "undefined"
+      ? WIKTIONARY_DIALECT_WORDS
+      : [];
+
+  for (const w of DEFAULT_DIALECT_WORDS) byId.set(w.id, { ...w, source: "builtin" });
+  for (const w of wiktList) byId.set(w.id, { ...w, source: "wiktionary" });
+  for (const w of state.syncedWords) byId.set(w.id, { ...w, source: "synced" });
+  for (const w of state.customWords) byId.set(w.id, { ...w, source: "custom" });
+
+  cachedAllWords = Array.from(byId.values()).map((item) => ({
+    ...item,
+    _normWord: normalizeKana(item.word),
+    _fuzzyWord: toFuzzyKana(item.word),
+    _normRead: normalizeKana(item.reading || item.word),
+    _fuzzyRead: toFuzzyKana(item.reading || item.word),
+    _searchText: `${item.word} ${item.reading} ${item.meaning} ${item.prefecture} ${item.note}`.toLowerCase(),
+  }));
+
+  return cachedAllWords;
 }
 
 // HTMLとして安全に埋め込むためのエスケープ関数
@@ -571,6 +605,8 @@ function renderRegionDetail() {
     state.detailScopeMode === "pref" &&
     prefWords.length > 0;
   const displayWords = showOnlyPref ? prefWords : regionWords;
+  const visibleWords = displayWords.slice(0, state.detailVisibleLimit);
+  const remainingWordsCount = Math.max(0, displayWords.length - visibleWords.length);
 
   const canSpeak = isSpeechSupported();
 
@@ -581,13 +617,19 @@ function renderRegionDetail() {
     })
     .join("");
 
-  const wordsHtml = displayWords
+  const wordsHtml = visibleWords
     .map((item) => {
       const isChecked = state.checkedWordIds.includes(item.id);
       const isHighlighted =
         state.selectedPrefecture &&
         item.prefecture.includes(state.selectedPrefecture);
       const cat = CATEGORY_BY_ID[item.category];
+      const sourceBadge =
+        item.source === "wiktionary"
+          ? `<span class="source-badge is-wikt">Wiktionary</span>`
+          : item.source === "custom"
+          ? `<span class="source-badge is-custom">マイ追加</span>`
+          : "";
 
       return `
         <article class="word-preview-card ${isHighlighted ? "is-highlighted" : ""}">
@@ -600,6 +642,7 @@ function renderRegionDetail() {
                     ? `<span class="word-reading">（${escapeHtml(item.reading)}）</span>`
                     : ""
                 }
+                ${sourceBadge}
               </div>
               <div class="word-pref-label">
                 ${escapeHtml(item.prefecture)}
@@ -650,6 +693,15 @@ function renderRegionDetail() {
         }
 
         <div class="word-preview-list">${wordsHtml}</div>
+        ${
+          remainingWordsCount > 0
+            ? `<div class="map-more-row">
+                <button type="button" class="btn-secondary" data-detail-more style="flex:0 0 auto;">
+                  もっと見る（残り ${remainingWordsCount} 語）
+                </button>
+              </div>`
+            : ""
+        }
       `
       : `
         <p class="detail-summary">${escapeHtml(region.summary)}</p>
@@ -775,6 +827,7 @@ function renderDictionary() {
     if (state.dictStatus === "unchecked" && isChecked) return false;
     if (query !== "") {
       const target =
+        item._searchText ||
         `${item.word} ${item.reading} ${item.meaning} ${item.prefecture} ${item.note}`.toLowerCase();
       if (!target.includes(query)) return false;
     }
@@ -824,6 +877,13 @@ function renderDictionary() {
         `${item.word} ${item.prefecture} 方言`
       )}`;
 
+      const sourceBadge =
+        item.source === "wiktionary"
+          ? `<span class="source-badge is-wikt">Wiktionary</span>`
+          : item.source === "custom"
+          ? `<span class="source-badge is-custom">マイ追加</span>`
+          : "";
+
       return `
         <article class="card dictionary-card ${isChecked ? "is-checked-card" : ""}">
           <div class="dict-card-header">
@@ -838,6 +898,7 @@ function renderDictionary() {
                   ? `<span class="category-tag">${escapeHtml(cat.name)}</span>`
                   : ""
               }
+              ${sourceBadge}
             </div>
             <button type="button" class="check-btn ${isChecked ? "is-checked" : ""}" data-check-word="${escapeHtml(item.id)}">
               ${isChecked ? "✓ 覚えた" : "覚えた！"}
@@ -870,9 +931,11 @@ function renderDictionary() {
           </div>
           <p class="dict-note">${escapeHtml(item.note)}</p>
           <div class="dict-card-footer">
-            <a class="external-lookup-link" href="${searchUrl}" target="_blank" rel="noopener noreferrer">
-              🔎 Webで詳しく調べる ↗
-            </a>
+            ${
+              item.wiktionaryUrl
+                ? `<a class="external-lookup-link" href="${escapeHtml(item.wiktionaryUrl)}" target="_blank" rel="noopener noreferrer">📖 Wiktionaryで見る ↗</a>`
+                : `<a class="external-lookup-link" href="${searchUrl}" target="_blank" rel="noopener noreferrer">🔎 Webで詳しく調べる ↗</a>`
+            }
           </div>
         </article>
       `;
@@ -1394,6 +1457,7 @@ async function syncFromExternalUrl(silent = false) {
     }
 
     state.syncedWords = imported;
+    invalidateWordsCache();
     saveJsonStorage(STORAGE_KEYS.syncedWords, state.syncedWords);
     state.manageMessage = {
       type: "success",
@@ -1689,8 +1753,14 @@ function bigramSimilarity(a, b) {
  */
 function computeWordSimilarity(inputNorm, inputFuzzy, wordItem) {
   const candidates = [
-    { norm: normalizeKana(wordItem.word), fuzzy: toFuzzyKana(wordItem.word) },
-    { norm: normalizeKana(wordItem.reading), fuzzy: toFuzzyKana(wordItem.reading) },
+    {
+      norm: wordItem._normWord ?? normalizeKana(wordItem.word),
+      fuzzy: wordItem._fuzzyWord ?? toFuzzyKana(wordItem.word),
+    },
+    {
+      norm: wordItem._normRead ?? normalizeKana(wordItem.reading),
+      fuzzy: wordItem._fuzzyRead ?? toFuzzyKana(wordItem.reading),
+    },
   ];
 
   let best = null;
@@ -1892,6 +1962,204 @@ function analyzeDialectInput(rawText) {
     bestWord,
     confidenceLabel,
   };
+}
+
+/**
+ * Wiktionary 日本語版（公式 MediaWiki API）にブラウザから直接問い合わせて、
+ * アプリ内に未登録の方言や詳しい語義をリアルタイムで検索します。
+ */
+const WIKT_LIVE_LOCATION_RULES = [
+  { keywords: ["北海道", "道南", "道東", "札幌"], regionId: "hokkaido", prefecture: "北海道" },
+  { keywords: ["青森", "津軽"], regionId: "tohoku", prefecture: "青森県" },
+  { keywords: ["岩手", "盛岡"], regionId: "tohoku", prefecture: "岩手県" },
+  { keywords: ["宮城", "仙台"], regionId: "tohoku", prefecture: "宮城県" },
+  { keywords: ["秋田"], regionId: "tohoku", prefecture: "秋田県" },
+  { keywords: ["山形", "庄内", "置賜"], regionId: "tohoku", prefecture: "山形県" },
+  { keywords: ["福島", "会津"], regionId: "tohoku", prefecture: "福島県" },
+  { keywords: ["茨城"], regionId: "kanto", prefecture: "茨城県" },
+  { keywords: ["栃木"], regionId: "kanto", prefecture: "栃木県" },
+  { keywords: ["群馬", "上州"], regionId: "kanto", prefecture: "群馬県" },
+  { keywords: ["埼玉"], regionId: "kanto", prefecture: "埼玉県" },
+  { keywords: ["千葉", "房総"], regionId: "kanto", prefecture: "千葉県" },
+  { keywords: ["東京", "江戸"], regionId: "kanto", prefecture: "東京都" },
+  { keywords: ["神奈川", "横浜"], regionId: "kanto", prefecture: "神奈川県" },
+  { keywords: ["新潟", "越後", "佐渡"], regionId: "tokai_tosan", prefecture: "新潟県" },
+  { keywords: ["富山", "越中"], regionId: "hokuriku", prefecture: "富山県" },
+  { keywords: ["石川", "金沢", "加賀", "能登"], regionId: "hokuriku", prefecture: "石川県" },
+  { keywords: ["福井", "越前"], regionId: "hokuriku", prefecture: "福井県" },
+  { keywords: ["山梨", "甲州"], regionId: "tokai_tosan", prefecture: "山梨県" },
+  { keywords: ["長野", "信州", "信濃"], regionId: "tokai_tosan", prefecture: "長野県" },
+  { keywords: ["岐阜", "美濃", "飛騨"], regionId: "tokai_tosan", prefecture: "岐阜県" },
+  { keywords: ["静岡", "遠州", "駿河"], regionId: "tokai_tosan", prefecture: "静岡県" },
+  { keywords: ["愛知", "名古屋", "尾張", "三河"], regionId: "tokai_tosan", prefecture: "愛知県" },
+  { keywords: ["三重", "伊勢"], regionId: "kansai", prefecture: "三重県" },
+  { keywords: ["滋賀", "近江"], regionId: "kansai", prefecture: "滋賀県" },
+  { keywords: ["京都", "京言葉"], regionId: "kansai", prefecture: "京都府" },
+  { keywords: ["大阪", "河内"], regionId: "kansai", prefecture: "大阪府" },
+  { keywords: ["兵庫", "神戸", "播州"], regionId: "kansai", prefecture: "兵庫県" },
+  { keywords: ["奈良", "大和"], regionId: "kansai", prefecture: "奈良県" },
+  { keywords: ["和歌山", "紀州"], regionId: "kansai", prefecture: "和歌山県" },
+  { keywords: ["鳥取"], regionId: "chugoku", prefecture: "鳥取県" },
+  { keywords: ["島根", "出雲", "石見"], regionId: "chugoku", prefecture: "島根県" },
+  { keywords: ["岡山", "備前", "備中"], regionId: "chugoku", prefecture: "岡山県" },
+  { keywords: ["広島", "安芸", "備後"], regionId: "chugoku", prefecture: "広島県" },
+  { keywords: ["山口", "長州"], regionId: "chugoku", prefecture: "山口県" },
+  { keywords: ["徳島", "阿波"], regionId: "shikoku", prefecture: "徳島県" },
+  { keywords: ["香川", "讃岐"], regionId: "shikoku", prefecture: "香川県" },
+  { keywords: ["愛媛", "伊予"], regionId: "shikoku", prefecture: "愛媛県" },
+  { keywords: ["高知", "土佐"], regionId: "shikoku", prefecture: "高知県" },
+  { keywords: ["福岡", "博多", "筑豊", "筑後"], regionId: "kyushu", prefecture: "福岡県" },
+  { keywords: ["佐賀"], regionId: "kyushu", prefecture: "佐賀県" },
+  { keywords: ["長崎", "五島", "対馬"], regionId: "kyushu", prefecture: "長崎県" },
+  { keywords: ["熊本", "肥後"], regionId: "kyushu", prefecture: "熊本県" },
+  { keywords: ["大分", "豊後"], regionId: "kyushu", prefecture: "大分県" },
+  { keywords: ["宮崎", "日向"], regionId: "kyushu", prefecture: "宮崎県" },
+  { keywords: ["鹿児島", "薩摩", "薩隅", "奄美"], regionId: "kyushu", prefecture: "鹿児島県" },
+  { keywords: ["沖縄", "琉球", "首里", "宮古", "八重山"], regionId: "ryukyu", prefecture: "沖縄県" },
+  { keywords: ["東北方言", "東北"], regionId: "tohoku", prefecture: "東北地方" },
+  { keywords: ["関西方言", "関西弁", "近畿方言"], regionId: "kansai", prefecture: "近畿地方" },
+  { keywords: ["九州方言", "九州"], regionId: "kyushu", prefecture: "九州地方" },
+  { keywords: ["中国方言"], regionId: "chugoku", prefecture: "中国地方" },
+  { keywords: ["四国方言"], regionId: "shikoku", prefecture: "四国地方" },
+  { keywords: ["北陸方言"], regionId: "hokuriku", prefecture: "北陸地方" },
+  { keywords: ["関東方言"], regionId: "kanto", prefecture: "関東地方" },
+];
+
+function detectWiktLocation(categories, textSnippet) {
+  const catText = categories.join(" ");
+  for (const rule of WIKT_LIVE_LOCATION_RULES) {
+    if (rule.keywords.some((kw) => catText.includes(kw))) return rule;
+  }
+  for (const rule of WIKT_LIVE_LOCATION_RULES) {
+    if (rule.keywords.some((kw) => textSnippet.includes(kw))) return rule;
+  }
+  return null;
+}
+
+function cleanLiveWikitext(raw) {
+  return String(raw || "")
+    .replace(/<ref[^>]*>[\s\S]*?<\/ref>/gi, "")
+    .replace(/<ref[^>]*\/?>/gi, "")
+    .replace(/<!--[\s\S]*?-->/g, "")
+    .replace(/<!--[\s\S]*$/g, "")
+    .replace(/\{\{[^{}]*\}\}/g, "")
+    .replace(/\{\{[^{}]*\}\}/g, "")
+    .replace(/\[\[(?:Category|カテゴリ|File|画像):[^\]]*\]\]/gi, "")
+    .replace(/\[\[[^|\]]*\|([^\]]+)\]\]/g, "$1")
+    .replace(/\[\[([^\]]+)\]\]/g, "$1")
+    .replace(/'{2,3}/g, "")
+    .replace(/^[#*:\-\s]+/, "")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function parseWiktLivePage(page) {
+  const wikitext = page.revisions?.[0]?.slots?.main?.["*"] || "";
+  if (!wikitext || page.title.includes(":")) return null;
+
+  const categories = (page.categories || []).map((c) =>
+    c.title.replace(/^(Category|カテゴリ):/, "")
+  );
+
+  let firstMeaning = "";
+  let dialectMeaning = "";
+  for (const line of wikitext.split(/\r?\n/)) {
+    const trimmed = line.trim();
+    if (!/^#\s*[^*:#]/.test(trimmed)) continue;
+    const cleaned = cleanLiveWikitext(trimmed);
+    if (cleaned.length < 2) continue;
+    if (!firstMeaning) firstMeaning = cleaned;
+    if (!dialectMeaning && /方言|地方|弁|訛/.test(cleaned)) {
+      dialectMeaning = cleaned;
+    }
+  }
+
+  const meaning = dialectMeaning || firstMeaning;
+  if (!meaning) return null;
+
+  const loc = detectWiktLocation(
+    categories,
+    `${dialectMeaning} ${wikitext.slice(0, 700)}`
+  );
+  const isDialectPage =
+    categories.some((c) => /方言|琉球|沖縄/.test(c)) ||
+    /方言|弁|訛/.test(meaning) ||
+    Boolean(loc);
+  if (!isDialectPage) return null;
+
+  let catId = "expression";
+  if (/動詞/.test(wikitext.slice(0, 500))) catId = "action";
+  else if (/形容詞|形容動詞/.test(wikitext.slice(0, 500))) catId = "feeling";
+  else if (/感動詞/.test(wikitext.slice(0, 500))) catId = "greeting";
+  else if (/名詞/.test(wikitext.slice(0, 500))) catId = "daily";
+
+  return {
+    id: `wikt-live-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+    word: page.title,
+    reading: page.title,
+    meaning: meaning.length > 90 ? `${meaning.slice(0, 87)}…` : meaning,
+    regionId: loc ? loc.regionId : "kansai",
+    prefecture: loc ? loc.prefecture : "地域未分類（Wiktionary）",
+    category: catId,
+    example: `「${page.title}」を使う表現です。`,
+    exampleMeaning: meaning.length > 90 ? `${meaning.slice(0, 87)}…` : meaning,
+    note: "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
+    source: "wiktionary",
+    wiktionaryUrl: `https://ja.wiktionary.org/wiki/${encodeURIComponent(page.title)}`,
+  };
+}
+
+async function searchWiktionaryLive(query) {
+  const q = String(query || "").trim();
+  if (!q) return;
+
+  state.wiktLiveStatus = "loading";
+  state.wiktLiveQuery = q;
+  state.wiktLiveResults = [];
+  state.wiktLiveError = "";
+  if (state.activeTab === "checker") renderChecker();
+
+  try {
+    const searchUrl = `https://ja.wiktionary.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(
+      `${q} 方言`
+    )}&srlimit=5&format=json&origin=*`;
+    const searchRes = await fetch(searchUrl);
+    if (!searchRes.ok) throw new Error(`HTTP ${searchRes.status}`);
+    const searchJson = await searchRes.json();
+
+    const titles = [q];
+    for (const hit of searchJson?.query?.search || []) {
+      if (hit.title && !titles.includes(hit.title) && !hit.title.includes(":")) {
+        titles.push(hit.title);
+      }
+    }
+
+    const detailUrl = `https://ja.wiktionary.org/w/api.php?action=query&prop=revisions|categories&rvprop=content&rvslots=main&cllimit=max&redirects=1&titles=${encodeURIComponent(
+      titles.slice(0, 6).join("|")
+    )}&format=json&origin=*`;
+    const detailRes = await fetch(detailUrl);
+    if (!detailRes.ok) throw new Error(`HTTP ${detailRes.status}`);
+    const detailJson = await detailRes.json();
+
+    const parsedResults = [];
+    for (const page of Object.values(detailJson?.query?.pages || {})) {
+      if (page.missing !== undefined) continue;
+      const entry = parseWiktLivePage(page);
+      if (entry) parsedResults.push(entry);
+    }
+
+    if (state.wiktLiveQuery === q) {
+      state.wiktLiveStatus = "done";
+      state.wiktLiveResults = parsedResults;
+    }
+  } catch (err) {
+    if (state.wiktLiveQuery === q) {
+      state.wiktLiveStatus = "error";
+      state.wiktLiveError = err.message;
+    }
+  }
+
+  if (state.activeTab === "checker") renderChecker();
 }
 
 /**
@@ -2144,7 +2412,84 @@ function renderChecker() {
       `
         : "";
 
-    // 4. 新しい方言として登録する導線
+    // 4. Wiktionary 公式 API リアルタイム検索結果カード
+    let wiktLiveHtml = "";
+    if (state.wiktLiveStatus === "loading" && state.wiktLiveQuery === analysis.query) {
+      wiktLiveHtml = `
+        <div class="card wikt-live-card">
+          <div class="wikt-live-header">
+            <h3 class="section-title">🌐 Wiktionary API リアルタイム検索</h3>
+          </div>
+          <div class="wikt-loading">「${escapeHtml(analysis.query)}」を Wiktionary 日本語版から検索中...</div>
+        </div>
+      `;
+    } else if (state.wiktLiveStatus === "done" && state.wiktLiveQuery === analysis.query) {
+      wiktLiveHtml = `
+        <div class="card wikt-live-card">
+          <div class="wikt-live-header">
+            <div>
+              <h3 class="section-title">🌐 Wiktionary API リアルタイム検索結果（${state.wiktLiveResults.length}件）</h3>
+              <p class="section-subtitle">出典：Wiktionary 日本語版（CC BY-SA 4.0）</p>
+            </div>
+          </div>
+          ${
+            state.wiktLiveResults.length === 0
+              ? `<p class="empty-sub" style="margin-top:10px;">Wiktionary 上で「${escapeHtml(analysis.query)}」に関する方言記事は見つかりませんでした。</p>`
+              : `<div class="similar-word-grid">
+                  ${state.wiktLiveResults
+                    .map((wItem, idx) => {
+                      const reg = REGION_BY_ID[wItem.regionId];
+                      const alreadyInDict = getAllWords().some(
+                        (w) => normalizeKana(w.word) === normalizeKana(wItem.word)
+                      );
+                      return `
+                        <article class="wikt-result-item">
+                          <div class="dict-tags-group">
+                            ${
+                              reg
+                                ? `<span class="dict-region-tag" style="background-color:${reg.color};border-color:${reg.activeColor}">${escapeHtml(reg.shortName)}</span>`
+                                : ""
+                            }
+                            <span class="category-tag">${escapeHtml(wItem.prefecture)}</span>
+                          </div>
+                          <div class="word-text">${escapeHtml(wItem.word)}</div>
+                          <div class="word-meaning">意味：${escapeHtml(wItem.meaning)}</div>
+                          <div class="wikt-result-actions">
+                            <a class="external-lookup-link" href="${escapeHtml(wItem.wiktionaryUrl)}" target="_blank" rel="noopener noreferrer">📖 原文を見る ↗</a>
+                            <button type="button" class="btn-secondary" style="flex:0 0 auto;min-width:auto;padding:6px 10px;font-size:0.78rem;" data-import-wikt="${idx}">
+                              ${alreadyInDict ? "✓ 図鑑に上書き追加" : "📥 図鑑に取り込む"}
+                            </button>
+                          </div>
+                        </article>
+                      `;
+                    })
+                    .join("")}
+                </div>`
+          }
+        </div>
+      `;
+    } else if (state.wiktLiveStatus === "error" && state.wiktLiveQuery === analysis.query) {
+      wiktLiveHtml = `
+        <div class="card wikt-live-card">
+          <h3 class="section-title">🌐 Wiktionary API 検索</h3>
+          <p class="empty-sub" style="margin-top:8px;">外部通信に失敗しました（${escapeHtml(state.wiktLiveError)}）。オフライン環境では内蔵データのみで検索できます。</p>
+        </div>
+      `;
+    } else {
+      wiktLiveHtml = `
+        <div class="card wikt-live-card" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+          <div>
+            <strong>🌐 Wiktionary（オンライン辞書）でもっと詳しく調べますか？</strong>
+            <div class="empty-sub">アプリ外の最新データからリアルタイム検索し、ワンクリックで図鑑に取り込めます。</div>
+          </div>
+          <button type="button" id="wikt-live-search-btn" class="btn-secondary" style="flex:0 0 auto;">
+            🌐 Wiktionary APIで検索する
+          </button>
+        </div>
+      `;
+    }
+
+    // 5. 新しい方言として登録する導線
     const addBannerHtml = `
       <div class="card checker-section-card" style="display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;">
         <div>
@@ -2157,7 +2502,7 @@ function renderChecker() {
       </div>
     `;
 
-    resultHtml = `${verdictHtml}${similarHtml}${meaningHtml}${addBannerHtml}`;
+    resultHtml = `${verdictHtml}${similarHtml}${meaningHtml}${wiktLiveHtml}${addBannerHtml}`;
   }
 
   container.innerHTML = `
@@ -2240,18 +2585,61 @@ function setupEvents() {
   const checkerContainer =
     document.getElementById("checker-container") || ensureCheckerDom();
   if (checkerContainer) {
+    const runCheckerSearch = (queryText) => {
+      state.checkerQuery = String(queryText || "").trim();
+      state.wiktLiveStatus = "idle";
+      state.wiktLiveResults = [];
+      state.wiktLiveError = "";
+      renderChecker();
+
+      if (state.checkerQuery) {
+        const res = analyzeDialectInput(state.checkerQuery);
+        const hasStrongLocalMatch =
+          res &&
+          ((res.bestWord && res.bestWord.score >= 94) ||
+            res.meaningMatches.length > 0);
+        if (!hasStrongLocalMatch) {
+          searchWiktionaryLive(state.checkerQuery);
+        }
+      }
+    };
+
     checkerContainer.addEventListener("submit", (e) => {
       if (e.target.id !== "checker-form") return;
       e.preventDefault();
       const input = document.getElementById("checker-query-input");
-      state.checkerQuery = input ? input.value.trim() : "";
-      renderChecker();
+      runCheckerSearch(input ? input.value : "");
     });
 
     checkerContainer.addEventListener("click", (e) => {
       const sampleBtn = e.target.closest("[data-sample-query]");
       if (sampleBtn) {
-        state.checkerQuery = sampleBtn.dataset.sampleQuery;
+        runCheckerSearch(sampleBtn.dataset.sampleQuery);
+        return;
+      }
+
+      if (e.target.closest("#wikt-live-search-btn")) {
+        searchWiktionaryLive(state.checkerQuery);
+        return;
+      }
+
+      const importBtn = e.target.closest("[data-import-wikt]");
+      if (importBtn) {
+        const idx = Number(importBtn.dataset.importWikt);
+        const wItem = state.wiktLiveResults[idx];
+        if (!wItem) return;
+        const customEntry = {
+          ...wItem,
+          id: `custom-wikt-${Date.now()}-${idx}`,
+          source: "custom",
+        };
+        const map = new Map();
+        for (const w of state.customWords) map.set(w.id, w);
+        map.set(customEntry.id, customEntry);
+        state.customWords = Array.from(map.values());
+        invalidateWordsCache();
+        saveJsonStorage(STORAGE_KEYS.customWords, state.customWords);
+        renderHeader();
         renderChecker();
         return;
       }
@@ -2263,6 +2651,7 @@ function setupEvents() {
         state.selectedPrefecture = prefName || null;
         state.detailScopeMode = prefName ? "pref" : "region";
         state.detailSubTab = "words";
+        state.detailVisibleLimit = 15;
         switchTab("map");
         return;
       }
@@ -2317,6 +2706,7 @@ function setupEvents() {
     state.selectedPrefecture =
       state.selectedPrefecture === pref.name ? null : pref.name;
     state.detailScopeMode = state.selectedPrefecture ? "pref" : "region";
+    state.detailVisibleLimit = 15;
     renderMap();
     renderRegionDetail();
   });
@@ -2348,6 +2738,7 @@ function setupEvents() {
     state.selectedPrefecture =
       state.selectedPrefecture === pref.name ? null : pref.name;
     state.detailScopeMode = state.selectedPrefecture ? "pref" : "region";
+    state.detailVisibleLimit = 15;
     renderMap();
     renderRegionDetail();
   });
@@ -2358,12 +2749,19 @@ function setupEvents() {
     if (!btn) return;
     state.selectedRegionId = btn.dataset.regionId;
     state.selectedPrefecture = null;
+    state.detailVisibleLimit = 15;
     renderMap();
     renderRegionDetail();
   });
 
   // 詳細パネル
   document.getElementById("region-detail").addEventListener("click", (e) => {
+    if (e.target.closest("[data-detail-more]")) {
+      state.detailVisibleLimit += 20;
+      renderRegionDetail();
+      return;
+    }
+
     const detailTabBtn = e.target.closest("[data-detail-tab]");
     if (detailTabBtn) {
       state.detailSubTab = detailTabBtn.dataset.detailTab;
@@ -2374,6 +2772,7 @@ function setupEvents() {
     const detailScopeBtn = e.target.closest("[data-detail-scope]");
     if (detailScopeBtn) {
       state.detailScopeMode = detailScopeBtn.dataset.detailScope;
+      state.detailVisibleLimit = 15;
       renderRegionDetail();
       return;
     }
@@ -2384,6 +2783,7 @@ function setupEvents() {
       state.selectedPrefecture =
         state.selectedPrefecture === name ? null : name;
       state.detailScopeMode = state.selectedPrefecture ? "pref" : "region";
+      state.detailVisibleLimit = 15;
       renderMap();
       renderRegionDetail();
       return;
@@ -2658,6 +3058,7 @@ function setupEvents() {
     if (delBtn) {
       const targetId = delBtn.dataset.deleteCustom;
       state.customWords = state.customWords.filter((w) => w.id !== targetId);
+      invalidateWordsCache();
       saveJsonStorage(STORAGE_KEYS.customWords, state.customWords);
       state.manageMessage = {
         type: "success",
@@ -2671,6 +3072,7 @@ function setupEvents() {
     if (e.target.closest("#reset-extra-words-btn")) {
       state.customWords = [];
       state.syncedWords = [];
+      invalidateWordsCache();
       saveJsonStorage(STORAGE_KEYS.customWords, []);
       saveJsonStorage(STORAGE_KEYS.syncedWords, []);
       state.manageMessage = {
@@ -2710,6 +3112,7 @@ function setupEvents() {
 
     state.customWords = [normalized, ...state.customWords];
     state.checkerPrefillForAdd = "";
+    invalidateWordsCache();
     saveJsonStorage(STORAGE_KEYS.customWords, state.customWords);
     state.manageMessage = {
       type: "success",
@@ -2735,6 +3138,7 @@ function setupEvents() {
           for (const w of state.customWords) map.set(w.id, w);
           for (const w of imported) map.set(w.id, w);
           state.customWords = Array.from(map.values());
+          invalidateWordsCache();
           saveJsonStorage(STORAGE_KEYS.customWords, state.customWords);
           state.manageMessage = {
             type: "success",
