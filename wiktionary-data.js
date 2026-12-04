@@ -5990,20 +5990,6 @@ const WIKTIONARY_DIALECT_WORDS = [
     "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%AA%E3%82%93%E3%81%BC"
   },
   {
-    "id": "wk-0428",
-    "word": "まんこ",
-    "reading": "まんこ",
-    "meaning": "女性器。おまんこ",
-    "regionId": "kyushu",
-    "prefecture": "九州地方",
-    "category": "daily",
-    "example": "長崎県対馬、大分県津久見市の方言。",
-    "exampleMeaning": "女性器。おまんこ",
-    "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
-    "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%BE%E3%82%93%E3%81%93"
-  },
-  {
     "id": "wk-0429",
     "word": "こえ",
     "reading": "こえ",
