@@ -10,12 +10,13 @@
       href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;800&family=Shippori+Mincho:wght@600;700;800&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="./style.css?v=20261208" />
-    <!-- マスターデータ・47都道府県SVGパスを読み込み、次にアプリ本体（script.js）を読み込みます -->
-    <script src="./data.js?v=20261208" defer></script>
-    <script src="./japan-map-paths.js?v=20261208" defer></script>
-    <script src="./wiktionary-data.js?v=20261208" defer></script>
-    <script src="./script.js?v=20261208" defer></script>
+    <link rel="stylesheet" href="./style.css?v=20261208-2" />
+    <!-- マスターデータ・47都道府県SVGパス・変換エンジンを読み込み、次にアプリ本体（script.js）を読み込みます -->
+    <script src="./data.js?v=20261208-2" defer></script>
+    <script src="./japan-map-paths.js?v=20261208-2" defer></script>
+    <script src="./wiktionary-data.js?v=20261208-2" defer></script>
+    <script src="./translator.js?v=20261208-2" defer></script>
+    <script src="./script.js?v=20261208-2" defer></script>
   </head>
   <body>
     <div class="app-shell">
@@ -39,6 +40,9 @@
             </button>
             <button type="button" class="nav-tab" data-tab="checker">
               <span>方言判定</span>
+            </button>
+            <button type="button" class="nav-tab" data-tab="translate">
+              <span>方言変換</span>
             </button>
             <button type="button" class="nav-tab" data-tab="dictionary">
               <span>方言図鑑</span>
@@ -334,6 +338,23 @@
 
           <div id="checker-container"></div>
         </section>
+
+        <!-- ==================== 画面7：方言変換 ==================== -->
+        <section
+          id="tab-translate"
+          class="page-section translate-page-wrap"
+          aria-label="方言変換画面"
+          hidden
+        >
+          <div class="page-topbar">
+            <button type="button" class="back-home-btn" data-go-home>
+              ← ホームへ戻る
+            </button>
+            <span class="page-topbar-title">自分の地域の文章を、選んだ地域の方言・言葉に変換する</span>
+          </div>
+
+          <div id="translate-container"></div>
+        </section>
       </main>
 
       <!-- ==================== フッター（出典・ライセンス表記） ==================== -->
@@ -349,5 +370,15 @@
         </div>
       </footer>
     </div>
+
+    <!-- 全画面共通：言葉の詳しい解説ポップアップ（モーダル） -->
+    <div
+      id="word-detail-modal"
+      class="word-modal-backdrop"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="word-modal-title"
+      hidden
+    ></div>
   </body>
 </html>

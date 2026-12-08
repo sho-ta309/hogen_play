@@ -428,10 +428,10 @@ textarea {
   margin-top: 1px;
 }
 
-/* 4つのメイン機能（辞典索引スタイル） */
+/* 6つのメイン機能（辞典索引スタイル・3×2） */
 .home-menu-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 18px;
 }
 
@@ -1660,9 +1660,39 @@ textarea {
 
 .dict-card-footer {
   display: flex;
-  justify-content: flex-end;
-  padding-top: 6px;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding-top: 8px;
   border-top: 1px dashed var(--border-color);
+}
+
+/* タップで解説モーダルが開くカード共通 */
+.is-tappable-card {
+  cursor: pointer;
+  transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+}
+
+.is-tappable-card:hover {
+  border-color: var(--primary);
+  box-shadow: var(--shadow-md);
+}
+
+.card-tap-hint {
+  margin-top: 8px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--primary);
+  text-align: right;
+}
+
+.card-action-footer {
+  margin-top: auto;
+  padding-top: 8px;
+  border-top: 1px dashed var(--border-color);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
 }
 
 .external-lookup-link {
@@ -2245,6 +2275,13 @@ textarea {
   color: var(--text-main);
 }
 
+.verdict-cta-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
 .region-score-list {
   margin-top: 16px;
   display: flex;
@@ -2254,9 +2291,28 @@ textarea {
 
 .region-score-item {
   display: grid;
-  grid-template-columns: 140px 1fr 56px;
+  grid-template-columns: 140px 1fr 48px auto;
   align-items: center;
   gap: 10px;
+}
+
+.score-map-btn {
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background-color: var(--bg-card);
+  color: var(--primary);
+  font-size: 0.74rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.14s ease;
+}
+
+.score-map-btn:hover {
+  background-color: var(--primary);
+  border-color: var(--primary);
+  color: #fffdf9;
 }
 
 .region-score-name {
@@ -2383,6 +2439,345 @@ textarea {
   flex-wrap: wrap;
 }
 
+/* ---------------- 方言変換（地域ことば翻訳）画面 ---------------- */
+
+#translate-container {
+  width: 100%;
+}
+
+.translate-inner {
+  width: 100%;
+  max-width: 920px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.translate-control-card,
+.translate-result-card {
+  padding: 24px;
+}
+
+.translate-result-card {
+  border-left: 6px solid var(--primary);
+}
+
+.translate-region-row {
+  margin-top: 16px;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 12px;
+  align-items: end;
+}
+
+.translate-swap-btn {
+  padding: 9px 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-strong);
+  background-color: var(--bg-soft);
+  color: var(--text-main);
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.14s ease;
+}
+
+.translate-swap-btn:hover {
+  background-color: var(--primary);
+  border-color: var(--primary);
+  color: #fffdf9;
+}
+
+.translate-input-header {
+  margin-top: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.translate-intensity-pills {
+  display: flex;
+  gap: 6px;
+}
+
+.translate-intensity-pills .status-pill {
+  padding: 5px 11px;
+  font-size: 0.78rem;
+}
+
+.translate-textarea {
+  margin-top: 8px;
+  resize: vertical;
+  min-height: 88px;
+  line-height: 1.6;
+  font-size: 0.98rem;
+}
+
+.translate-submit-row {
+  margin-top: 12px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.translate-submit-btn {
+  flex: 0 0 auto;
+  min-width: 240px;
+  padding: 12px 22px;
+  font-size: 0.96rem;
+}
+
+.translate-result-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.translate-result-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.translate-output-box {
+  margin-top: 14px;
+  padding: 18px 20px;
+  border-radius: var(--radius-md);
+  background-color: var(--bg-ocean);
+  border: 1px solid #d7e1dd;
+  font-family: var(--font-serif);
+  font-size: 1.38rem;
+  font-weight: 700;
+  line-height: 1.6;
+  color: var(--text-main);
+}
+
+.translate-intermediate-box {
+  margin-top: 12px;
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+  background-color: var(--bg-soft);
+  font-size: 0.86rem;
+  color: var(--text-muted);
+}
+
+.translate-intermediate-label {
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.translate-changes-section {
+  margin-top: 14px;
+}
+
+.translate-change-label {
+  font-size: 0.72rem;
+  color: var(--text-light);
+}
+
+.sample-chip.is-active {
+  background-color: var(--primary);
+  border-color: var(--primary);
+  color: #fffdf9;
+}
+
+/* ---------------- 解説ポップアップ（モーダル） ---------------- */
+
+.word-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background-color: rgba(31, 36, 33, 0.56);
+  backdrop-filter: blur(3px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.word-modal-dialog {
+  width: 100%;
+  max-width: 680px;
+  max-height: 88vh;
+  overflow-y: auto;
+  padding: 26px 28px;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-strong);
+  box-shadow: 0 20px 44px rgba(31, 36, 33, 0.24);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.word-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.word-modal-hero {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.word-modal-title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.word-modal-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 2rem;
+  font-weight: 800;
+  line-height: 1.25;
+  color: var(--text-main);
+}
+
+.word-modal-reading {
+  margin-top: 4px;
+  font-size: 0.88rem;
+  color: var(--text-light);
+}
+
+.word-modal-meaning-box {
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  background-color: var(--bg-ocean);
+}
+
+.word-modal-meaning-text {
+  margin-top: 2px;
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--text-main);
+}
+
+.word-modal-example-box {
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  background-color: var(--bg-soft);
+}
+
+.word-modal-example-line {
+  font-size: 0.96rem;
+  font-weight: 700;
+}
+
+.word-modal-example-trans {
+  margin-top: 3px;
+  font-size: 0.86rem;
+  color: var(--text-muted);
+}
+
+.word-modal-section {
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-color);
+  background-color: #faf7f0;
+}
+
+.word-modal-section.is-subarea-box {
+  border-left: 4px solid var(--accent);
+  background-color: var(--accent-bg);
+}
+
+.word-modal-section-title {
+  margin: 0 0 6px;
+  font-size: 0.84rem;
+  font-weight: 800;
+  color: var(--primary);
+}
+
+.word-modal-section.is-subarea-box .word-modal-section-title {
+  color: var(--accent);
+}
+
+.word-modal-body-text {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--text-main);
+  line-height: 1.7;
+}
+
+.word-modal-region-meta {
+  margin-top: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.word-modal-trivia {
+  margin: 8px 0 0;
+  padding-top: 8px;
+  border-top: 1px dashed var(--border-strong);
+  font-size: 0.82rem;
+  color: #5b3f14;
+}
+
+.word-modal-related-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+.word-modal-related-chip {
+  padding: 9px 11px;
+  border-radius: 8px;
+  border: 1px solid var(--border-strong);
+  background-color: var(--bg-card);
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  transition: border-color 0.14s ease, background-color 0.14s ease;
+}
+
+.word-modal-related-chip:hover {
+  border-color: var(--primary);
+  background-color: var(--bg-ocean);
+}
+
+.word-modal-related-chip strong {
+  font-family: var(--font-serif);
+  font-size: 0.96rem;
+  color: var(--text-main);
+}
+
+.word-modal-related-chip span {
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+
+.word-modal-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  padding-top: 6px;
+}
+
+.word-modal-link-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}
+
 /* ---------------- フッター ---------------- */
 
 .app-footer {
@@ -2442,9 +2837,12 @@ textarea {
     transform: translateY(0);
   }
 
-  .home-bottom-grid,
-  .home-menu-grid {
+  .home-bottom-grid {
     grid-template-columns: 1fr;
+  }
+
+  .home-menu-grid {
+    grid-template-columns: repeat(2, 1fr);
   }
 
   .filter-toolbar {
@@ -2464,6 +2862,10 @@ textarea {
 
   .home-hero-title {
     font-size: 1.52rem;
+  }
+
+  .home-menu-grid {
+    grid-template-columns: 1fr;
   }
 
   .home-metrics-strip {
@@ -2491,11 +2893,23 @@ textarea {
   .filter-toolbar,
   .quiz-option-row,
   .quiz-choices-grid,
-  .manage-form-grid {
+  .manage-form-grid,
+  .translate-region-row,
+  .word-modal-related-grid,
+  .word-modal-actions {
     grid-template-columns: 1fr;
   }
 
+  .word-modal-dialog {
+    padding: 20px 18px;
+  }
+
+  .translate-submit-btn {
+    width: 100%;
+  }
+
   .region-score-item {
-    grid-template-columns: 105px 1fr 48px;
+    grid-template-columns: 105px 1fr 42px auto;
+    gap: 6px;
   }
 }

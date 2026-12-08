@@ -99,15 +99,24 @@ function saveStringStorage(key, value) {
    2. アプリ全体の状態（State）
    ============================================================ */
 
-const VALID_TABS = ["home", "map", "checker", "dictionary", "quiz", "manage"];
+const VALID_TABS = ["home", "map", "checker", "translate", "dictionary", "quiz", "manage"];
 const DICT_PAGE_SIZE = 24;
 
 const state = {
   activeTab: "home",
   pickupWordId: DEFAULT_DIALECT_WORDS[0].id,
+  activeModalWordId: null,
   checkerQuery: "",
   checkerPrefillForAdd: "",
   checkerSamples: [],
+
+  // 方言変換画面の状態
+  translateSource: "standard",
+  translateTarget: "福岡県",
+  translateInput: "",
+  translateIntensity: "natural", // "natural" | "strong"
+  translateResult: null,
+  translateCopied: false,
 
   // マップ画面の状態（全国 → 地方 → 都道府県の2段階クローズアップに対応）
   isMapPanelOpen: false,      // 最初は大きい日本地図のみ表示し、タップで拡大＆パネルを開く
@@ -264,6 +273,7 @@ function toggleWordChecked(wordId) {
   if (state.activeTab === "checker") renderChecker();
   if (state.activeTab === "dictionary") renderDictionary();
   if (state.activeTab === "quiz") renderQuiz();
+  if (state.activeModalWordId) renderWordModal();
 }
 
 function pickRandomPickupWord() {
@@ -303,6 +313,8 @@ function switchTab(tabName, updateHash = true) {
       state.checkerSamples = generateRandomCheckerSamples();
     }
     renderChecker();
+  } else if (targetTab === "translate") {
+    renderTranslate();
   } else if (targetTab === "dictionary") renderDictionary();
   else if (targetTab === "quiz") renderQuiz();
   else if (targetTab === "manage") renderManage();
@@ -495,7 +507,7 @@ function renderHome() {
       </div>
     </section>
 
-    <!-- 4つのメイン機能（辞典索引スタイル） -->
+    <!-- 6つのメイン機能（辞典索引スタイル） -->
     <div class="home-menu-grid">
       <article class="card home-menu-card">
         <div class="home-menu-index-row">
@@ -518,7 +530,7 @@ function renderHome() {
         </div>
         <h2 class="home-menu-title">方言判定・類似検索</h2>
         <p class="home-menu-desc">
-          聞いた言葉や短いフレーズから「どこの方言か」「どこの表現と音が似ているか」を分析します。
+          聞いた言葉や短いフレーズから「どこの方言か」「どこの表現と音が似ているか」を分析し、地図で場所を確認できます。
         </p>
         <button type="button" class="btn-primary home-menu-btn" data-nav="checker">
           言葉を調べる →
@@ -528,6 +540,20 @@ function renderHome() {
       <article class="card home-menu-card">
         <div class="home-menu-index-row">
           <span class="home-menu-num">03</span>
+          <span class="home-menu-kicker">双方向の方言変換</span>
+        </div>
+        <h2 class="home-menu-title">方言変換</h2>
+        <p class="home-menu-desc">
+          自分の地域の文章を打ち込み、変換したい都道府県を選ぶことで、その土地の語彙や語尾に合わせた文章へ変換します。
+        </p>
+        <button type="button" class="btn-primary home-menu-btn" data-nav="translate">
+          言葉を変換する →
+        </button>
+      </article>
+
+      <article class="card home-menu-card">
+        <div class="home-menu-index-row">
+          <span class="home-menu-num">04</span>
           <span class="home-menu-kicker">都道府県・地区・カテゴリ別</span>
         </div>
         <h2 class="home-menu-title">方言図鑑</h2>
@@ -541,7 +567,7 @@ function renderHome() {
 
       <article class="card home-menu-card">
         <div class="home-menu-index-row">
-          <span class="home-menu-num">04</span>
+          <span class="home-menu-num">05</span>
           <span class="home-menu-kicker">意味当て・区画当て・県当て</span>
         </div>
         <h2 class="home-menu-title">4択クイズ</h2>
@@ -550,6 +576,20 @@ function renderHome() {
         </p>
         <button type="button" class="btn-primary home-menu-btn" data-nav="quiz">
           クイズに挑戦 →
+        </button>
+      </article>
+
+      <article class="card home-menu-card">
+        <div class="home-menu-index-row">
+          <span class="home-menu-num">06</span>
+          <span class="home-menu-kicker">語彙登録・CSV・外部連携</span>
+        </div>
+        <h2 class="home-menu-title">データ追加・連携</h2>
+        <p class="home-menu-desc">
+          地元の方言を手動で登録したり、CSV・JSON・スプレッドシートと連携して自分だけの方言辞典を育てられます。
+        </p>
+        <button type="button" class="btn-primary home-menu-btn" data-nav="manage">
+          追加・連携を開く →
         </button>
       </article>
     </div>
@@ -569,7 +609,7 @@ function renderHome() {
 
         ${
           pickup
-            ? `<div class="pickup-word-box">
+            ? `<div class="pickup-word-box is-tappable-card" data-open-word-modal="${escapeHtml(pickup.id)}">
                 <div class="pickup-top-tags">
                   ${
                     pickupRegion
@@ -598,6 +638,7 @@ function renderHome() {
                 </div>
                 <div class="pickup-meaning">意味：${escapeHtml(pickup.meaning)}</div>
                 <div class="pickup-example">例：「${escapeHtml(pickup.example)}」</div>
+                <div class="card-tap-hint">タップで詳しい解説を開く</div>
               </div>`
             : ""
         }
@@ -1255,7 +1296,7 @@ function renderRegionDetail() {
                 : "";
 
             return `
-              <article class="word-preview-card ${isHighlighted ? "is-highlighted" : ""}">
+              <article class="word-preview-card is-tappable-card ${isHighlighted ? "is-highlighted" : ""}" data-open-word-modal="${escapeHtml(item.id)}">
                 <div class="word-card-top">
                   <div>
                     <div class="word-main-row">
@@ -1291,6 +1332,7 @@ function renderRegionDetail() {
                   <div>例：「${escapeHtml(item.example)}」</div>
                   <div class="word-example-meaning">訳：${escapeHtml(item.exampleMeaning)}</div>
                 </div>
+                <div class="card-tap-hint">タップで詳しい解説・調べる機能を表示</div>
               </article>
             `;
           })
@@ -1575,7 +1617,7 @@ function renderDictionary() {
           : "";
 
       return `
-        <article class="card dictionary-card ${isChecked ? "is-checked-card" : ""}">
+        <article class="card dictionary-card is-tappable-card ${isChecked ? "is-checked-card" : ""}" data-open-word-modal="${escapeHtml(item.id)}">
           <div class="dict-card-header">
             <div class="dict-tags-group">
               ${
@@ -1627,6 +1669,7 @@ function renderDictionary() {
           </div>
           <p class="dict-note">${escapeHtml(item.note)}</p>
           <div class="dict-card-footer">
+            <button type="button" class="icon-action-btn" data-open-word-modal-btn="${escapeHtml(item.id)}">詳しい解説</button>
             ${
               item.wiktionaryUrl
                 ? `<a class="external-lookup-link" href="${escapeHtml(item.wiktionaryUrl)}" target="_blank" rel="noopener noreferrer">Wiktionaryで見る ↗</a>`
@@ -3060,6 +3103,28 @@ function generateRandomCheckerSamples() {
   return shuffleArray(pool).slice(0, 6);
 }
 
+function openMapAtLocation(regionId, prefName, subArea = "all") {
+  state.activeTab = "map";
+  for (const id of VALID_TABS) {
+    const el = document.getElementById(`tab-${id}`);
+    if (el) el.hidden = id !== "map";
+  }
+  if (typeof window !== "undefined" && window.location.hash !== "#map") {
+    window.location.hash = "map";
+  }
+  renderHeader();
+  if (prefName && PREF_BY_NAME[prefName]) {
+    zoomToPrefecture(prefName, subArea || "all");
+  } else if (regionId && REGION_BY_ID[regionId]) {
+    zoomToRegion(regionId, true);
+  } else {
+    zoomToNational();
+  }
+  if (typeof window !== "undefined" && typeof window.scrollTo === "function") {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+}
+
 function renderChecker() {
   const container =
     document.getElementById("checker-container") || ensureCheckerDom();
@@ -3081,14 +3146,21 @@ function renderChecker() {
         <p>調べたい方言やフレーズ、または標準語を入力してみてください。</p>
         <p class="empty-sub">
           単語だけでなく「雨が降りよるけん」「めっちゃ寒いやん」のような文章や、
-          「めんごい」のように少し音が違う言葉でも、どこの方言と似ているかを判定します。
+          「めんごい」のように少し音が違う言葉でも、どこの方言と似ているかを判定し、そのまま地図で確認できます。
         </p>
       </div>
     `;
   } else {
     const top = analysis.topRegion;
+    const bestPref =
+      analysis.bestWord && PREF_BY_NAME[analysis.bestWord.item.prefecture]
+        ? analysis.bestWord.item.prefecture
+        : "";
+    const bestSubArea = analysis.bestWord
+      ? getWordSubArea(analysis.bestWord.item)
+      : "all";
 
-    // 1. 総合判定カード（どこの方言か・どこの方言と似ているか）
+    // 1. 総合判定カード（どこの方言か・地図で確認するボタン付き）
     const verdictHtml = top
       ? `
         <div class="card checker-verdict-card" style="border-left-color:${top.region.activeColor}">
@@ -3103,18 +3175,31 @@ function renderChecker() {
               <p class="verdict-reason">
                 ${
                   analysis.bestWord && analysis.bestWord.score >= 76
-                    ? `もっとも近い方言：<strong>${escapeHtml(analysis.bestWord.item.word)}</strong>（${escapeHtml(analysis.bestWord.item.prefecture)}／意味：${escapeHtml(analysis.bestWord.item.meaning)}）`
+                    ? `もっとも近い方言：<strong>${escapeHtml(analysis.bestWord.item.word)}</strong>（${escapeHtml(analysis.bestWord.item.prefecture)}${
+                        !isWholePrefSubArea(bestSubArea) ? `・${escapeHtml(bestSubArea)}` : ""
+                      }／意味：${escapeHtml(analysis.bestWord.item.meaning)}）`
                     : top.reasons.length > 0
                     ? `一致・類似の根拠：${escapeHtml(top.reasons.join("、"))}`
                     : "語感や文字の並びからこの地域が候補に挙がりました。"
                 }
               </p>
             </div>
-            <button type="button" class="btn-primary" style="flex:0 0 auto;min-width:190px;"
-              data-open-map-region="${top.region.id}"
-              data-open-map-pref="${analysis.bestWord ? escapeHtml(analysis.bestWord.item.prefecture) : ""}">
-              この地域をマップで見る →
-            </button>
+            <div class="verdict-cta-group">
+              <button type="button" class="btn-primary" style="flex:0 0 auto;min-width:190px;"
+                data-open-map-region="${top.region.id}"
+                data-open-map-pref="${escapeHtml(bestPref)}"
+                data-open-map-subarea="${escapeHtml(bestSubArea)}">
+                地図で確認する →
+              </button>
+              ${
+                analysis.bestWord
+                  ? `<button type="button" class="btn-secondary" style="flex:0 0 auto;min-width:160px;"
+                      data-open-word-modal-btn="${escapeHtml(analysis.bestWord.item.id)}">
+                      詳しい解説を開く
+                    </button>`
+                  : ""
+              }
+            </div>
           </div>
 
           ${
@@ -3143,6 +3228,9 @@ function renderChecker() {
                   <div class="region-score-fill" style="width:${entry.percent}%;background-color:${entry.region.activeColor}"></div>
                 </div>
                 <span class="region-score-pct">${entry.percent}%</span>
+                <button type="button" class="score-map-btn" data-open-map-region="${entry.region.id}">
+                  地図で見る
+                </button>
               </div>
             `
               )
@@ -3152,14 +3240,23 @@ function renderChecker() {
       `
       : analysis.meaningMatches.length > 0
       ? `
-        <div class="card checker-verdict-card" style="border-left-color:#10b981">
-          <span class="verdict-confidence" style="background-color:#dcfce7;color:#166534;">標準語の意味から検索</span>
-          <h3 class="verdict-region-title">
-            「${escapeHtml(analysis.query)}」にあたる全国の方言が ${analysis.meaningMatches.length} 件見つかりました
-          </h3>
-          <p class="verdict-reason">
-            下の「同じ意味（標準語）の全国の方言」から、地域ごとの言い方の違いを見比べられます。
-          </p>
+        <div class="card checker-verdict-card" style="border-left-color:#2d6a58">
+          <div class="verdict-top-row">
+            <div>
+              <span class="verdict-confidence" style="background-color:#e5efe9;color:#2d6a58;">標準語の意味から検索</span>
+              <h3 class="verdict-region-title">
+                「${escapeHtml(analysis.query)}」にあたる全国の方言が ${analysis.meaningMatches.length} 件見つかりました
+              </h3>
+              <p class="verdict-reason">
+                下の「同じ意味（標準語）の全国の方言」から、地域ごとの言い方の違いや地図上の場所を見比べられます。
+              </p>
+            </div>
+            <button type="button" class="btn-primary" style="flex:0 0 auto;min-width:190px;"
+              data-open-map-region="${escapeHtml(analysis.meaningMatches[0].regionId)}"
+              data-open-map-pref="${escapeHtml(analysis.meaningMatches[0].prefecture)}">
+              地図で確認する →
+            </button>
+          </div>
         </div>
       `
       : `
@@ -3178,15 +3275,16 @@ function renderChecker() {
         <div class="card checker-section-card">
           <h3 class="section-title">一致・音が似ている方言（${analysis.similarWords.length}件）</h3>
           <p class="section-subtitle">
-            発音（濁点・長音など）の違いも考慮して、近い方言を高い順に並べています
+            カードをタップすると詳しい解説が開きます。各カードの「地図で確認」から場所へすぐ移動できます。
           </p>
           <div class="similar-word-grid">
             ${analysis.similarWords
               .map(({ item, score, reason }) => {
                 const reg = REGION_BY_ID[item.regionId];
                 const isChecked = state.checkedWordIds.includes(item.id);
+                const subAreaLabel = getWordSubArea(item);
                 return `
-                  <article class="similar-word-card">
+                  <article class="similar-word-card is-tappable-card" data-open-word-modal="${escapeHtml(item.id)}">
                     <div class="dict-card-header">
                       <span class="similarity-pill">類似度 ${score}%・${escapeHtml(reason)}</span>
                       <button type="button" class="check-btn ${isChecked ? "is-checked" : ""}" data-check-word="${escapeHtml(item.id)}">
@@ -3209,8 +3307,8 @@ function renderChecker() {
                       }
                       <span class="category-tag">${escapeHtml(item.prefecture)}</span>
                       ${
-                        !isWholePrefSubArea(getWordSubArea(item))
-                          ? `<span class="category-tag is-subarea">${escapeHtml(getWordSubArea(item))}</span>`
+                        !isWholePrefSubArea(subAreaLabel)
+                          ? `<span class="category-tag is-subarea">${escapeHtml(subAreaLabel)}</span>`
                           : ""
                       }
                     </div>
@@ -3218,11 +3316,22 @@ function renderChecker() {
                     <div class="word-example">
                       例：「${escapeHtml(item.example)}」
                     </div>
-                    ${
-                      canSpeak
-                        ? `<div><button type="button" class="icon-action-btn" data-speak="${escapeHtml(item.example)}">音声で聞く</button></div>`
-                        : ""
-                    }
+                    <div class="card-action-footer">
+                      <button type="button" class="icon-action-btn"
+                        data-open-map-region="${escapeHtml(item.regionId)}"
+                        data-open-map-pref="${escapeHtml(item.prefecture)}"
+                        data-open-map-subarea="${escapeHtml(subAreaLabel)}">
+                        地図で確認
+                      </button>
+                      <button type="button" class="icon-action-btn" data-open-word-modal-btn="${escapeHtml(item.id)}">
+                        詳しい解説
+                      </button>
+                      ${
+                        canSpeak
+                          ? `<button type="button" class="icon-action-btn" data-speak="${escapeHtml(item.example)}">聞く</button>`
+                          : ""
+                      }
+                    </div>
                   </article>
                 `;
               })
@@ -3245,8 +3354,9 @@ function renderChecker() {
             ${analysis.meaningMatches
               .map((item) => {
                 const reg = REGION_BY_ID[item.regionId];
+                const subAreaLabel = getWordSubArea(item);
                 return `
-                  <article class="similar-word-card">
+                  <article class="similar-word-card is-tappable-card" data-open-word-modal="${escapeHtml(item.id)}">
                     <div class="dict-tags-group">
                       ${
                         reg
@@ -3255,14 +3365,25 @@ function renderChecker() {
                       }
                       <span class="category-tag">${escapeHtml(item.prefecture)}</span>
                       ${
-                        !isWholePrefSubArea(getWordSubArea(item))
-                          ? `<span class="category-tag is-subarea">${escapeHtml(getWordSubArea(item))}</span>`
+                        !isWholePrefSubArea(subAreaLabel)
+                          ? `<span class="category-tag is-subarea">${escapeHtml(subAreaLabel)}</span>`
                           : ""
                       }
                     </div>
                     <div class="word-text">${escapeHtml(item.word)}</div>
                     <div class="word-meaning">意味：${escapeHtml(item.meaning)}</div>
                     <div class="word-example">例：「${escapeHtml(item.example)}」</div>
+                    <div class="card-action-footer">
+                      <button type="button" class="icon-action-btn"
+                        data-open-map-region="${escapeHtml(item.regionId)}"
+                        data-open-map-pref="${escapeHtml(item.prefecture)}"
+                        data-open-map-subarea="${escapeHtml(subAreaLabel)}">
+                        地図で確認
+                      </button>
+                      <button type="button" class="icon-action-btn" data-open-word-modal-btn="${escapeHtml(item.id)}">
+                        詳しい解説
+                      </button>
+                    </div>
                   </article>
                 `;
               })
@@ -3316,6 +3437,11 @@ function renderChecker() {
                           <div class="word-meaning">意味：${escapeHtml(wItem.meaning)}</div>
                           <div class="wikt-result-actions">
                             <a class="external-lookup-link" href="${escapeHtml(wItem.wiktionaryUrl)}" target="_blank" rel="noopener noreferrer">原文を見る ↗</a>
+                            ${
+                              reg
+                                ? `<button type="button" class="icon-action-btn" data-open-map-region="${escapeHtml(wItem.regionId)}" data-open-map-pref="${PREF_BY_NAME[wItem.prefecture] ? escapeHtml(wItem.prefecture) : ""}">地図で確認</button>`
+                                : ""
+                            }
                             <button type="button" class="btn-secondary" style="flex:0 0 auto;min-width:auto;padding:6px 10px;font-size:0.78rem;" data-import-wikt="${idx}">
                               ${alreadyInDict ? "図鑑に上書き追加" : "図鑑に取り込む"}
                             </button>
@@ -3406,12 +3532,495 @@ function renderChecker() {
 }
 
 /* ============================================================
+   8.6 言葉の詳しい解説ポップアップ（モーダル）& 方言変換画面
+   ============================================================ */
+
+function ensureTranslateAndModalDom() {
+  const nav = document.querySelector(".nav-tabs");
+  if (nav && !nav.querySelector('[data-tab="translate"]')) {
+    const checkerBtn = nav.querySelector('[data-tab="checker"]');
+    const transBtn = document.createElement("button");
+    transBtn.type = "button";
+    transBtn.className = "nav-tab";
+    transBtn.dataset.tab = "translate";
+    transBtn.innerHTML = "<span>方言変換</span>";
+    if (checkerBtn && checkerBtn.nextSibling) {
+      nav.insertBefore(transBtn, checkerBtn.nextSibling);
+    } else {
+      nav.appendChild(transBtn);
+    }
+  }
+
+  const main = document.querySelector("main.main-container");
+  if (main && !document.getElementById("tab-translate")) {
+    const section = document.createElement("section");
+    section.id = "tab-translate";
+    section.className = "page-section translate-page-wrap";
+    section.setAttribute("aria-label", "方言変換画面");
+    section.hidden = state.activeTab !== "translate";
+    section.innerHTML = `
+      <div class="page-topbar">
+        <button type="button" class="back-home-btn" data-go-home>← ホームへ戻る</button>
+        <span class="page-topbar-title">自分の地域の文章を、選んだ地域の方言・言葉に変換する</span>
+      </div>
+      <div id="translate-container"></div>
+    `;
+    main.appendChild(section);
+  }
+
+  let modal = document.getElementById("word-detail-modal");
+  if (!modal && document.body) {
+    modal = document.createElement("div");
+    modal.id = "word-detail-modal";
+    modal.className = "word-modal-backdrop";
+    modal.setAttribute("role", "dialog");
+    modal.setAttribute("aria-modal", "true");
+    modal.setAttribute("aria-labelledby", "word-modal-title");
+    modal.hidden = true;
+    document.body.appendChild(modal);
+  }
+  return modal;
+}
+
+function findRelatedWordsForModal(item) {
+  const all = getAllWords();
+  const baseMeaningTokens = String(item.meaning || "")
+    .split(/[・、。／/（）()\s]+/)
+    .map((t) => t.trim())
+    .filter((t) => t.length >= 2 && !["こと", "もの", "する", "いる", "ある", "とても"].includes(t));
+
+  const candidates = [];
+  for (const other of all) {
+    if (other.id === item.id) continue;
+    let score = 0;
+    if (item.synonymGroup && other.synonymGroup === item.synonymGroup) {
+      score += 10;
+    }
+    for (const tok of baseMeaningTokens) {
+      if (other.meaning && other.meaning.includes(tok)) {
+        score += 3;
+      }
+    }
+    if (score > 0) {
+      if (other.regionId !== item.regionId) score += 2;
+      candidates.push({ other, score });
+    }
+  }
+  candidates.sort((a, b) => b.score - a.score);
+  const picked = [];
+  const seenWords = new Set([`${item.prefecture}:${item.word}`]);
+  for (const entry of candidates) {
+    const key = `${entry.other.prefecture}:${entry.other.word}`;
+    if (seenWords.has(key)) continue;
+    seenWords.add(key);
+    picked.push(entry.other);
+    if (picked.length >= 4) break;
+  }
+  return picked;
+}
+
+function openWordModal(wordId) {
+  const modal =
+    document.getElementById("word-detail-modal") || ensureTranslateAndModalDom();
+  if (!modal) return;
+  const wordExists = getAllWords().some((w) => w.id === wordId);
+  if (!wordExists) return;
+  state.activeModalWordId = wordId;
+  renderWordModal();
+}
+
+function closeWordModal() {
+  state.activeModalWordId = null;
+  const modal = document.getElementById("word-detail-modal");
+  if (modal) {
+    modal.hidden = true;
+    modal.innerHTML = "";
+  }
+}
+
+function renderWordModal() {
+  const modal =
+    document.getElementById("word-detail-modal") || ensureTranslateAndModalDom();
+  if (!modal) return;
+
+  if (!state.activeModalWordId) {
+    modal.hidden = true;
+    modal.innerHTML = "";
+    return;
+  }
+
+  const item = getAllWords().find((w) => w.id === state.activeModalWordId);
+  if (!item) {
+    closeWordModal();
+    return;
+  }
+
+  const region = REGION_BY_ID[item.regionId];
+  const cat = CATEGORY_BY_ID[item.category];
+  const subAreaLabel = getWordSubArea(item);
+  const subAreaObj = !isWholePrefSubArea(subAreaLabel)
+    ? getPrefectureSubAreas(item.prefecture).find((s) => s.name === subAreaLabel)
+    : null;
+  const isChecked = state.checkedWordIds.includes(item.id);
+  const canSpeak = isSpeechSupported();
+  const related = findRelatedWordsForModal(item);
+
+  const googleSearchUrl = `https://www.google.com/search?q=${encodeURIComponent(
+    `${item.word} ${item.prefecture} 方言 意味 語源`
+  )}`;
+  const wiktUrl =
+    item.wiktionaryUrl ||
+    `https://ja.wiktionary.org/wiki/${encodeURIComponent(item.word)}`;
+
+  modal.hidden = false;
+  modal.innerHTML = `
+    <div class="word-modal-dialog card" role="document">
+      <div class="word-modal-header">
+        <div class="dict-tags-group">
+          ${
+            region
+              ? `<span class="dict-region-tag" style="background-color:${region.color};border-color:${region.activeColor}">${escapeHtml(region.name)}</span>`
+              : ""
+          }
+          <span class="category-tag">${escapeHtml(item.prefecture)}</span>
+          ${
+            !isWholePrefSubArea(subAreaLabel)
+              ? `<span class="category-tag is-subarea">${escapeHtml(subAreaLabel)}</span>`
+              : ""
+          }
+          ${cat ? `<span class="category-tag">${escapeHtml(cat.name)}</span>` : ""}
+        </div>
+        <button type="button" id="word-modal-close-btn" class="detail-close-btn" aria-label="解説を閉じる">
+          ✕ 閉じる
+        </button>
+      </div>
+
+      <div class="word-modal-hero">
+        <div class="word-modal-title-row">
+          <div>
+            <h2 id="word-modal-title" class="word-modal-title">${escapeHtml(item.word)}</h2>
+            ${
+              item.word !== item.reading
+                ? `<div class="word-modal-reading">読み：${escapeHtml(item.reading)}</div>`
+                : ""
+            }
+          </div>
+          <div class="word-card-actions">
+            ${
+              canSpeak
+                ? `<button type="button" class="icon-action-btn" data-speak="${escapeHtml(item.example)}">音声で聞く</button>`
+                : ""
+            }
+            <button type="button" class="check-btn ${isChecked ? "is-checked" : ""}" data-check-word="${escapeHtml(item.id)}">
+              ${isChecked ? "覚えた済み" : "覚えた"}
+            </button>
+          </div>
+        </div>
+
+        <div class="word-modal-meaning-box">
+          <span class="dict-meaning-label">標準語の意味</span>
+          <div class="word-modal-meaning-text">${escapeHtml(item.meaning)}</div>
+        </div>
+
+        <div class="word-modal-example-box">
+          <div class="word-modal-example-line">例：「${escapeHtml(item.example)}」</div>
+          <div class="word-modal-example-trans">訳：${escapeHtml(item.exampleMeaning)}</div>
+        </div>
+      </div>
+
+      <div class="word-modal-section">
+        <h3 class="word-modal-section-title">語源・使い方の解説</h3>
+        <p class="word-modal-body-text">${escapeHtml(item.note || "地域で日常的に親しまれている表現です。")}</p>
+      </div>
+
+      ${
+        subAreaObj
+          ? `<div class="word-modal-section is-subarea-box">
+              <h3 class="word-modal-section-title">使われる地区の背景（${escapeHtml(subAreaObj.name)}）</h3>
+              <p class="word-modal-body-text">${escapeHtml(subAreaObj.note)}</p>
+            </div>`
+          : ""
+      }
+
+      ${
+        region
+          ? `<div class="word-modal-section">
+              <h3 class="word-modal-section-title">${escapeHtml(region.name)}の特徴</h3>
+              <p class="word-modal-body-text">${escapeHtml(region.summary)}</p>
+              <div class="word-modal-region-meta">
+                <span><strong>アクセント：</strong>${escapeHtml(region.accentType)}</span>
+                <span><strong>代表語尾：</strong>${region.endingExamples.map((e) => escapeHtml(e)).join("・")}</span>
+              </div>
+              <p class="word-modal-trivia"><strong>豆知識：</strong>${escapeHtml(region.trivia)}</p>
+            </div>`
+          : ""
+      }
+
+      ${
+        related.length > 0
+          ? `<div class="word-modal-section">
+              <h3 class="word-modal-section-title">ほかの地域での近い表現</h3>
+              <div class="word-modal-related-grid">
+                ${related
+                  .map((rel) => {
+                    const relReg = REGION_BY_ID[rel.regionId];
+                    return `
+                      <button type="button" class="word-modal-related-chip" data-open-word-modal-btn="${escapeHtml(rel.id)}">
+                        <strong>${escapeHtml(rel.word)}</strong>
+                        <span>${escapeHtml(rel.prefecture)}${relReg ? `（${escapeHtml(relReg.shortName)}）` : ""}：${escapeHtml(rel.meaning)}</span>
+                      </button>
+                    `;
+                  })
+                  .join("")}
+              </div>
+            </div>`
+          : ""
+      }
+
+      <div class="word-modal-actions">
+        <button type="button" class="btn-primary"
+          data-modal-open-map="${escapeHtml(item.regionId)}"
+          data-open-map-pref="${PREF_BY_NAME[item.prefecture] ? escapeHtml(item.prefecture) : ""}"
+          data-open-map-subarea="${escapeHtml(subAreaLabel)}">
+          地図で確認する →
+        </button>
+        <button type="button" class="btn-secondary" data-modal-run-checker="${escapeHtml(item.word)}">
+          似た方言を判定で探す
+        </button>
+        <a class="btn-secondary word-modal-link-btn" href="${escapeHtml(wiktUrl)}" target="_blank" rel="noopener noreferrer">
+          Wiktionaryで調べる ↗
+        </a>
+        <a class="btn-secondary word-modal-link-btn" href="${googleSearchUrl}" target="_blank" rel="noopener noreferrer">
+          Webで詳しく調べる ↗
+        </a>
+      </div>
+    </div>
+  `;
+}
+
+const TRANSLATE_QUICK_TARGETS = [
+  "standard",
+  "北海道",
+  "青森県",
+  "愛知県",
+  "京都府",
+  "大阪府",
+  "広島県",
+  "高知県",
+  "福岡県",
+  "鹿児島県",
+  "沖縄県",
+];
+
+function buildTranslateLocationOptions(selectedKey) {
+  const stdOption = `<option value="standard" ${
+    selectedKey === "standard" ? "selected" : ""
+  }>標準語（共通語）</option>`;
+  const prefOptions = PREFECTURES.map(
+    (p) =>
+      `<option value="${escapeHtml(p.name)}" ${
+        selectedKey === p.name ? "selected" : ""
+      }>${escapeHtml(p.name)}</option>`
+  ).join("");
+  return stdOption + prefOptions;
+}
+
+function renderTranslate() {
+  let container = document.getElementById("translate-container");
+  if (!container) {
+    ensureTranslateAndModalDom();
+    container = document.getElementById("translate-container");
+  }
+  if (!container) return;
+
+  const canSpeak = isSpeechSupported();
+  const presets =
+    typeof TRANSLATE_PRESETS !== "undefined" ? TRANSLATE_PRESETS : [];
+  const res = state.translateResult;
+  const targetReg = res ? REGION_BY_ID[res.targetRegionId] : null;
+
+  const uniqueChanges = [];
+  if (res && Array.isArray(res.changes)) {
+    const seenChange = new Set();
+    for (const ch of res.changes) {
+      const key = `${ch.from}->${ch.to}`;
+      if (seenChange.has(key)) continue;
+      seenChange.add(key);
+      uniqueChanges.push(ch);
+    }
+  }
+
+  const quickTargetsHtml = TRANSLATE_QUICK_TARGETS.map((key) => {
+    const label = key === "standard" ? "標準語" : key.replace(/[都府県]$/, "");
+    const activeCls = state.translateTarget === key ? "is-active" : "";
+    return `<button type="button" class="sample-chip ${activeCls}" data-translate-target-quick="${escapeHtml(key)}">${escapeHtml(label)}</button>`;
+  }).join("");
+
+  const presetsHtml = presets
+    .map(
+      (p, idx) =>
+        `<button type="button" class="sample-chip" data-translate-preset="${idx}">${escapeHtml(p.label)}</button>`
+    )
+    .join("");
+
+  let resultHtml = "";
+  if (res && res.outputText) {
+    resultHtml = `
+      <div class="card translate-result-card" style="border-left-color:${targetReg ? targetReg.activeColor : "var(--primary)"}">
+        <div class="translate-result-top">
+          <div>
+            <span class="verdict-confidence">${escapeHtml(res.sourceLabel)} → ${escapeHtml(res.targetLabel)}</span>
+            <h3 class="section-title">変換結果</h3>
+          </div>
+          <div class="translate-result-actions">
+            ${
+              canSpeak
+                ? `<button type="button" class="icon-action-btn" data-speak="${escapeHtml(res.outputText)}">音声で聞く</button>`
+                : ""
+            }
+            <button type="button" id="translate-copy-btn" class="icon-action-btn">
+              ${state.translateCopied ? "コピーしました" : "文章をコピー"}
+            </button>
+          </div>
+        </div>
+
+        <div class="translate-output-box">${escapeHtml(res.outputText)}</div>
+
+        ${
+          res.sourceKey !== "standard" && res.intermediateStandard
+            ? `<div class="translate-intermediate-box">
+                <span class="translate-intermediate-label">共通語（標準語）としての解釈：</span>
+                <span>${escapeHtml(res.intermediateStandard)}</span>
+              </div>`
+            : ""
+        }
+
+        <div class="translate-changes-section">
+          <div class="sub-heading">変換された言葉・語尾のポイント（${uniqueChanges.length}件）</div>
+          ${
+            uniqueChanges.length > 0
+              ? `<div class="pattern-match-list">
+                  ${uniqueChanges
+                    .map(
+                      (ch) => `<span class="pattern-match-chip">
+                        <strong>${escapeHtml(ch.from)}</strong> → <strong>${escapeHtml(ch.to)}</strong>
+                        <span class="translate-change-label">（${escapeHtml(ch.label)}）</span>
+                      </span>`
+                    )
+                    .join("")}
+                </div>`
+              : `<p class="empty-sub">この文章に含まれる語彙・語尾はそのままの表現で通じます。文末に地域特有の語尾（「〜だよ」「〜だから」等）を入れると変化が見やすくなります。</p>`
+          }
+        </div>
+
+        <div class="detail-cta-row" style="margin-top:16px;">
+          ${
+            res.targetKey !== "standard"
+              ? `<button type="button" class="btn-primary"
+                  data-open-map-region="${escapeHtml(res.targetRegionId)}"
+                  data-open-map-pref="${escapeHtml(res.targetPrefecture)}">
+                  ${escapeHtml(res.targetPrefecture)}を地図で確認する →
+                </button>`
+              : `<button type="button" class="btn-secondary" data-open-map-region="">
+                  日本地図で見比べる →
+                </button>`
+          }
+          <button type="button" class="btn-secondary" id="translate-check-output-btn">
+            変換した文章を方言判定にかける
+          </button>
+        </div>
+      </div>
+    `;
+  } else {
+    resultHtml = `
+      <div class="card checker-section-card empty-state">
+        <p>自分の地域の文章を入力し、変換したい地域を選んで「方言に変換する」を押してください。</p>
+        <p class="empty-sub">
+          標準語から各都道府県への変換はもちろん、「大阪府 → 青森県」「広島県 → 京都府」のように地域同士の変換にも対応しています。
+        </p>
+      </div>
+    `;
+  }
+
+  container.innerHTML = `
+    <div class="translate-inner">
+      <div class="card translate-control-card">
+        <h2 class="section-title">方言変換（地域ことば翻訳）</h2>
+        <p class="section-subtitle">
+          自分の地域の文章を打ち込み、対象の都道府県を選ぶとその地域に合わせた言い回しや語尾に変換します。
+        </p>
+
+        <form id="translate-form">
+          <div class="translate-region-row">
+            <div class="filter-group">
+              <label for="translate-source-select" class="filter-label">1. 自分の地域（入力元）</label>
+              <select id="translate-source-select" class="select-input">
+                ${buildTranslateLocationOptions(state.translateSource)}
+              </select>
+            </div>
+
+            <button type="button" id="translate-swap-btn" class="translate-swap-btn" title="入力元と変換先を入れ替える">
+              ⇄ 入れ替え
+            </button>
+
+            <div class="filter-group">
+              <label for="translate-target-select" class="filter-label">2. 変換したい地域（対象）</label>
+              <select id="translate-target-select" class="select-input">
+                ${buildTranslateLocationOptions(state.translateTarget)}
+              </select>
+            </div>
+          </div>
+
+          <div class="sample-chips-row">
+            <span class="sample-chips-label">よく使う変換先：</span>
+            ${quickTargetsHtml}
+          </div>
+
+          <div class="translate-input-header">
+            <label for="translate-input-text" class="filter-label">3. 変換したい文章</label>
+            <div class="translate-intensity-pills" role="group" aria-label="方言の強さ">
+              <button type="button" class="status-pill ${state.translateIntensity === "natural" ? "is-active" : ""}" data-translate-intensity="natural">
+                自然な変換
+              </button>
+              <button type="button" class="status-pill ${state.translateIntensity === "strong" ? "is-active" : ""}" data-translate-intensity="strong">
+                方言しっかり
+              </button>
+            </div>
+          </div>
+
+          <textarea
+            id="translate-input-text"
+            class="textarea-input translate-textarea"
+            rows="3"
+            placeholder="例：この料理、とても美味しいですね！疲れたから早く片付けて帰ろう。今日はありがとう、またね。"
+          >${escapeHtml(state.translateInput)}</textarea>
+
+          <div class="translate-submit-row">
+            <button type="submit" class="btn-primary translate-submit-btn">
+              選んだ地域の方言に変換する →
+            </button>
+          </div>
+        </form>
+
+        <div class="sample-chips-row">
+          <span class="sample-chips-label">例文で試す：</span>
+          ${presetsHtml}
+        </div>
+      </div>
+
+      ${resultHtml}
+    </div>
+  `;
+}
+
+/* ============================================================
    9. イベント設定と起動処理
    ============================================================ */
 
 function setupEvents() {
-  // もし古いHTMLから起動されても「方言判定」の枠を用意しておく
+  // もし古いHTMLから起動されても「方言判定」「方言変換」「解説モーダル」の枠を用意しておく
   ensureCheckerDom();
+  ensureTranslateAndModalDom();
 
   // ヘッダーナビゲーション
   document
@@ -3440,17 +4049,11 @@ function setupEvents() {
   document.getElementById("tab-home").addEventListener("click", (e) => {
     const atlasBtn = e.target.closest("[data-atlas-pref]");
     if (atlasBtn) {
-      const prefName = atlasBtn.dataset.atlasPref;
-      const subArea = atlasBtn.dataset.atlasSubarea || "all";
-      state.activeTab = "map";
-      for (const id of VALID_TABS) {
-        const el = document.getElementById(`tab-${id}`);
-        if (el) el.hidden = id !== "map";
-      }
-      if (window.location.hash !== "#map") window.location.hash = "map";
-      renderHeader();
-      zoomToPrefecture(prefName, subArea);
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      openMapAtLocation(
+        null,
+        atlasBtn.dataset.atlasPref,
+        atlasBtn.dataset.atlasSubarea || "all"
+      );
       return;
     }
 
@@ -3475,8 +4078,199 @@ function setupEvents() {
     const speakBtn = e.target.closest("[data-speak]");
     if (speakBtn) {
       speakJapanese(speakBtn.dataset.speak);
+      return;
+    }
+    const modalBtn = e.target.closest("[data-open-word-modal-btn]");
+    if (modalBtn) {
+      openWordModal(modalBtn.dataset.openWordModalBtn);
+      return;
+    }
+    const modalCard = e.target.closest("[data-open-word-modal]");
+    if (modalCard && !e.target.closest("button, a, input, select, textarea")) {
+      openWordModal(modalCard.dataset.openWordModal);
     }
   });
+
+  // 方言変換画面のイベント
+  const translateContainer = document.getElementById("translate-container");
+  if (translateContainer) {
+    const runTranslate = () => {
+      const inputEl = document.getElementById("translate-input-text");
+      if (inputEl) state.translateInput = inputEl.value;
+      state.translateCopied = false;
+      state.translateResult =
+        typeof translateDialectText === "function"
+          ? translateDialectText(
+              state.translateInput,
+              state.translateSource,
+              state.translateTarget,
+              state.translateIntensity
+            )
+          : null;
+      renderTranslate();
+    };
+
+    translateContainer.addEventListener("submit", (e) => {
+      if (e.target.id !== "translate-form") return;
+      e.preventDefault();
+      runTranslate();
+    });
+
+    translateContainer.addEventListener("input", (e) => {
+      if (e.target.id === "translate-input-text") {
+        state.translateInput = e.target.value;
+      }
+    });
+
+    translateContainer.addEventListener("change", (e) => {
+      const inputEl = document.getElementById("translate-input-text");
+      if (inputEl) state.translateInput = inputEl.value;
+      if (e.target.id === "translate-source-select") {
+        state.translateSource = e.target.value;
+        if (state.translateInput.trim()) runTranslate();
+        else renderTranslate();
+      } else if (e.target.id === "translate-target-select") {
+        state.translateTarget = e.target.value;
+        if (state.translateInput.trim()) runTranslate();
+        else renderTranslate();
+      }
+    });
+
+    translateContainer.addEventListener("click", (e) => {
+      const inputEl = document.getElementById("translate-input-text");
+      if (inputEl) state.translateInput = inputEl.value;
+
+      if (e.target.closest("#translate-swap-btn")) {
+        const prevSrc = state.translateSource;
+        state.translateSource = state.translateTarget;
+        state.translateTarget = prevSrc;
+        if (state.translateInput.trim()) runTranslate();
+        else renderTranslate();
+        return;
+      }
+
+      const quickTargetBtn = e.target.closest("[data-translate-target-quick]");
+      if (quickTargetBtn) {
+        state.translateTarget = quickTargetBtn.dataset.translateTargetQuick;
+        if (state.translateInput.trim()) runTranslate();
+        else renderTranslate();
+        return;
+      }
+
+      const intensityBtn = e.target.closest("[data-translate-intensity]");
+      if (intensityBtn) {
+        state.translateIntensity = intensityBtn.dataset.translateIntensity;
+        if (state.translateInput.trim()) runTranslate();
+        else renderTranslate();
+        return;
+      }
+
+      const presetBtn = e.target.closest("[data-translate-preset]");
+      if (presetBtn && typeof TRANSLATE_PRESETS !== "undefined") {
+        const preset = TRANSLATE_PRESETS[Number(presetBtn.dataset.translatePreset)];
+        if (preset) {
+          state.translateSource = preset.source;
+          state.translateTarget = preset.target;
+          state.translateInput = preset.text;
+          state.translateCopied = false;
+          state.translateResult = translateDialectText(
+            preset.text,
+            preset.source,
+            preset.target,
+            state.translateIntensity
+          );
+          renderTranslate();
+        }
+        return;
+      }
+
+      if (e.target.closest("#translate-copy-btn")) {
+        const textToCopy = state.translateResult?.outputText || "";
+        if (textToCopy && navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(textToCopy).catch(() => {});
+        }
+        state.translateCopied = true;
+        renderTranslate();
+        return;
+      }
+
+      if (e.target.closest("#translate-check-output-btn")) {
+        const out = state.translateResult?.outputText || "";
+        if (out) {
+          state.checkerQuery = out;
+          state.wiktLiveStatus = "idle";
+          state.wiktLiveResults = [];
+          switchTab("checker");
+        }
+        return;
+      }
+
+      const speakBtn = e.target.closest("[data-speak]");
+      if (speakBtn) {
+        speakJapanese(speakBtn.dataset.speak);
+        return;
+      }
+
+      const openMapBtn = e.target.closest("[data-open-map-region]");
+      if (openMapBtn) {
+        openMapAtLocation(
+          openMapBtn.dataset.openMapRegion,
+          openMapBtn.dataset.openMapPref,
+          openMapBtn.dataset.openMapSubarea || "all"
+        );
+      }
+    });
+  }
+
+  // 全画面共通：言葉の詳しい解説ポップアップ（モーダル）のイベント
+  const modalEl =
+    document.getElementById("word-detail-modal") || ensureTranslateAndModalDom();
+  if (modalEl) {
+    modalEl.addEventListener("click", (e) => {
+      if (e.target === modalEl || e.target.closest("#word-modal-close-btn")) {
+        closeWordModal();
+        return;
+      }
+
+      const modalWordBtn = e.target.closest("[data-open-word-modal-btn]");
+      if (modalWordBtn) {
+        openWordModal(modalWordBtn.dataset.openWordModalBtn);
+        return;
+      }
+
+      const speakBtn = e.target.closest("[data-speak]");
+      if (speakBtn) {
+        speakJapanese(speakBtn.dataset.speak);
+        return;
+      }
+
+      const checkBtn = e.target.closest("[data-check-word]");
+      if (checkBtn) {
+        toggleWordChecked(checkBtn.dataset.checkWord);
+        return;
+      }
+
+      const mapBtn = e.target.closest("[data-modal-open-map]");
+      if (mapBtn) {
+        const regionId = mapBtn.dataset.modalOpenMap;
+        const prefName = mapBtn.dataset.openMapPref;
+        const subArea = mapBtn.dataset.openMapSubarea || "all";
+        closeWordModal();
+        openMapAtLocation(regionId, prefName, subArea);
+        return;
+      }
+
+      const checkerBtn = e.target.closest("[data-modal-run-checker]");
+      if (checkerBtn) {
+        const q = checkerBtn.dataset.modalRunChecker;
+        closeWordModal();
+        state.checkerQuery = q;
+        state.wiktLiveStatus = "idle";
+        state.wiktLiveResults = [];
+        switchTab("checker");
+      }
+    });
+  }
 
   // 方言判定・類似検索画面のイベント
   const checkerContainer =
@@ -3549,21 +4343,11 @@ function setupEvents() {
 
       const openMapBtn = e.target.closest("[data-open-map-region]");
       if (openMapBtn) {
-        const regionId = openMapBtn.dataset.openMapRegion;
-        const prefName = openMapBtn.dataset.openMapPref;
-        state.activeTab = "map";
-        for (const id of VALID_TABS) {
-          const el = document.getElementById(`tab-${id}`);
-          if (el) el.hidden = id !== "map";
-        }
-        if (window.location.hash !== "#map") window.location.hash = "map";
-        renderHeader();
-        if (prefName && PREF_BY_NAME[prefName]) {
-          zoomToPrefecture(prefName);
-        } else {
-          zoomToRegion(regionId, true);
-        }
-        window.scrollTo({ top: 0, behavior: "smooth" });
+        openMapAtLocation(
+          openMapBtn.dataset.openMapRegion,
+          openMapBtn.dataset.openMapPref,
+          openMapBtn.dataset.openMapSubarea || "all"
+        );
         return;
       }
 
@@ -3585,6 +4369,18 @@ function setupEvents() {
       const checkBtn = e.target.closest("[data-check-word]");
       if (checkBtn) {
         toggleWordChecked(checkBtn.dataset.checkWord);
+        return;
+      }
+
+      const modalBtn = e.target.closest("[data-open-word-modal-btn]");
+      if (modalBtn) {
+        openWordModal(modalBtn.dataset.openWordModalBtn);
+        return;
+      }
+
+      const modalCard = e.target.closest("[data-open-word-modal]");
+      if (modalCard && !e.target.closest("button, a, input, select, textarea")) {
+        openWordModal(modalCard.dataset.openWordModal);
       }
     });
   }
@@ -3684,8 +4480,13 @@ function setupEvents() {
     handleMapPrefActivate(group.dataset.code);
   });
 
-  // マップ画面のキーボード操作（Escで戻る、左右矢印で移動）
+  // キーボード操作（モーダル表示中はEscで閉じる、マップ画面ではEscで戻る・左右矢印で移動）
   document.addEventListener("keydown", (e) => {
+    if (state.activeModalWordId && e.key === "Escape") {
+      e.preventDefault();
+      closeWordModal();
+      return;
+    }
     if (state.activeTab !== "map" || state.mapZoomLevel === "national") return;
     if (["INPUT", "SELECT", "TEXTAREA"].includes(document.activeElement?.tagName)) {
       return;
@@ -3800,6 +4601,18 @@ function setupEvents() {
       state.quiz.mode = "meaning";
       state.quiz.phase = "setup";
       switchTab("quiz");
+      return;
+    }
+
+    const modalBtn = e.target.closest("[data-open-word-modal-btn]");
+    if (modalBtn) {
+      openWordModal(modalBtn.dataset.openWordModalBtn);
+      return;
+    }
+
+    const modalCard = e.target.closest("[data-open-word-modal]");
+    if (modalCard && !e.target.closest("button, a, input, select, textarea")) {
+      openWordModal(modalCard.dataset.openWordModal);
     }
   });
 
@@ -3868,6 +4681,16 @@ function setupEvents() {
     const checkBtn = e.target.closest("[data-check-word]");
     if (checkBtn) {
       toggleWordChecked(checkBtn.dataset.checkWord);
+      return;
+    }
+    const modalBtn = e.target.closest("[data-open-word-modal-btn]");
+    if (modalBtn) {
+      openWordModal(modalBtn.dataset.openWordModalBtn);
+      return;
+    }
+    const modalCard = e.target.closest("[data-open-word-modal]");
+    if (modalCard && !e.target.closest("button, a, input, select, textarea")) {
+      openWordModal(modalCard.dataset.openWordModal);
     }
   });
 
