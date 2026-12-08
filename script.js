@@ -18,13 +18,38 @@ for (const region of DIALECT_REGIONS) {
 }
 
 const PREF_BY_NAME = {};
+const PREF_BY_CODE = {};
 for (const pref of PREFECTURES) {
   PREF_BY_NAME[pref.name] = pref;
+  PREF_BY_CODE[pref.code] = pref;
 }
 
 const CATEGORY_BY_ID = {};
 for (const cat of WORD_CATEGORIES) {
   CATEGORY_BY_ID[cat.id] = cat;
+}
+
+function getPrefectureSubAreas(prefName) {
+  const pref = PREF_BY_NAME[prefName];
+  if (!pref || typeof PREFECTURE_SUBAREAS === "undefined") return [];
+  return PREFECTURE_SUBAREAS[pref.code] || [];
+}
+
+function getTotalSubAreaCount() {
+  if (typeof PREFECTURE_SUBAREAS === "undefined") return 0;
+  return Object.values(PREFECTURE_SUBAREAS).reduce(
+    (sum, list) => sum + (Array.isArray(list) ? list.length : 0),
+    0
+  );
+}
+
+function getWordSubArea(item) {
+  const val = String(item?.subArea || "").trim();
+  return val || "県内全域・その他";
+}
+
+function isWholePrefSubArea(subAreaName) {
+  return subAreaName === "県内全域" || subAreaName === "県内全域・その他";
 }
 
 // localStorage の保存キー
@@ -84,10 +109,12 @@ const state = {
   checkerPrefillForAdd: "",
   checkerSamples: [],
 
-  // マップ画面の状態
-  isMapPanelOpen: false,      // 最初は大きい日本地図のみ表示し、タップでパネルを開く
+  // マップ画面の状態（全国 → 地方 → 都道府県の2段階クローズアップに対応）
+  isMapPanelOpen: false,      // 最初は大きい日本地図のみ表示し、タップで拡大＆パネルを開く
+  mapZoomLevel: "national",   // "national" | "region" | "prefecture"
   selectedRegionId: "kansai",
   selectedPrefecture: null,
+  selectedSubArea: "all",     // "all" | 地区名 | "県内全域・その他"
   detailSubTab: "words",      // "words" | "info"
   detailScopeMode: "pref",    // "pref" | "region"
   detailVisibleLimit: 15,     // 1度に表示する方言数（「もっと見る」で拡張）
@@ -105,6 +132,7 @@ const state = {
   dictSearch: "",
   dictRegion: "all",
   dictPref: "all",
+  dictSubArea: "all",
   dictCategory: "all",
   dictStatus: "all",
   dictPage: 1,
@@ -173,7 +201,7 @@ function getAllWords() {
     _normRead: normalizeKana(item.reading || item.word),
     _fuzzyRead: toFuzzyKana(item.reading || item.word),
     _phonRead: kanaToPhonemes(item.reading || item.word),
-    _searchText: `${item.word} ${item.reading} ${item.meaning} ${item.prefecture} ${item.note}`.toLowerCase(),
+    _searchText: `${item.word} ${item.reading} ${item.meaning} ${item.prefecture} ${item.subArea || ""} ${item.note}`.toLowerCase(),
   }));
 
   return cachedAllWords;
@@ -283,8 +311,92 @@ function switchTab(tabName, updateHash = true) {
 }
 
 /* ============================================================
-   4. ヘッダー & ホーム画面の描画
+   4. ヘッダー & ホーム画面の描画（列島ことばビジュアル付き）
    ============================================================ */
+
+const HOME_ATLAS_CALLOUTS = [
+  {
+    word: "ちゅら",
+    place: "沖縄・本島",
+    regionId: "ryukyu",
+    prefecture: "沖縄県",
+    subArea: "沖縄本島地区",
+    posStyle: "top:24%;left:4%;",
+  },
+  {
+    word: "なまら",
+    place: "北海道・道央",
+    regionId: "hokkaido",
+    prefecture: "北海道",
+    subArea: "道央（札幌・石狩）地区",
+    posStyle: "top:13%;right:5%;",
+  },
+  {
+    word: "へばな",
+    place: "青森・津軽",
+    regionId: "tohoku",
+    prefecture: "青森県",
+    subArea: "津軽地区",
+    posStyle: "top:37%;right:4%;",
+  },
+  {
+    word: "きのどくな",
+    place: "富山",
+    regionId: "hokuriku",
+    prefecture: "富山県",
+    subArea: "all",
+    posStyle: "top:46%;left:36%;",
+  },
+  {
+    word: "じゃけぇ",
+    place: "広島・安芸",
+    regionId: "chugoku",
+    prefecture: "広島県",
+    subArea: "安芸（広島市・西部）地区",
+    posStyle: "top:62%;left:14%;",
+  },
+  {
+    word: "おおきに",
+    place: "京都・洛中",
+    regionId: "kansai",
+    prefecture: "京都府",
+    subArea: "京都市内（洛中）地区",
+    posStyle: "top:67%;right:15%;",
+  },
+  {
+    word: "ばり",
+    place: "福岡・博多",
+    regionId: "kyushu",
+    prefecture: "福岡県",
+    subArea: "福岡・博多（筑前）地区",
+    posStyle: "top:82%;left:4%;",
+  },
+];
+
+function buildHomeAtlasSvgMarkup() {
+  if (typeof JAPAN_MAP_SVG === "undefined") return "";
+  const [vx, vy, vw, vh] = JAPAN_MAP_SVG.viewBox;
+  const inset = JAPAN_MAP_SVG.insetFrame;
+  const boundaryPts = JAPAN_MAP_SVG.boundaryLine
+    .map(([x, y]) => `${x},${y}`)
+    .join(" ");
+
+  const pathsHtml = PREFECTURES.map((pref) => {
+    const geom = JAPAN_MAP_SVG.prefectures[pref.code];
+    const region = REGION_BY_ID[pref.regionId];
+    if (!geom || !region) return "";
+    return `<path d="${geom.d}" fill="${region.color}" stroke="#fffdf9" stroke-width="1" stroke-linejoin="round" data-atlas-pref-path="${escapeHtml(pref.name)}"></path>`;
+  }).join("");
+
+  return `
+    <svg class="home-atlas-svg" viewBox="${vx} ${vy} ${vw} ${vh}" role="img" aria-label="日本列島の方言分布シルエット">
+      <rect x="${inset.x}" y="${inset.y}" width="${inset.width}" height="${inset.height}" rx="8"
+        fill="#f9f6ee" fill-opacity="0.72" stroke="#b9b09c" stroke-width="1.2" stroke-dasharray="4 4"></rect>
+      ${pathsHtml}
+      <polyline points="${boundaryPts}" fill="none" stroke="#8a7f6d" stroke-width="1.8" stroke-dasharray="5 4" stroke-linecap="round"></polyline>
+    </svg>
+  `;
+}
 
 function renderHeader() {
   const allWords = getAllWords();
@@ -299,7 +411,7 @@ function renderHeader() {
 function renderHome() {
   const container = document.getElementById("tab-home");
   const allWords = getAllWords();
-  const extraCount = state.customWords.length + state.syncedWords.length;
+  const totalSubAreas = getTotalSubAreaCount();
   const checkedCount = state.checkedWordIds.filter((id) =>
     allWords.some((w) => w.id === id)
   ).length;
@@ -311,87 +423,130 @@ function renderHome() {
   }
   const pickupRegion = pickup ? REGION_BY_ID[pickup.regionId] : null;
   const pickupCat = pickup ? CATEGORY_BY_ID[pickup.category] : null;
+  const pickupSubArea = pickup ? getWordSubArea(pickup) : "";
   const canSpeak = isSpeechSupported();
 
-  container.innerHTML = `
-    <!-- ヒーローバナー -->
-    <div class="card home-hero">
-      <div>
-        <span class="home-hero-badge">47都道府県すべて収録・ビルド不要で公開可能</span>
-        <h1 class="home-hero-title">日本の方言を、地図・図鑑・クイズでめぐろう。</h1>
-        <p class="home-hero-desc">
-          画面ごとの役割をすっきり分けたホーム画面です。地図で地域ごとの境界や特徴を見比べたり、
-          図鑑で検索したり、4択クイズで楽しく方言を覚えたりできます。
-        </p>
-      </div>
-      <div class="home-stats-grid">
-        <div class="home-stat-box">
-          <div class="home-stat-num">${allWords.length}</div>
-          <div class="home-stat-label">収録方言数</div>
-        </div>
-        <div class="home-stat-box">
-          <div class="home-stat-num">47</div>
-          <div class="home-stat-label">対応都道府県</div>
-        </div>
-        <div class="home-stat-box">
-          <div class="home-stat-num">${checkedCount}</div>
-          <div class="home-stat-label">覚えた方言</div>
-        </div>
-        <div class="home-stat-box">
-          <div class="home-stat-num">${extraCount}</div>
-          <div class="home-stat-label">追加・連携語数</div>
-        </div>
-      </div>
-    </div>
+  const calloutsHtml = HOME_ATLAS_CALLOUTS.map(
+    (c) => `
+      <button
+        type="button"
+        class="home-atlas-callout"
+        style="${c.posStyle}"
+        data-atlas-pref="${escapeHtml(c.prefecture)}"
+        data-atlas-subarea="${escapeHtml(c.subArea)}"
+      >
+        <span class="atlas-callout-word">${escapeHtml(c.word)}</span>
+        <span class="atlas-callout-place">${escapeHtml(c.place)}</span>
+      </button>
+    `
+  ).join("");
 
-    <!-- 4つのメイン機能ランチャー（2×2グリッド） -->
+  container.innerHTML = `
+    <!-- ヒーロー：左に辞典見出し・統計、右に日本列島ことば図ビジュアル -->
+    <section class="card home-hero">
+      <div class="home-hero-copy">
+        <div class="home-seal-row">
+          <span class="home-seal-tag">全国ことば地図帳</span>
+          <span class="home-kicker">四十七都道府県・${totalSubAreas}地区対応</span>
+        </div>
+        <h1 class="home-hero-title">列島のことばを、<br />地図と辞典でたどる。</h1>
+        <p class="home-hero-desc">
+          北の「なまら」から南の「ちゅら」まで、風土と暮らしに根ざした日本の方言をまとめました。
+          地方・県・地区へと段階的に拡大できる実寸地図のほか、発音の近さから地域を調べる判定機能、図鑑、4択クイズを備えています。
+        </p>
+
+        <div class="home-hero-actions">
+          <button type="button" class="btn-primary home-cta-btn" data-nav="map">
+            地図からことばを探す →
+          </button>
+          <button type="button" class="btn-secondary home-cta-btn" data-nav="checker">
+            言葉から地域を判定する
+          </button>
+        </div>
+
+        <dl class="home-metrics-strip">
+          <div class="home-metric-item">
+            <dt>収録方言</dt>
+            <dd><strong>${allWords.length}</strong> 語</dd>
+          </div>
+          <div class="home-metric-item">
+            <dt>対応地域</dt>
+            <dd><strong>47</strong> 都道府県</dd>
+          </div>
+          <div class="home-metric-item">
+            <dt>県内地区分類</dt>
+            <dd><strong>${totalSubAreas}</strong> 地区</dd>
+          </div>
+          <div class="home-metric-item">
+            <dt>習得済み</dt>
+            <dd><strong>${checkedCount}</strong> 語</dd>
+          </div>
+        </dl>
+      </div>
+
+      <div class="home-atlas-panel">
+        <div class="home-atlas-header">
+          <span class="home-atlas-caption">列島ことば図 ― 気になる札をクリックして拡大表示</span>
+        </div>
+        <div class="home-atlas-visual">
+          ${buildHomeAtlasSvgMarkup()}
+          ${calloutsHtml}
+        </div>
+      </div>
+    </section>
+
+    <!-- 4つのメイン機能（辞典索引スタイル） -->
     <div class="home-menu-grid">
       <article class="card home-menu-card">
-        <div class="home-menu-icon-wrap" aria-hidden="true">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"></polygon><line x1="8" y1="2" x2="8" y2="18"></line><line x1="16" y1="6" x2="16" y2="22"></line></svg>
+        <div class="home-menu-index-row">
+          <span class="home-menu-num">01</span>
+          <span class="home-menu-kicker">実寸シルエット地図</span>
         </div>
         <h2 class="home-menu-title">方言マップ</h2>
         <p class="home-menu-desc">
-          47都道府県を10の方言区画で色分けした日本地図です。東西方言の境界線や県ごとの言葉をゆったり確認できます。
+          全国地図から10方言区画へ拡大し、さらに県を選んで「〇〇地区」ごとの細かな言葉まで見比べられます。
         </p>
         <button type="button" class="btn-primary home-menu-btn" data-nav="map">
           マップを開く →
         </button>
       </article>
 
-      <article class="card home-menu-card is-checker">
-        <div class="home-menu-icon-wrap" aria-hidden="true">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+      <article class="card home-menu-card">
+        <div class="home-menu-index-row">
+          <span class="home-menu-num">02</span>
+          <span class="home-menu-kicker">音韻・語尾・類似検索</span>
         </div>
         <h2 class="home-menu-title">方言判定・類似検索</h2>
         <p class="home-menu-desc">
-          気になる言葉やセリフを入力すると「どこの方言か」「どこの方言と似ているか」を自動で分析して表示します。
+          聞いた言葉や短いフレーズから「どこの方言か」「どこの表現と音が似ているか」を分析します。
         </p>
         <button type="button" class="btn-primary home-menu-btn" data-nav="checker">
           言葉を調べる →
         </button>
       </article>
 
-      <article class="card home-menu-card is-dict">
-        <div class="home-menu-icon-wrap" aria-hidden="true">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+      <article class="card home-menu-card">
+        <div class="home-menu-index-row">
+          <span class="home-menu-num">03</span>
+          <span class="home-menu-kicker">都道府県・地区・カテゴリ別</span>
         </div>
         <h2 class="home-menu-title">方言図鑑</h2>
         <p class="home-menu-desc">
-          キーワード・都道府県・カテゴリ別に方言を探せる図鑑です。音声読み上げや「覚えた！」チェックで進捗を残せます。
+          都道府県だけでなく「津軽地区」「播州地区」など細かな地区名やキーワードから方言を引ける辞典です。
         </p>
         <button type="button" class="btn-primary home-menu-btn" data-nav="dictionary">
           図鑑を見る →
         </button>
       </article>
 
-      <article class="card home-menu-card is-quiz">
-        <div class="home-menu-icon-wrap" aria-hidden="true">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+      <article class="card home-menu-card">
+        <div class="home-menu-index-row">
+          <span class="home-menu-num">04</span>
+          <span class="home-menu-kicker">意味当て・区画当て・県当て</span>
         </div>
         <h2 class="home-menu-title">4択クイズ</h2>
         <p class="home-menu-desc">
-          意味当て・地域当て・都道府県当ての3モードに対応。図鑑に登録されている方言から自動で問題を作成します。
+          意味や使用地域を4択で出題。収録されている方言データからランダムに問題を作成します。
         </p>
         <button type="button" class="btn-primary home-menu-btn" data-nav="quiz">
           クイズに挑戦 →
@@ -399,13 +554,13 @@ function renderHome() {
       </article>
     </div>
 
-    <!-- 下段：今日のピックアップ方言 + データ追加・連携案内 -->
+    <!-- 下段：今日のおすすめ方言 + データ追加・連携案内 -->
     <div class="home-bottom-grid">
       <article class="card home-pickup-card">
         <div class="pickup-header">
           <div>
-            <h2 class="section-title">今日のおすすめ方言</h2>
-            <p class="section-subtitle">毎回ランダムに1語ピックアップします</p>
+            <h2 class="section-title">今日のことば抄</h2>
+            <p class="section-subtitle">収録語彙からランダムに1語を取り上げます</p>
           </div>
           <button type="button" id="pickup-shuffle-btn" class="btn-secondary" style="flex:0 0 auto;min-width:auto;">
             別の方言を見る
@@ -422,6 +577,11 @@ function renderHome() {
                       : ""
                   }
                   <span class="category-tag">${escapeHtml(pickup.prefecture)}</span>
+                  ${
+                    !isWholePrefSubArea(pickupSubArea)
+                      ? `<span class="category-tag is-subarea">${escapeHtml(pickupSubArea)}</span>`
+                      : ""
+                  }
                   ${
                     pickupCat
                       ? `<span class="category-tag">${escapeHtml(pickupCat.name)}</span>`
@@ -445,13 +605,13 @@ function renderHome() {
 
       <article class="card home-manage-card">
         <div>
-          <h2 class="section-title">方言を増やす・外部連携</h2>
-          <p class="section-subtitle">自分だけのオリジナル方言集に育てられます</p>
+          <h2 class="section-title">語彙の追加・外部連携</h2>
+          <p class="section-subtitle">地域や地区ごとの言葉を自分で追記できます</p>
         </div>
         <ul class="manage-banner-list">
-          <li><strong>1語ずつ追加</strong>：知っている地元の方言をフォームから登録</li>
-          <li><strong>CSV / JSON 一括取込</strong>：Excel等で作った表を一気に読み込み</li>
-          <li><strong>Googleスプレッドシート / GitHub連携</strong>：外部URLから自動取得</li>
+          <li><strong>1語ずつ登録</strong>：都道府県と地区（〇〇地区）を指定して記録</li>
+          <li><strong>CSV / JSON 取込</strong>：Excel等で作った語彙表をまとめて反映</li>
+          <li><strong>スプレッドシート / GitHub 連携</strong>：公開URLから自動読込</li>
         </ul>
         <button type="button" class="btn-secondary" data-nav="manage">
           データ追加・連携画面へ →
@@ -462,42 +622,321 @@ function renderHome() {
 }
 
 /* ============================================================
-   5. 方言マップ & 詳細パネルの描画
+   5. 方言マップ（実47都道府県・2段階ズーム）& 詳細パネルの描画
    ============================================================ */
 
-const PADDING = 18;
-const TILE_W = 40;
-const TILE_H = 34;
-const GAP = 5;
-const SVG_WIDTH = PADDING * 2 + 14 * TILE_W + 13 * GAP;
-const SVG_HEIGHT = PADDING * 2 + 13 * TILE_H + 12 * GAP;
+let currentMapViewBox = null;
+let mapZoomAnimFrame = null;
 
-function gridX(col) {
-  return PADDING + col * (TILE_W + GAP) - GAP / 2;
-}
-function gridY(row) {
-  return PADDING + row * (TILE_H + GAP) - GAP / 2;
+function isSinglePrefRegion(regionId) {
+  return PREFECTURES.filter((p) => p.regionId === regionId).length <= 1;
 }
 
-const EAST_WEST_BOUNDARY_POINTS = [
-  `${gridX(10)},${gridY(4) - 10}`,
-  `${gridX(10)},${gridY(6)}`,
-  `${gridX(8)},${gridY(6)}`,
-  `${gridX(8)},${gridY(7)}`,
-  `${gridX(9)},${gridY(7)}`,
-  `${gridX(9)},${gridY(10) + 6}`,
-].join(" ");
+function zoomToNational() {
+  state.mapZoomLevel = "national";
+  state.isMapPanelOpen = false;
+  state.selectedPrefecture = null;
+  state.selectedSubArea = "all";
+  renderMap();
+}
+
+function zoomToRegion(regionId, openPanel = true) {
+  const targetRegion = REGION_BY_ID[regionId] || DIALECT_REGIONS[0];
+  state.selectedRegionId = targetRegion.id;
+  state.selectedSubArea = "all";
+  state.detailVisibleLimit = 15;
+  state.isMapPanelOpen = openPanel;
+
+  const regionPrefs = PREFECTURES.filter((p) => p.regionId === targetRegion.id);
+  if (regionPrefs.length === 1) {
+    state.selectedPrefecture = regionPrefs[0].name;
+    state.mapZoomLevel = "prefecture";
+    state.detailScopeMode = "pref";
+  } else {
+    state.selectedPrefecture = null;
+    state.mapZoomLevel = "region";
+    state.detailScopeMode = "region";
+  }
+
+  renderMap();
+  if (openPanel) renderRegionDetail();
+}
+
+function zoomToPrefecture(prefName, subArea = "all") {
+  const pref = PREF_BY_NAME[prefName];
+  if (!pref) return;
+  state.selectedRegionId = pref.regionId;
+  state.selectedPrefecture = pref.name;
+  state.selectedSubArea = subArea || "all";
+  state.mapZoomLevel = "prefecture";
+  state.detailScopeMode = "pref";
+  state.detailSubTab = "words";
+  state.detailVisibleLimit = 15;
+  state.isMapPanelOpen = true;
+
+  renderMap();
+  renderRegionDetail();
+}
+
+function stepRegion(delta) {
+  const currentIdx = DIALECT_REGIONS.findIndex(
+    (r) => r.id === state.selectedRegionId
+  );
+  const baseIdx = currentIdx >= 0 ? currentIdx : 0;
+  const nextIdx =
+    (baseIdx + delta + DIALECT_REGIONS.length) % DIALECT_REGIONS.length;
+  zoomToRegion(DIALECT_REGIONS[nextIdx].id, true);
+}
+
+function stepPrefecture(delta) {
+  if (
+    state.mapZoomLevel === "prefecture" &&
+    !isSinglePrefRegion(state.selectedRegionId)
+  ) {
+    const regionPrefs = PREFECTURES.filter(
+      (p) => p.regionId === state.selectedRegionId
+    );
+    const idx = regionPrefs.findIndex(
+      (p) => p.name === state.selectedPrefecture
+    );
+    const baseIdx = idx >= 0 ? idx : 0;
+    const nextIdx = (baseIdx + delta + regionPrefs.length) % regionPrefs.length;
+    zoomToPrefecture(regionPrefs[nextIdx].name);
+    return;
+  }
+  stepRegion(delta);
+}
+
+function goMapStepBack() {
+  if (
+    state.mapZoomLevel === "prefecture" &&
+    !isSinglePrefRegion(state.selectedRegionId)
+  ) {
+    zoomToRegion(state.selectedRegionId, true);
+  } else {
+    zoomToNational();
+  }
+}
+
+function fitBBoxToMapViewBox(bbox, padRatio, minW) {
+  if (typeof JAPAN_MAP_SVG === "undefined" || !bbox) {
+    return [0, 0, 800, 840];
+  }
+  const canvasW = JAPAN_MAP_SVG.width;
+  const canvasH = JAPAN_MAP_SVG.height;
+  const aspect = canvasW / canvasH;
+
+  const neededW = Math.max(
+    bbox.w * (1 + padRatio * 2),
+    bbox.h * (1 + padRatio * 2) * aspect
+  );
+  const w = Math.min(canvasW, Math.max(minW, neededW));
+  const h = w / aspect;
+
+  let x = bbox.x + bbox.w / 2 - w / 2;
+  let y = bbox.y + bbox.h / 2 - h / 2;
+
+  x = Math.max(0, Math.min(canvasW - w, x));
+  y = Math.max(0, Math.min(canvasH - h, y));
+
+  return [
+    Math.round(x * 10) / 10,
+    Math.round(y * 10) / 10,
+    Math.round(w * 10) / 10,
+    Math.round(h * 10) / 10,
+  ];
+}
+
+function computeTargetViewBox() {
+  if (typeof JAPAN_MAP_SVG === "undefined") {
+    return [0, 0, 800, 840];
+  }
+  const fullVb = JAPAN_MAP_SVG.viewBox;
+
+  if (state.mapZoomLevel === "prefecture" && state.selectedPrefecture) {
+    const pref = PREF_BY_NAME[state.selectedPrefecture];
+    const geom = pref ? JAPAN_MAP_SVG.prefectures[pref.code] : null;
+    if (geom) {
+      return fitBBoxToMapViewBox(geom.bbox, 0.65, 165);
+    }
+  }
+
+  if (
+    state.mapZoomLevel === "region" ||
+    state.mapZoomLevel === "prefecture"
+  ) {
+    const rb = JAPAN_MAP_SVG.regionBBoxes[state.selectedRegionId];
+    if (rb) {
+      return fitBBoxToMapViewBox(rb, 0.24, 225);
+    }
+  }
+
+  return fullVb.slice();
+}
+
+function animateMapViewBox(svg, targetVb) {
+  if (!svg) return;
+  const targetStr = targetVb.join(" ");
+
+  if (
+    !currentMapViewBox ||
+    typeof window === "undefined" ||
+    typeof window.requestAnimationFrame !== "function"
+  ) {
+    currentMapViewBox = targetVb.slice();
+    svg.setAttribute("viewBox", targetStr);
+    return;
+  }
+
+  const startVb = currentMapViewBox.slice();
+  const changed = startVb.some((v, i) => Math.abs(v - targetVb[i]) > 0.5);
+  if (!changed) {
+    currentMapViewBox = targetVb.slice();
+    svg.setAttribute("viewBox", targetStr);
+    return;
+  }
+
+  if (mapZoomAnimFrame) {
+    window.cancelAnimationFrame(mapZoomAnimFrame);
+    mapZoomAnimFrame = null;
+  }
+
+  const duration = 380;
+  const startTime =
+    typeof performance !== "undefined" ? performance.now() : Date.now();
+
+  const step = (now) => {
+    const elapsed = Math.max(0, now - startTime);
+    const t = Math.min(1, elapsed / duration);
+    const eased = 1 - Math.pow(1 - t, 3);
+
+    const frameVb = startVb.map(
+      (s, idx) => Math.round((s + (targetVb[idx] - s) * eased) * 10) / 10
+    );
+    currentMapViewBox = frameVb;
+    svg.setAttribute("viewBox", frameVb.join(" "));
+
+    if (t < 1) {
+      mapZoomAnimFrame = window.requestAnimationFrame(step);
+    } else {
+      currentMapViewBox = targetVb.slice();
+      svg.setAttribute("viewBox", targetStr);
+      mapZoomAnimFrame = null;
+    }
+  };
+
+  mapZoomAnimFrame = window.requestAnimationFrame(step);
+}
 
 function updateMapStatusBar() {
   const bar = document.getElementById("map-status-bar");
+  if (!bar) return;
   const hoveredPref = PREFECTURES.find((p) => p.code === state.hoveredPrefCode);
   if (hoveredPref) {
     const region = REGION_BY_ID[hoveredPref.regionId];
-    bar.innerHTML = `<strong>${escapeHtml(hoveredPref.name)}</strong> は <strong style="color:${region.activeColor}">${escapeHtml(region.name)}</strong> エリアです（クリックで右側に方言を表示）`;
-  } else {
-    bar.textContent =
-      "地図上の気になる県をクリックして、言葉の特徴を比べてみましょう";
+    if (state.mapZoomLevel === "national") {
+      bar.innerHTML = `<strong>${escapeHtml(hoveredPref.name)}</strong>（<strong style="color:${region.activeColor}">${escapeHtml(region.name)}</strong>）― クリックで地方をクローズアップ`;
+    } else if (
+      state.mapZoomLevel === "region" &&
+      hoveredPref.regionId === state.selectedRegionId
+    ) {
+      bar.innerHTML = `<strong>${escapeHtml(hoveredPref.name)}</strong> ― クリックでこの県へ拡大し、県内地区（〇〇地区）を見る`;
+    } else if (hoveredPref.regionId !== state.selectedRegionId) {
+      bar.innerHTML = `<strong>${escapeHtml(hoveredPref.name)}</strong>（${escapeHtml(region.name)}）― クリックで${escapeHtml(region.shortName)}へ切り替え`;
+    } else {
+      bar.innerHTML = `<strong>${escapeHtml(hoveredPref.name)}</strong> を表示中（クリックでフォーカス）`;
+    }
+    return;
   }
+
+  if (state.mapZoomLevel === "national") {
+    bar.textContent =
+      "日本地図上の気になる地方（都道府県）をクリックするとクローズアップします";
+  } else if (state.mapZoomLevel === "region") {
+    const reg = REGION_BY_ID[state.selectedRegionId];
+    bar.innerHTML = `<strong>${escapeHtml(reg.name)}</strong> を拡大表示中 ― 県をクリックするとさらに拡大して地区ごとの方言を見られます`;
+  } else {
+    const reg = REGION_BY_ID[state.selectedRegionId];
+    bar.innerHTML = `<strong>${escapeHtml(state.selectedPrefecture)}</strong>（${escapeHtml(reg.name)}）を表示中 ― 右パネルで地区ごとに絞り込めます`;
+  }
+}
+
+function renderMapZoomNav() {
+  const nav = document.getElementById("map-zoom-nav");
+  const prevEdge = document.getElementById("map-arrow-prev");
+  const nextEdge = document.getElementById("map-arrow-next");
+  if (!nav) return;
+
+  const isZoomed = state.mapZoomLevel !== "national";
+  nav.hidden = !isZoomed;
+  if (prevEdge) prevEdge.hidden = !isZoomed;
+  if (nextEdge) nextEdge.hidden = !isZoomed;
+
+  if (!isZoomed) {
+    nav.innerHTML = "";
+    return;
+  }
+
+  const region = REGION_BY_ID[state.selectedRegionId] || DIALECT_REGIONS[0];
+  const singlePref = isSinglePrefRegion(region.id);
+  const isPrefZoom = state.mapZoomLevel === "prefecture";
+
+  const backButtonsHtml =
+    isPrefZoom && !singlePref
+      ? `
+        <button type="button" class="zoom-nav-btn is-back" data-map-back="region">
+          ← ${escapeHtml(region.shortName)}へ戻る
+        </button>
+        <button type="button" class="zoom-nav-btn" data-map-back="national">
+          全国へ
+        </button>
+      `
+      : `
+        <button type="button" class="zoom-nav-btn is-back" data-map-back="national">
+          ← 全国へ戻る
+        </button>
+      `;
+
+  const breadcrumbHtml = isPrefZoom
+    ? `日本全国 <span class="crumb-sep">›</span> ${escapeHtml(region.shortName)} <span class="crumb-sep">›</span> <strong>${escapeHtml(state.selectedPrefecture)}</strong>`
+    : `日本全国 <span class="crumb-sep">›</span> <strong>${escapeHtml(region.name)}</strong>`;
+
+  let stepControlsHtml = "";
+  if (isPrefZoom && !singlePref) {
+    stepControlsHtml = `
+      <button type="button" class="zoom-nav-btn" data-map-step-pref="-1" title="同じ地方の前の県へ">
+        ‹ 前の県
+      </button>
+      <button type="button" class="zoom-nav-btn" data-map-step-pref="1" title="同じ地方の次の県へ">
+        次の県 ›
+      </button>
+      <button type="button" class="zoom-nav-btn is-subtle" data-map-step-region="-1" title="前の地方へ">
+        ‹ 地方
+      </button>
+      <button type="button" class="zoom-nav-btn is-subtle" data-map-step-region="1" title="次の地方へ">
+        地方 ›
+      </button>
+    `;
+    if (prevEdge) prevEdge.setAttribute("aria-label", "前の県へ移動");
+    if (nextEdge) nextEdge.setAttribute("aria-label", "次の県へ移動");
+  } else {
+    stepControlsHtml = `
+      <button type="button" class="zoom-nav-btn" data-map-step-region="-1" title="前の地方へ">
+        ‹ 前の地方
+      </button>
+      <button type="button" class="zoom-nav-btn" data-map-step-region="1" title="次の地方へ">
+        次の地方 ›
+      </button>
+    `;
+    if (prevEdge) prevEdge.setAttribute("aria-label", "前の地方へ移動");
+    if (nextEdge) nextEdge.setAttribute("aria-label", "次の地方へ移動");
+  }
+
+  nav.innerHTML = `
+    <div class="zoom-nav-left">${backButtonsHtml}</div>
+    <div class="zoom-nav-crumb">${breadcrumbHtml}</div>
+    <div class="zoom-nav-right">${stepControlsHtml}</div>
+  `;
 }
 
 function renderMap() {
@@ -507,113 +946,215 @@ function renderMap() {
   }
 
   const boundaryBtn = document.getElementById("boundary-toggle-btn");
-  boundaryBtn.classList.toggle("is-on", state.showBoundary);
+  if (boundaryBtn) {
+    boundaryBtn.classList.toggle("is-on", state.showBoundary);
+  }
 
   const filterBar = document.getElementById("macro-filter-bar");
-  let filterHtml = `
-    <button type="button" class="macro-chip ${state.macroFilter === "all" ? "is-active" : ""}" data-macro="all">
-      すべて表示
-    </button>
-  `;
-  for (const group of MACRO_GROUPS) {
-    const activeClass = state.macroFilter === group.id ? "is-active" : "";
-    filterHtml += `
-      <button type="button" class="macro-chip ${activeClass}" data-macro="${group.id}">
-        <span class="color-dot" style="background-color:${group.badgeColor}"></span>
-        ${escapeHtml(group.name)}
+  if (filterBar) {
+    let filterHtml = `
+      <button type="button" class="macro-chip ${state.macroFilter === "all" ? "is-active" : ""}" data-macro="all">
+        すべて表示
       </button>
     `;
+    for (const group of MACRO_GROUPS) {
+      const activeClass = state.macroFilter === group.id ? "is-active" : "";
+      filterHtml += `
+        <button type="button" class="macro-chip ${activeClass}" data-macro="${group.id}">
+          <span class="color-dot" style="background-color:${group.badgeColor}"></span>
+          ${escapeHtml(group.name)}
+        </button>
+      `;
+    }
+    filterBar.innerHTML = filterHtml;
   }
-  filterBar.innerHTML = filterHtml;
 
   const descBox = document.getElementById("macro-description-box");
-  const activeMacro = MACRO_GROUPS.find((m) => m.id === state.macroFilter);
-  if (activeMacro) {
-    descBox.hidden = false;
-    descBox.innerHTML = `<strong>${escapeHtml(activeMacro.name)}：</strong>${escapeHtml(activeMacro.description)}`;
-  } else {
-    descBox.hidden = true;
+  if (descBox) {
+    const activeMacro = MACRO_GROUPS.find((m) => m.id === state.macroFilter);
+    if (activeMacro) {
+      descBox.hidden = false;
+      descBox.innerHTML = `<strong>${escapeHtml(activeMacro.name)}：</strong>${escapeHtml(activeMacro.description)}`;
+    } else {
+      descBox.hidden = true;
+    }
   }
+
+  renderMapZoomNav();
 
   const svg = document.getElementById("japan-map");
-  svg.setAttribute("viewBox", `0 0 ${SVG_WIDTH} ${SVG_HEIGHT}`);
+  if (svg && typeof JAPAN_MAP_SVG !== "undefined") {
+    const targetVb = computeTargetViewBox();
+    const targetW = targetVb[2];
+    const strokeScale = targetW / JAPAN_MAP_SVG.width;
+    const isNational = state.mapZoomLevel === "national";
+    const inset = JAPAN_MAP_SVG.insetFrame;
+    const insetOpacity =
+      isNational || state.selectedRegionId === "ryukyu" ? 1 : 0.28;
 
-  let svgContent = `
-    <rect x="${PADDING - 6}" y="${PADDING + 12 * (TILE_H + GAP) - 18}"
-      width="${TILE_W + 38}" height="${TILE_H + 26}" rx="8"
-      fill="#F8FAFC" fill-opacity="0.8" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="4 4" />
-    <text x="${PADDING - 2}" y="${PADDING + 12 * (TILE_H + GAP) - 6}" class="inset-label">南西諸島</text>
-  `;
-
-  for (const pref of PREFECTURES) {
-    const region = REGION_BY_ID[pref.regionId];
-    const x = PADDING + pref.col * (TILE_W + GAP);
-    const y = PADDING + pref.row * (TILE_H + GAP);
-    const w = pref.colSpan * TILE_W + (pref.colSpan - 1) * GAP;
-    const h = pref.rowSpan * TILE_H + (pref.rowSpan - 1) * GAP;
-
-    const isRegionSelected =
-      state.isMapPanelOpen && state.selectedRegionId === pref.regionId;
-    const isPrefSelected =
-      state.isMapPanelOpen && state.selectedPrefecture === pref.name;
-    const isHovered = state.hoveredPrefCode === pref.code;
-    const matchesMacro =
-      state.macroFilter === "all" || region.macroGroup === state.macroFilter;
-
-    const highlighted = isPrefSelected || isRegionSelected || isHovered;
-    const fillColor = highlighted ? region.activeColor : region.color;
-    const textColor = highlighted ? "#FFFFFF" : "#1E293B";
-    const strokeColor = isPrefSelected
-      ? "#0F172A"
-      : isRegionSelected
-      ? "#334155"
-      : "#FFFFFF";
-    const strokeWidth = isPrefSelected ? 3 : isRegionSelected ? 1.8 : 1.5;
-
-    svgContent += `
-      <g class="pref-tile-group" data-code="${pref.code}" style="opacity:${matchesMacro ? 1 : 0.25}" role="button" tabindex="0" aria-label="${escapeHtml(pref.name)}（${escapeHtml(region.name)}）">
-        <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6"
-          fill="${fillColor}" stroke="${strokeColor}" stroke-width="${strokeWidth}" />
-        <text x="${x + w / 2}" y="${y + h / 2}" text-anchor="middle" dominant-baseline="central"
-          fill="${textColor}" class="pref-tile-label">${escapeHtml(pref.shortName)}</text>
+    let svgContent = `
+      <g class="okinawa-inset-frame" style="opacity:${insetOpacity}">
+        <rect x="${inset.x}" y="${inset.y}" width="${inset.width}" height="${inset.height}" rx="10"
+          fill="#FAF6EC" fill-opacity="0.86" stroke="#B6AC97" stroke-width="${(1.4 * strokeScale).toFixed(2)}" stroke-dasharray="5 4" />
+        <text x="${inset.labelX}" y="${inset.labelY}" class="inset-label" font-size="${Math.max(5.5, 11 * strokeScale).toFixed(1)}">沖縄・南西諸島</text>
       </g>
     `;
+
+    // 選択中の県を最後に描画して境界線が最前面に来るように並べる
+    const orderedPrefs = [...PREFECTURES].sort((a, b) => {
+      const aScore =
+        a.name === state.selectedPrefecture
+          ? 3
+          : a.regionId === state.selectedRegionId
+          ? 2
+          : 1;
+      const bScore =
+        b.name === state.selectedPrefecture
+          ? 3
+          : b.regionId === state.selectedRegionId
+          ? 2
+          : 1;
+      return aScore - bScore;
+    });
+
+    for (const pref of orderedPrefs) {
+      const geom = JAPAN_MAP_SVG.prefectures[pref.code];
+      if (!geom) continue;
+      const region = REGION_BY_ID[pref.regionId];
+
+      const isActiveRegion = pref.regionId === state.selectedRegionId;
+      const isPrefSelected =
+        state.mapZoomLevel === "prefecture" &&
+        state.selectedPrefecture === pref.name;
+      const isHovered = state.hoveredPrefCode === pref.code;
+      const matchesMacro =
+        state.macroFilter === "all" || region.macroGroup === state.macroFilter;
+
+      let fillColor = region.color;
+      let strokeColor = "#FFFFFF";
+      let strokeWidth = 1.05 * strokeScale;
+      let opacity = matchesMacro ? 1 : 0.22;
+
+      if (!isNational) {
+        if (!isActiveRegion) {
+          fillColor = "#E6E0D4";
+          strokeColor = "#F5F1E8";
+          strokeWidth = 0.85 * strokeScale;
+          opacity = isHovered ? 0.92 : 0.72;
+        } else if (isPrefSelected) {
+          fillColor = region.activeColor;
+          strokeColor = "#1F2421";
+          strokeWidth = 2.4 * strokeScale;
+          opacity = 1;
+        } else {
+          fillColor = isHovered ? region.activeColor : region.color;
+          strokeColor = isHovered ? "#1F4060" : "#FFFFFF";
+          strokeWidth = (isHovered ? 1.8 : 1.15) * strokeScale;
+          opacity = 1;
+        }
+      } else if (isHovered) {
+        fillColor = region.activeColor;
+        strokeColor = "#1F2421";
+        strokeWidth = 1.6 * strokeScale;
+      }
+
+      svgContent += `
+        <g class="pref-shape-group ${isPrefSelected ? "is-pref-selected" : ""}" data-code="${pref.code}" style="opacity:${opacity}" role="button" tabindex="0" aria-label="${escapeHtml(pref.name)}（${escapeHtml(region.name)}）">
+          <path d="${geom.d}" fill="${fillColor}" stroke="${strokeColor}" stroke-width="${strokeWidth.toFixed(2)}" stroke-linejoin="round" class="pref-shape-path" />
+        </g>
+      `;
+    }
+
+    // 東西方言の境界線
+    if (state.showBoundary && JAPAN_MAP_SVG.boundaryLine) {
+      const pts = JAPAN_MAP_SVG.boundaryLine
+        .map(([x, y]) => `${x},${y}`)
+        .join(" ");
+      const tagPos = JAPAN_MAP_SVG.boundaryLabelPos;
+      const tagW = 128 * strokeScale;
+      const tagH = 20 * strokeScale;
+      const tagFontSize = Math.max(5.2, 9.8 * strokeScale);
+
+      svgContent += `
+        <g class="boundary-overlay">
+          <polyline points="${pts}" fill="none" stroke="#1F2421"
+            stroke-width="${(2.4 * strokeScale).toFixed(2)}" stroke-dasharray="${(6 * strokeScale).toFixed(1)} ${(4 * strokeScale).toFixed(1)}" stroke-linecap="round" stroke-linejoin="round" />
+          ${
+            isNational ||
+            ["hokuriku", "tokai_tosan", "kansai", "kanto"].includes(
+              state.selectedRegionId
+            )
+              ? `<rect x="${(tagPos.x - tagW / 2).toFixed(1)}" y="${(tagPos.y - tagH / 2).toFixed(1)}" width="${tagW.toFixed(1)}" height="${tagH.toFixed(1)}" rx="${(tagH / 2).toFixed(1)}" fill="#1F2421" />
+                 <text x="${tagPos.x}" y="${tagPos.y}" text-anchor="middle" dominant-baseline="central"
+                   fill="#FFFDF9" class="boundary-tag-text" font-size="${tagFontSize.toFixed(1)}">糸魚川〜浜名湖ライン</text>`
+              : ""
+          }
+        </g>
+      `;
+    }
+
+    // ラベル描画（全国時は10区画名、拡大時はアクティブ地方の都道府県名）
+    if (isNational) {
+      const regionLabelsHtml = DIALECT_REGIONS.map((reg) => {
+        const pos = JAPAN_MAP_SVG.regionLabelPos[reg.id];
+        if (!pos) return "";
+        const matchesMacro =
+          state.macroFilter === "all" || reg.macroGroup === state.macroFilter;
+        return `
+          <text x="${pos.x}" y="${pos.y}" text-anchor="middle" dominant-baseline="central"
+            class="region-map-label" style="opacity:${matchesMacro ? 1 : 0.25}">${escapeHtml(reg.shortName)}</text>
+        `;
+      }).join("");
+      svgContent += `<g class="map-labels-layer">${regionLabelsHtml}</g>`;
+    } else {
+      const labelFontSize = Math.max(4.6, Math.min(11.5, targetW / 44));
+      const prefLabelsHtml = PREFECTURES.filter(
+        (p) => p.regionId === state.selectedRegionId
+      )
+        .map((pref) => {
+          const geom = JAPAN_MAP_SVG.prefectures[pref.code];
+          if (!geom) return "";
+          const isSelected =
+            state.mapZoomLevel === "prefecture" &&
+            state.selectedPrefecture === pref.name;
+          return `
+            <text x="${geom.cx}" y="${geom.cy}" text-anchor="middle" dominant-baseline="central"
+              class="pref-map-label ${isSelected ? "is-selected" : ""}"
+              font-size="${labelFontSize.toFixed(1)}">${escapeHtml(pref.shortName)}</text>
+          `;
+        })
+        .join("");
+      svgContent += `<g class="map-labels-layer">${prefLabelsHtml}</g>`;
+    }
+
+    svg.innerHTML = svgContent;
+    animateMapViewBox(svg, targetVb);
   }
 
-  if (state.showBoundary) {
-    svgContent += `
-      <g class="boundary-overlay">
-        <polyline points="${EAST_WEST_BOUNDARY_POINTS}" fill="none" stroke="#0F172A"
-          stroke-width="2.5" stroke-dasharray="6 4" stroke-linecap="round" stroke-linejoin="round" />
-        <rect x="${gridX(9) - 66}" y="${gridY(10) + 12}" width="132" height="20" rx="10" fill="#0F172A" />
-        <text x="${gridX(9)}" y="${gridY(10) + 22}" text-anchor="middle" dominant-baseline="central"
-          fill="#FFFFFF" class="boundary-tag-text">糸魚川〜浜名湖ライン</text>
-      </g>
-    `;
-  }
-
-  svg.innerHTML = svgContent;
   updateMapStatusBar();
 
   const legendGrid = document.getElementById("legend-grid");
-  legendGrid.innerHTML = DIALECT_REGIONS.map((region) => {
-    const isSelected =
-      state.isMapPanelOpen && state.selectedRegionId === region.id;
-    const matchesMacro =
-      state.macroFilter === "all" || region.macroGroup === state.macroFilter;
-    const swatchColor = isSelected ? region.activeColor : region.color;
-    return `
-      <button type="button" class="legend-item ${isSelected ? "is-selected" : ""}"
-        style="opacity:${matchesMacro ? 1 : 0.45}" data-region-id="${region.id}">
-        <span class="legend-swatch" style="background-color:${swatchColor};border-color:${region.activeColor}"></span>
-        <span>${escapeHtml(region.shortName)}</span>
-      </button>
-    `;
-  }).join("");
+  if (legendGrid) {
+    legendGrid.innerHTML = DIALECT_REGIONS.map((region) => {
+      const isSelected =
+        state.mapZoomLevel !== "national" && state.selectedRegionId === region.id;
+      const matchesMacro =
+        state.macroFilter === "all" || region.macroGroup === state.macroFilter;
+      const swatchColor = isSelected ? region.activeColor : region.color;
+      return `
+        <button type="button" class="legend-item ${isSelected ? "is-selected" : ""}"
+          style="opacity:${matchesMacro ? 1 : 0.45}" data-region-id="${region.id}">
+          <span class="legend-swatch" style="background-color:${swatchColor};border-color:${region.activeColor}"></span>
+          <span>${escapeHtml(region.shortName)}</span>
+        </button>
+      `;
+    }).join("");
+  }
 }
 
 function renderRegionDetail() {
   const panel = document.getElementById("region-detail");
+  if (!panel) return;
   const allWords = getAllWords();
   const region = REGION_BY_ID[state.selectedRegionId] || DIALECT_REGIONS[0];
   const macroGroup = MACRO_GROUPS.find((m) => m.id === region.macroGroup);
@@ -623,12 +1164,33 @@ function renderRegionDetail() {
     ? regionWords.filter((w) => w.prefecture.includes(state.selectedPrefecture))
     : [];
 
+  const prefSubAreas = state.selectedPrefecture
+    ? getPrefectureSubAreas(state.selectedPrefecture)
+    : [];
+
   // 県が選ばれているときは「この県のみ」か「区画全体」かを切り替えられる
   const showOnlyPref =
     state.selectedPrefecture &&
     state.detailScopeMode === "pref" &&
     prefWords.length > 0;
-  const displayWords = showOnlyPref ? prefWords : regionWords;
+
+  let displayWords = showOnlyPref ? prefWords : regionWords;
+  let activeSubAreaObj = null;
+
+  if (showOnlyPref && state.selectedSubArea !== "all") {
+    if (state.selectedSubArea === "県内全域・その他") {
+      displayWords = prefWords.filter((w) =>
+        isWholePrefSubArea(getWordSubArea(w))
+      );
+    } else {
+      activeSubAreaObj =
+        prefSubAreas.find((s) => s.name === state.selectedSubArea) || null;
+      displayWords = prefWords.filter(
+        (w) => getWordSubArea(w) === state.selectedSubArea
+      );
+    }
+  }
+
   const visibleWords = displayWords.slice(0, state.detailVisibleLimit);
   const remainingWordsCount = Math.max(0, displayWords.length - visibleWords.length);
 
@@ -641,65 +1203,130 @@ function renderRegionDetail() {
     })
     .join("");
 
-  const wordsHtml = visibleWords
-    .map((item) => {
-      const isChecked = state.checkedWordIds.includes(item.id);
-      const isHighlighted =
-        state.selectedPrefecture &&
-        item.prefecture.includes(state.selectedPrefecture);
-      const cat = CATEGORY_BY_ID[item.category];
-      const sourceBadge =
-        item.source === "wiktionary"
-          ? `<span class="source-badge is-wikt">Wiktionary</span>`
-          : item.source === "custom"
-          ? `<span class="source-badge is-custom">マイ追加</span>`
-          : "";
+  // 県内「〇〇地区」絞り込みバー（県が選択されているときに表示）
+  let subAreaSectionHtml = "";
+  if (showOnlyPref && prefSubAreas.length > 0) {
+    const wholeCount = prefWords.filter((w) =>
+      isWholePrefSubArea(getWordSubArea(w))
+    ).length;
 
-      return `
-        <article class="word-preview-card ${isHighlighted ? "is-highlighted" : ""}">
-          <div class="word-card-top">
-            <div>
-              <div class="word-main-row">
-                <span class="word-text">${escapeHtml(item.word)}</span>
-                ${
-                  item.word !== item.reading
-                    ? `<span class="word-reading">（${escapeHtml(item.reading)}）</span>`
-                    : ""
-                }
-                ${sourceBadge}
-              </div>
-              <div class="word-pref-label">
-                ${escapeHtml(item.prefecture)}
-                ${cat ? `・${escapeHtml(cat.name)}` : ""}
-              </div>
-            </div>
-            <div class="word-card-actions">
-              ${
-                canSpeak
-                  ? `<button type="button" class="icon-action-btn" data-speak="${escapeHtml(item.example)}" title="例文を音声で聞く">聞く</button>`
-                  : ""
-              }
-              <button type="button" class="check-btn ${isChecked ? "is-checked" : ""}" data-check-word="${escapeHtml(item.id)}">
-                ${isChecked ? "覚えた済み" : "覚えた"}
+    const subChipsHtml = [
+      `<button type="button" class="subarea-chip ${state.selectedSubArea === "all" ? "is-selected" : ""}" data-subarea-name="all">すべて (${prefWords.length})</button>`,
+      ...prefSubAreas.map((sub) => {
+        const cnt = prefWords.filter((w) => getWordSubArea(w) === sub.name).length;
+        const activeCls = state.selectedSubArea === sub.name ? "is-selected" : "";
+        return `<button type="button" class="subarea-chip ${activeCls}" data-subarea-name="${escapeHtml(sub.name)}">${escapeHtml(sub.name)} (${cnt})</button>`;
+      }),
+      wholeCount > 0
+        ? `<button type="button" class="subarea-chip ${state.selectedSubArea === "県内全域・その他" ? "is-selected" : ""}" data-subarea-name="県内全域・その他">県内全域 (${wholeCount})</button>`
+        : "",
+    ].join("");
+
+    subAreaSectionHtml = `
+      <div class="subarea-filter-box">
+        <div class="sub-heading">${escapeHtml(state.selectedPrefecture)}内の地区（〇〇地区）</div>
+        <div class="subarea-chips">${subChipsHtml}</div>
+        ${
+          activeSubAreaObj
+            ? `<div class="subarea-note-card">
+                <strong>${escapeHtml(activeSubAreaObj.name)}：</strong>${escapeHtml(activeSubAreaObj.note)}
+              </div>`
+            : ""
+        }
+      </div>
+    `;
+  }
+
+  const wordsHtml =
+    visibleWords.length > 0
+      ? visibleWords
+          .map((item) => {
+            const isChecked = state.checkedWordIds.includes(item.id);
+            const isHighlighted =
+              state.selectedPrefecture &&
+              item.prefecture.includes(state.selectedPrefecture);
+            const cat = CATEGORY_BY_ID[item.category];
+            const subAreaLabel = getWordSubArea(item);
+            const sourceBadge =
+              item.source === "wiktionary"
+                ? `<span class="source-badge is-wikt">Wiktionary</span>`
+                : item.source === "custom"
+                ? `<span class="source-badge is-custom">マイ追加</span>`
+                : "";
+
+            return `
+              <article class="word-preview-card ${isHighlighted ? "is-highlighted" : ""}">
+                <div class="word-card-top">
+                  <div>
+                    <div class="word-main-row">
+                      <span class="word-text">${escapeHtml(item.word)}</span>
+                      ${
+                        item.word !== item.reading
+                          ? `<span class="word-reading">（${escapeHtml(item.reading)}）</span>`
+                          : ""
+                      }
+                      ${sourceBadge}
+                    </div>
+                    <div class="word-pref-label">
+                      ${escapeHtml(item.prefecture)}${
+                        !isWholePrefSubArea(subAreaLabel)
+                          ? `・${escapeHtml(subAreaLabel)}`
+                          : ""
+                      }${cat ? ` ／ ${escapeHtml(cat.name)}` : ""}
+                    </div>
+                  </div>
+                  <div class="word-card-actions">
+                    ${
+                      canSpeak
+                        ? `<button type="button" class="icon-action-btn" data-speak="${escapeHtml(item.example)}" title="例文を音声で聞く">聞く</button>`
+                        : ""
+                    }
+                    <button type="button" class="check-btn ${isChecked ? "is-checked" : ""}" data-check-word="${escapeHtml(item.id)}">
+                      ${isChecked ? "覚えた済み" : "覚えた"}
+                    </button>
+                  </div>
+                </div>
+                <div class="word-meaning">意味：${escapeHtml(item.meaning)}</div>
+                <div class="word-example">
+                  <div>例：「${escapeHtml(item.example)}」</div>
+                  <div class="word-example-meaning">訳：${escapeHtml(item.exampleMeaning)}</div>
+                </div>
+              </article>
+            `;
+          })
+          .join("")
+      : `<div class="subarea-empty-box">
+          <p>この地区（${escapeHtml(state.selectedSubArea)}）に限定タグ付けされた語はまだありません。</p>
+          <button type="button" class="link-reset-btn" data-subarea-name="all">${escapeHtml(state.selectedPrefecture)}のすべての方言を見る</button>
+        </div>`;
+
+  // 特徴・豆知識タブ（選択中の県があればその県の地区解説も一覧表示）
+  const prefSubAreasInfoHtml =
+    state.selectedPrefecture && prefSubAreas.length > 0
+      ? `
+        <div class="subarea-overview-section">
+          <div class="sub-heading">${escapeHtml(state.selectedPrefecture)}の主な方言地区</div>
+          <div class="subarea-overview-list">
+            ${prefSubAreas
+              .map(
+                (sub) => `
+              <button type="button" class="subarea-overview-item" data-jump-subarea="${escapeHtml(sub.name)}">
+                <div class="subarea-overview-name">${escapeHtml(sub.name)}</div>
+                <div class="subarea-overview-note">${escapeHtml(sub.note)}</div>
               </button>
-            </div>
+            `
+              )
+              .join("")}
           </div>
-          <div class="word-meaning">意味：${escapeHtml(item.meaning)}</div>
-          <div class="word-example">
-            <div>例：「${escapeHtml(item.example)}」</div>
-            <div class="word-example-meaning">訳：${escapeHtml(item.exampleMeaning)}</div>
-          </div>
-        </article>
-      `;
-    })
-    .join("");
+        </div>
+      `
+      : "";
 
-  // 情報過多を防ぐため、右側パネル内も「方言リスト」と「特徴・豆知識」の2タブに整理
   const subtabBody =
     state.detailSubTab === "words"
       ? `
         <div class="pref-chips-section">
-          <div class="sub-heading">都道府県で絞り込む（クリックで切替）</div>
+          <div class="sub-heading">都道府県を選ぶ（クリックでクローズアップ）</div>
           <div class="pref-chips">${prefChipsHtml}</div>
         </div>
 
@@ -715,6 +1342,8 @@ function renderRegionDetail() {
               </div>`
             : ""
         }
+
+        ${subAreaSectionHtml}
 
         <div class="word-preview-list">${wordsHtml}</div>
         ${
@@ -742,6 +1371,7 @@ function renderRegionDetail() {
           </div>
         </div>
         <div class="trivia-box"><strong>豆知識：</strong>${escapeHtml(region.trivia)}</div>
+        ${prefSubAreasInfoHtml}
       `;
 
   panel.innerHTML = `
@@ -755,7 +1385,7 @@ function renderRegionDetail() {
           }
           <span class="region-color-pill" style="background-color:${region.color};border-color:${region.activeColor}">方言区画</span>
         </div>
-        <button type="button" id="detail-close-btn" class="detail-close-btn" aria-label="詳細パネルを閉じる">
+        <button type="button" id="detail-close-btn" class="detail-close-btn" aria-label="詳細パネルを閉じて全国表示に戻る">
           ✕ 閉じる
         </button>
       </div>
@@ -774,7 +1404,7 @@ function renderRegionDetail() {
         方言リスト（${displayWords.length}語）
       </button>
       <button type="button" class="detail-subtab-btn ${state.detailSubTab === "info" ? "is-active" : ""}" data-detail-tab="info">
-        特徴・豆知識
+        特徴・地区解説
       </button>
     </div>
 
@@ -809,6 +1439,26 @@ function populateDictionarySelects() {
     ),
   ].join("");
 
+  const subAreaSelect = document.getElementById("subarea-select");
+  if (subAreaSelect) {
+    if (state.dictPref !== "all" && PREF_BY_NAME[state.dictPref]) {
+      const subAreas = getPrefectureSubAreas(state.dictPref);
+      subAreaSelect.disabled = false;
+      subAreaSelect.innerHTML = [
+        `<option value="all">すべての地区</option>`,
+        ...subAreas.map(
+          (s) =>
+            `<option value="${escapeHtml(s.name)}">${escapeHtml(s.name)}</option>`
+        ),
+        `<option value="県内全域・その他">県内全域・その他</option>`,
+      ].join("");
+    } else {
+      state.dictSubArea = "all";
+      subAreaSelect.disabled = true;
+      subAreaSelect.innerHTML = `<option value="all">都道府県を選ぶと地区で絞れます</option>`;
+    }
+  }
+
   const catSelect = document.getElementById("category-select");
   catSelect.innerHTML = [
     `<option value="all">すべてのカテゴリ</option>`,
@@ -835,6 +1485,8 @@ function renderDictionary() {
   document.getElementById("dialect-search").value = state.dictSearch;
   document.getElementById("region-select").value = state.dictRegion;
   document.getElementById("pref-select").value = state.dictPref;
+  const subAreaSelect = document.getElementById("subarea-select");
+  if (subAreaSelect) subAreaSelect.value = state.dictSubArea;
   document.getElementById("category-select").value = state.dictCategory;
   document.querySelectorAll("#status-pills .status-pill").forEach((btn) => {
     btn.classList.toggle("is-active", btn.dataset.status === state.dictStatus);
@@ -848,6 +1500,14 @@ function renderDictionary() {
     if (state.dictPref !== "all" && !item.prefecture.includes(state.dictPref)) {
       return false;
     }
+    if (state.dictSubArea !== "all") {
+      const sub = getWordSubArea(item);
+      if (state.dictSubArea === "県内全域・その他") {
+        if (!isWholePrefSubArea(sub)) return false;
+      } else if (sub !== state.dictSubArea) {
+        return false;
+      }
+    }
     if (state.dictCategory !== "all" && item.category !== state.dictCategory) {
       return false;
     }
@@ -857,7 +1517,7 @@ function renderDictionary() {
     if (query !== "") {
       const target =
         item._searchText ||
-        `${item.word} ${item.reading} ${item.meaning} ${item.prefecture} ${item.note}`.toLowerCase();
+        `${item.word} ${item.reading} ${item.meaning} ${item.prefecture} ${item.subArea || ""} ${item.note}`.toLowerCase();
       if (!target.includes(query)) return false;
     }
     return true;
@@ -870,6 +1530,7 @@ function renderDictionary() {
     state.dictSearch !== "" ||
     state.dictRegion !== "all" ||
     state.dictPref !== "all" ||
+    state.dictSubArea !== "all" ||
     state.dictCategory !== "all" ||
     state.dictStatus !== "all";
   document.getElementById("dict-reset-btn").hidden = !hasFilter;
@@ -940,7 +1601,13 @@ function renderDictionary() {
                 ? `<span class="dict-reading">読み：${escapeHtml(item.reading)}</span>`
                 : ""
             }
-            <div class="dict-pref">${escapeHtml(item.prefecture)}</div>
+            <div class="dict-pref">
+              ${escapeHtml(item.prefecture)}${
+                !isWholePrefSubArea(getWordSubArea(item))
+                  ? `・<span class="dict-subarea-inline">${escapeHtml(getWordSubArea(item))}</span>`
+                  : ""
+              }
+            </div>
           </div>
           <div class="dict-meaning-box">
             <span class="dict-meaning-label">標準語の意味</span>
@@ -1395,6 +2062,7 @@ function normalizeImportedWord(raw, index) {
     meaning,
     regionId,
     prefecture,
+    subArea: String(raw.subArea || "県内全域・その他").trim(),
     category,
     synonymGroup: String(raw.synonymGroup || "").trim(),
     example: String(raw.example || `${word}を使って話してみよう。`).trim(),
@@ -1446,9 +2114,9 @@ function downloadTextFile(filename, content, mimeType) {
 
 function downloadSampleCsv() {
   const csv = [
-    "\uFEFFid,word,reading,meaning,prefecture,regionId,category,example,exampleMeaning,note",
-    'custom-ex1,めんごい,めんごい,かわいい,山形県,tohoku,feeling,この子猫めんごいだろ？,この子猫かわいいでしょ？,サンプル行：1行目は消さずに2行目以降を増やしてください',
-    'custom-ex2,めっちゃ,めっちゃ,とても・すごく,大阪府,kansai,expression,このたこ焼きめっちゃ美味しいで！,このたこ焼きとても美味しいよ！,ExcelやGoogleスプレッドシートで編集してCSV保存できます',
+    "\uFEFFid,word,reading,meaning,prefecture,subArea,regionId,category,example,exampleMeaning,note",
+    'custom-ex1,めんごい,めんごい,かわいい,山形県,置賜地区,tohoku,feeling,この子猫めんごいだろ？,この子猫かわいいでしょ？,サンプル行：1行目は消さずに2行目以降を増やしてください',
+    'custom-ex2,めっちゃ,めっちゃ,とても・すごく,大阪府,大阪市内・摂津地区,kansai,expression,このたこ焼きめっちゃ美味しいで！,このたこ焼きとても美味しいよ！,ExcelやGoogleスプレッドシートで編集してCSV保存できます',
   ].join("\n");
   downloadTextFile("dialect-template.csv", csv, "text/csv;charset=utf-8");
 }
@@ -1507,11 +2175,23 @@ async function syncFromExternalUrl(silent = false) {
   if (state.activeTab === "manage") renderManage();
 }
 
+function buildManageSubAreaOptions(prefName) {
+  const subAreas = getPrefectureSubAreas(prefName);
+  return [
+    `<option value="県内全域・その他">県内全域・その他</option>`,
+    ...subAreas.map(
+      (s) => `<option value="${escapeHtml(s.name)}">${escapeHtml(s.name)}</option>`
+    ),
+  ].join("");
+}
+
 function renderManage() {
   const container = document.getElementById("manage-container");
+  const defaultAddPref = PREFECTURES[0]?.name || "北海道";
   const prefOptions = PREFECTURES.map(
     (p) => `<option value="${escapeHtml(p.name)}">${escapeHtml(p.name)}</option>`
   ).join("");
+  const subAreaOptions = buildManageSubAreaOptions(defaultAddPref);
   const catOptions = WORD_CATEGORIES.map(
     (c) => `<option value="${c.id}">${escapeHtml(c.name)}</option>`
   ).join("");
@@ -1538,10 +2218,14 @@ function renderManage() {
           <select id="add-pref" class="select-input">${prefOptions}</select>
         </div>
         <div class="filter-group">
+          <label for="add-subarea" class="filter-label">地区（〇〇地区・任意）</label>
+          <select id="add-subarea" class="select-input">${subAreaOptions}</select>
+        </div>
+        <div class="filter-group">
           <label for="add-cat" class="filter-label">カテゴリ</label>
           <select id="add-cat" class="select-input">${catOptions}</select>
         </div>
-        <div class="filter-group">
+        <div class="filter-group manage-full-col">
           <label for="add-example" class="filter-label">例文</label>
           <input id="add-example" type="text" class="text-input" placeholder="例：このたこ焼き、めっちゃ美味しいわ！" />
         </div>
@@ -2524,6 +3208,11 @@ function renderChecker() {
                           : ""
                       }
                       <span class="category-tag">${escapeHtml(item.prefecture)}</span>
+                      ${
+                        !isWholePrefSubArea(getWordSubArea(item))
+                          ? `<span class="category-tag is-subarea">${escapeHtml(getWordSubArea(item))}</span>`
+                          : ""
+                      }
                     </div>
                     <div class="word-meaning">意味：${escapeHtml(item.meaning)}</div>
                     <div class="word-example">
@@ -2565,6 +3254,11 @@ function renderChecker() {
                           : ""
                       }
                       <span class="category-tag">${escapeHtml(item.prefecture)}</span>
+                      ${
+                        !isWholePrefSubArea(getWordSubArea(item))
+                          ? `<span class="category-tag is-subarea">${escapeHtml(getWordSubArea(item))}</span>`
+                          : ""
+                      }
                     </div>
                     <div class="word-text">${escapeHtml(item.word)}</div>
                     <div class="word-meaning">意味：${escapeHtml(item.meaning)}</div>
@@ -2726,8 +3420,10 @@ function setupEvents() {
   document.querySelectorAll(".nav-tab").forEach((btn) => {
     btn.addEventListener("click", () => {
       if (btn.dataset.tab === "map") {
+        state.mapZoomLevel = "national";
         state.isMapPanelOpen = false;
         state.selectedPrefecture = null;
+        state.selectedSubArea = "all";
       } else if (btn.dataset.tab === "checker") {
         state.checkerSamples = generateRandomCheckerSamples();
       }
@@ -2742,11 +3438,29 @@ function setupEvents() {
 
   // ホーム画面のイベント
   document.getElementById("tab-home").addEventListener("click", (e) => {
+    const atlasBtn = e.target.closest("[data-atlas-pref]");
+    if (atlasBtn) {
+      const prefName = atlasBtn.dataset.atlasPref;
+      const subArea = atlasBtn.dataset.atlasSubarea || "all";
+      state.activeTab = "map";
+      for (const id of VALID_TABS) {
+        const el = document.getElementById(`tab-${id}`);
+        if (el) el.hidden = id !== "map";
+      }
+      if (window.location.hash !== "#map") window.location.hash = "map";
+      renderHeader();
+      zoomToPrefecture(prefName, subArea);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      return;
+    }
+
     const navBtn = e.target.closest("[data-nav]");
     if (navBtn) {
       if (navBtn.dataset.nav === "map") {
+        state.mapZoomLevel = "national";
         state.isMapPanelOpen = false;
         state.selectedPrefecture = null;
+        state.selectedSubArea = "all";
       } else if (navBtn.dataset.nav === "checker") {
         state.checkerSamples = generateRandomCheckerSamples();
       }
@@ -2835,14 +3549,21 @@ function setupEvents() {
 
       const openMapBtn = e.target.closest("[data-open-map-region]");
       if (openMapBtn) {
-        state.selectedRegionId = openMapBtn.dataset.openMapRegion;
+        const regionId = openMapBtn.dataset.openMapRegion;
         const prefName = openMapBtn.dataset.openMapPref;
-        state.selectedPrefecture = prefName || null;
-        state.detailScopeMode = prefName ? "pref" : "region";
-        state.detailSubTab = "words";
-        state.detailVisibleLimit = 15;
-        state.isMapPanelOpen = true;
-        switchTab("map");
+        state.activeTab = "map";
+        for (const id of VALID_TABS) {
+          const el = document.getElementById(`tab-${id}`);
+          if (el) el.hidden = id !== "map";
+        }
+        if (window.location.hash !== "#map") window.location.hash = "map";
+        renderHeader();
+        if (prefName && PREF_BY_NAME[prefName]) {
+          zoomToPrefecture(prefName);
+        } else {
+          zoomToRegion(regionId, true);
+        }
+        window.scrollTo({ top: 0, behavior: "smooth" });
         return;
       }
 
@@ -2868,7 +3589,7 @@ function setupEvents() {
     });
   }
 
-  // マップ画面：東西境界線・大分類フィルター
+  // マップ画面：東西境界線・大分類フィルター・ズームナビゲーション
   document
     .getElementById("boundary-toggle-btn")
     .addEventListener("click", () => {
@@ -2885,24 +3606,62 @@ function setupEvents() {
       renderMap();
     });
 
-  // マップ画面：SVGタイル
+  const zoomNav = document.getElementById("map-zoom-nav");
+  if (zoomNav) {
+    zoomNav.addEventListener("click", (e) => {
+      const backBtn = e.target.closest("[data-map-back]");
+      if (backBtn) {
+        if (backBtn.dataset.mapBack === "region") {
+          zoomToRegion(state.selectedRegionId, true);
+        } else {
+          zoomToNational();
+        }
+        return;
+      }
+      const stepRegionBtn = e.target.closest("[data-map-step-region]");
+      if (stepRegionBtn) {
+        stepRegion(Number(stepRegionBtn.dataset.mapStepRegion));
+        return;
+      }
+      const stepPrefBtn = e.target.closest("[data-map-step-pref]");
+      if (stepPrefBtn) {
+        stepPrefecture(Number(stepPrefBtn.dataset.mapStepPref));
+      }
+    });
+  }
+
+  const prevArrowBtn = document.getElementById("map-arrow-prev");
+  if (prevArrowBtn) {
+    prevArrowBtn.addEventListener("click", () => stepPrefecture(-1));
+  }
+  const nextArrowBtn = document.getElementById("map-arrow-next");
+  if (nextArrowBtn) {
+    nextArrowBtn.addEventListener("click", () => stepPrefecture(1));
+  }
+
+  // マップ画面：SVG都道府県シルエット（地方クローズアップ → 県クローズアップの2段階）
+  const handleMapPrefActivate = (code) => {
+    const pref = PREF_BY_CODE[code];
+    if (!pref) return;
+    if (
+      state.mapZoomLevel === "national" ||
+      pref.regionId !== state.selectedRegionId
+    ) {
+      zoomToRegion(pref.regionId, true);
+    } else {
+      zoomToPrefecture(pref.name);
+    }
+  };
+
   const svgMap = document.getElementById("japan-map");
   svgMap.addEventListener("click", (e) => {
-    const group = e.target.closest(".pref-tile-group");
+    const group = e.target.closest(".pref-shape-group");
     if (!group) return;
-    const pref = PREFECTURES.find((p) => p.code === group.dataset.code);
-    if (!pref) return;
-    state.selectedRegionId = pref.regionId;
-    state.selectedPrefecture = pref.name;
-    state.detailScopeMode = "pref";
-    state.detailVisibleLimit = 15;
-    state.isMapPanelOpen = true;
-    renderMap();
-    renderRegionDetail();
+    handleMapPrefActivate(group.dataset.code);
   });
 
   svgMap.addEventListener("mouseover", (e) => {
-    const group = e.target.closest(".pref-tile-group");
+    const group = e.target.closest(".pref-shape-group");
     const nextCode = group ? group.dataset.code : null;
     if (nextCode !== state.hoveredPrefCode) {
       state.hoveredPrefCode = nextCode;
@@ -2919,38 +3678,41 @@ function setupEvents() {
 
   svgMap.addEventListener("keydown", (e) => {
     if (e.key !== "Enter" && e.key !== " ") return;
-    const group = e.target.closest(".pref-tile-group");
+    const group = e.target.closest(".pref-shape-group");
     if (!group) return;
     e.preventDefault();
-    const pref = PREFECTURES.find((p) => p.code === group.dataset.code);
-    if (!pref) return;
-    state.selectedRegionId = pref.regionId;
-    state.selectedPrefecture = pref.name;
-    state.detailScopeMode = "pref";
-    state.detailVisibleLimit = 15;
-    state.isMapPanelOpen = true;
-    renderMap();
-    renderRegionDetail();
+    handleMapPrefActivate(group.dataset.code);
+  });
+
+  // マップ画面のキーボード操作（Escで戻る、左右矢印で移動）
+  document.addEventListener("keydown", (e) => {
+    if (state.activeTab !== "map" || state.mapZoomLevel === "national") return;
+    if (["INPUT", "SELECT", "TEXTAREA"].includes(document.activeElement?.tagName)) {
+      return;
+    }
+    if (e.key === "Escape") {
+      e.preventDefault();
+      goMapStepBack();
+    } else if (e.key === "ArrowLeft") {
+      e.preventDefault();
+      stepPrefecture(-1);
+    } else if (e.key === "ArrowRight") {
+      e.preventDefault();
+      stepPrefecture(1);
+    }
   });
 
   // 凡例
   document.getElementById("legend-grid").addEventListener("click", (e) => {
     const btn = e.target.closest("[data-region-id]");
     if (!btn) return;
-    state.selectedRegionId = btn.dataset.regionId;
-    state.selectedPrefecture = null;
-    state.detailVisibleLimit = 15;
-    state.isMapPanelOpen = true;
-    renderMap();
-    renderRegionDetail();
+    zoomToRegion(btn.dataset.regionId, true);
   });
 
   // 詳細パネル
   document.getElementById("region-detail").addEventListener("click", (e) => {
     if (e.target.closest("#detail-close-btn")) {
-      state.isMapPanelOpen = false;
-      state.selectedPrefecture = null;
-      renderMap();
+      zoomToNational();
       return;
     }
 
@@ -2975,15 +3737,35 @@ function setupEvents() {
       return;
     }
 
+    const subAreaBtn = e.target.closest("[data-subarea-name]");
+    if (subAreaBtn) {
+      state.selectedSubArea = subAreaBtn.dataset.subareaName;
+      state.detailVisibleLimit = 15;
+      renderRegionDetail();
+      return;
+    }
+
+    const jumpSubAreaBtn = e.target.closest("[data-jump-subarea]");
+    if (jumpSubAreaBtn) {
+      state.detailSubTab = "words";
+      state.detailScopeMode = "pref";
+      state.selectedSubArea = jumpSubAreaBtn.dataset.jumpSubarea;
+      state.detailVisibleLimit = 15;
+      renderRegionDetail();
+      return;
+    }
+
     const prefBtn = e.target.closest("[data-pref-name]");
     if (prefBtn) {
       const name = prefBtn.dataset.prefName;
-      state.selectedPrefecture =
-        state.selectedPrefecture === name ? null : name;
-      state.detailScopeMode = state.selectedPrefecture ? "pref" : "region";
-      state.detailVisibleLimit = 15;
-      renderMap();
-      renderRegionDetail();
+      if (
+        state.selectedPrefecture === name &&
+        !isSinglePrefRegion(state.selectedRegionId)
+      ) {
+        zoomToRegion(state.selectedRegionId, true);
+      } else {
+        zoomToPrefecture(name);
+      }
       return;
     }
 
@@ -3003,6 +3785,10 @@ function setupEvents() {
     if (openDictBtn) {
       state.dictRegion = openDictBtn.dataset.openDict;
       state.dictPref = state.selectedPrefecture || "all";
+      state.dictSubArea =
+        state.selectedPrefecture && state.selectedSubArea !== "all"
+          ? state.selectedSubArea
+          : "all";
       state.dictPage = 1;
       switchTab("dictionary");
       return;
@@ -3027,15 +3813,26 @@ function setupEvents() {
   document.getElementById("region-select").addEventListener("change", (e) => {
     state.dictRegion = e.target.value;
     state.dictPref = "all";
+    state.dictSubArea = "all";
     state.dictPage = 1;
     renderDictionary();
   });
 
   document.getElementById("pref-select").addEventListener("change", (e) => {
     state.dictPref = e.target.value;
+    state.dictSubArea = "all";
     state.dictPage = 1;
     renderDictionary();
   });
+
+  const subAreaSelect = document.getElementById("subarea-select");
+  if (subAreaSelect) {
+    subAreaSelect.addEventListener("change", (e) => {
+      state.dictSubArea = e.target.value;
+      state.dictPage = 1;
+      renderDictionary();
+    });
+  }
 
   document.getElementById("category-select").addEventListener("change", (e) => {
     state.dictCategory = e.target.value;
@@ -3055,6 +3852,7 @@ function setupEvents() {
     state.dictSearch = "";
     state.dictRegion = "all";
     state.dictPref = "all";
+    state.dictSubArea = "all";
     state.dictCategory = "all";
     state.dictStatus = "all";
     state.dictPage = 1;
@@ -3286,12 +4084,14 @@ function setupEvents() {
     if (e.target.id !== "manual-add-form") return;
     e.preventDefault();
 
+    const subAreaEl = document.getElementById("add-subarea");
     const raw = {
       id: `custom-${Date.now()}`,
       word: document.getElementById("add-word").value,
       reading: document.getElementById("add-reading").value,
       meaning: document.getElementById("add-meaning").value,
       prefecture: document.getElementById("add-pref").value,
+      subArea: subAreaEl ? subAreaEl.value : "県内全域・その他",
       category: document.getElementById("add-cat").value,
       example: document.getElementById("add-example").value,
       exampleMeaning: document.getElementById("add-example-meaning").value,
@@ -3321,6 +4121,13 @@ function setupEvents() {
   });
 
   manageContainer.addEventListener("change", (e) => {
+    if (e.target.id === "add-pref") {
+      const subAreaSel = document.getElementById("add-subarea");
+      if (subAreaSel) {
+        subAreaSel.innerHTML = buildManageSubAreaOptions(e.target.value);
+      }
+      return;
+    }
     if (e.target.id === "import-file-input") {
       const file = e.target.files?.[0];
       if (!file) return;

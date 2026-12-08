@@ -3,18 +3,19 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>にほん方言マップ｜ホーム・地図・図鑑・4択クイズ</title>
+    <title>にほん方言マップ｜日本列島ことば地図帳・図鑑・方言判定</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;800&family=Shippori+Mincho:wght@600;700;800&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="./style.css?v=20261204-2" />
-    <!-- マスターデータ（data.js + wiktionary-data.js）を先に読み込み、次にアプリ本体（script.js）を読み込みます -->
-    <script src="./data.js?v=20261204-2" defer></script>
-    <script src="./wiktionary-data.js?v=20261204-2" defer></script>
-    <script src="./script.js?v=20261204-2" defer></script>
+    <link rel="stylesheet" href="./style.css?v=20261208" />
+    <!-- マスターデータ・47都道府県SVGパスを読み込み、次にアプリ本体（script.js）を読み込みます -->
+    <script src="./data.js?v=20261208" defer></script>
+    <script src="./japan-map-paths.js?v=20261208" defer></script>
+    <script src="./wiktionary-data.js?v=20261208" defer></script>
+    <script src="./script.js?v=20261208" defer></script>
   </head>
   <body>
     <div class="app-shell">
@@ -22,15 +23,10 @@
       <header class="app-header">
         <div class="header-inner">
           <button type="button" id="brand-btn" class="brand-button">
-            <span class="brand-mark" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M12 21s-6-5.3-6-10a6 6 0 1 1 12 0c0 4.7-6 10-6 10z"></path>
-                <circle cx="12" cy="11" r="2.2"></circle>
-              </svg>
-            </span>
+            <span class="brand-seal" aria-hidden="true">言</span>
             <span class="brand-text-group">
               <span class="brand-title">にほん方言マップ</span>
-              <span class="brand-subtitle">47都道府県対応・地図・図鑑・クイズ</span>
+              <span class="brand-subtitle">全国47都道府県・県内地区対応 ことば地図帳</span>
             </span>
           </button>
 
@@ -61,7 +57,7 @@
       <main class="main-container">
         <!-- ==================== 画面1：ホーム ==================== -->
         <section id="tab-home" class="home-page" aria-label="ホーム画面">
-          <!-- script.js がホーム画面の中身を最新データで描画します -->
+          <!-- script.js が列島ビジュアル付きホーム画面を描画します -->
         </section>
 
         <!-- ==================== 画面2：方言マップ ==================== -->
@@ -70,7 +66,7 @@
             <button type="button" class="back-home-btn" data-go-home>
               ← ホームへ戻る
             </button>
-            <span class="page-topbar-title">地図から気になる県や地方をタップして方言を見る</span>
+            <span class="page-topbar-title">地方を選んでクローズアップし、県や地区ごとの方言をたどる</span>
           </div>
 
           <div id="map-workspace" class="map-workspace">
@@ -79,7 +75,7 @@
                 <div>
                   <h2 class="section-title">日本の方言区画マップ</h2>
                   <p class="section-subtitle">
-                    都道府県をクリックすると右側に詳しい方言が表示されます
+                    全国地図から地方をクリックで拡大、続けて県を選ぶとさらに拡大して詳細が表示されます
                   </p>
                 </div>
                 <button
@@ -107,19 +103,40 @@
                 hidden
               ></div>
 
+              <!-- 2段階ズーム操作バー（戻る・現在地・前後の地方/県へ移動） -->
+              <div id="map-zoom-nav" class="map-zoom-nav" hidden></div>
+
               <!-- ホバー案内バー -->
               <div id="map-status-bar" class="map-status-bar">
-                地図上の気になる県をクリックして、言葉の特徴を比べてみましょう
+                気になる地方をクリックすると拡大します
               </div>
 
-              <!-- SVG日本地図 -->
+              <!-- SVG日本地図（ズーム中の左右矢印ナビ付き） -->
               <div class="svg-map-wrapper">
+                <button
+                  type="button"
+                  id="map-arrow-prev"
+                  class="map-edge-arrow is-prev"
+                  aria-label="前の地方・県へ移動"
+                  hidden
+                >
+                  ‹
+                </button>
                 <svg
                   id="japan-map"
                   class="japan-svg-map"
                   role="img"
                   aria-label="47都道府県別の方言区画マップ"
                 ></svg>
+                <button
+                  type="button"
+                  id="map-arrow-next"
+                  class="map-edge-arrow is-next"
+                  aria-label="次の地方・県へ移動"
+                  hidden
+                >
+                  ›
+                </button>
               </div>
 
               <!-- 10区画の凡例 -->
@@ -129,7 +146,7 @@
               </div>
             </div>
 
-            <!-- 右側：すっきり整理された詳細パネル（タブ切り替え付き） -->
+            <!-- 右側：詳細パネル（地方・都道府県・〇〇地区の絞り込み付き） -->
             <aside
               id="region-detail"
               class="card detail-card"
@@ -149,7 +166,7 @@
             <button type="button" class="back-home-btn" data-go-home>
               ← ホームへ戻る
             </button>
-            <span class="page-topbar-title">47都道府県の方言図鑑</span>
+            <span class="page-topbar-title">47都道府県・県内地区別の方言図鑑</span>
           </div>
 
           <div class="card dictionary-hero">
@@ -157,12 +174,12 @@
               <div>
                 <h2 class="section-title">日本の方言図鑑</h2>
                 <p class="section-subtitle">
-                  キーワード・地域・都道府県・カテゴリから気になる方言をすぐ探せます
+                  キーワード・地域・都道府県・地区（〇〇地区）・カテゴリから気になる方言を探せます
                 </p>
               </div>
               <div class="progress-summary">
                 <span id="dict-progress-count" class="progress-count">
-                  0 / 145 語チェック済み
+                  0 / 730 語チェック済み
                 </span>
                 <span id="dict-progress-percent" class="progress-percent">0%</span>
               </div>
@@ -186,7 +203,7 @@
                 id="dialect-search"
                 type="text"
                 class="text-input"
-                placeholder="例：なまら、片付ける、北海道、ありがとう..."
+                placeholder="例：なまら、津軽、片付ける、北海道、ありがとう..."
               />
             </div>
 
@@ -205,13 +222,20 @@
             </div>
 
             <div class="filter-group">
+              <label for="subarea-select" class="filter-label">
+                地区（〇〇地区）
+              </label>
+              <select id="subarea-select" class="select-input" disabled></select>
+            </div>
+
+            <div class="filter-group">
               <label for="category-select" class="filter-label">
                 カテゴリ
               </label>
               <select id="category-select" class="select-input"></select>
             </div>
 
-            <div class="filter-group">
+            <div class="filter-group filter-status-wide">
               <span class="filter-label">学習ステータス</span>
               <div
                 id="status-pills"
@@ -242,7 +266,7 @@
 
           <div class="result-count-bar">
             <span>
-              該当件数：<strong id="result-count-num">145</strong> 語
+              該当件数：<strong id="result-count-num">730</strong> 語
             </span>
             <button
               type="button"
@@ -269,7 +293,7 @@
             <button type="button" class="back-home-btn" data-go-home>
               ← ホームへ戻る
             </button>
-            <span class="page-topbar-title">4択クイズで楽しくチェック</span>
+            <span class="page-topbar-title">4択クイズで言葉の広がりを確かめる</span>
           </div>
 
           <div class="quiz-page">
@@ -315,12 +339,12 @@
       <!-- ==================== フッター（出典・ライセンス表記） ==================== -->
       <footer class="app-footer">
         <div class="footer-inner">
-          <span>にほん方言マップ｜47都道府県 方言マップ・図鑑・4択クイズ・方言判定</span>
+          <span>にほん方言マップ｜47都道府県・県内地区別 方言地図帳</span>
           <span>
-            収録データの一部は
+            収録語彙の一部：
             <a href="https://ja.wiktionary.org/" target="_blank" rel="noopener noreferrer">Wiktionary 日本語版</a>
             （<a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ja" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>）
-            に基づいています。
+            ／ 地図データ：国土交通省「国土数値情報」（<a href="https://github.com/smartnews-smri/japan-topography" target="_blank" rel="noopener noreferrer">smartnews-smri/japan-topography</a>, MIT）
           </span>
         </div>
       </footer>

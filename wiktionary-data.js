@@ -1,6 +1,6 @@
 /**
  * Wiktionary 日本語版から一括取得した方言データ（自動生成）
- * 取得日: 2026-12-04 / 収録数: 585語
+ * 取得日: 2026-12-04 / 収録数: 585語（県内地区タグ付与済み）
  * ライセンス: CC BY-SA 4.0 (https://ja.wiktionary.org/)
  */
 
@@ -23,7 +23,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "【新潟方言】田舎の人。在郷者（ざいごうもの 『郷（さと）在（ある）者』帰るところがある人）の転。「ぜーごもん」とも発音する",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%96%E3%81%84%E3%81%94%E3%82%82%E3%82%93"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%96%E3%81%84%E3%81%94%E3%82%82%E3%82%93",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0002",
@@ -37,7 +38,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "あきる",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%82%E3%81%8F"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%82%E3%81%8F",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0003",
@@ -51,7 +53,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "仲間に入れる",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%8B%E3%81%A6%E3%82%8B"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%8B%E3%81%A6%E3%82%8B",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0004",
@@ -65,7 +68,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "（上代の北陸方言）",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%82%E3%82%86"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%82%E3%82%86",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0005",
@@ -79,7 +83,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "皮膚の角質層が肥厚して出来る小さな腫瘍",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%84%E3%81%BC"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%84%E3%81%BC",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0006",
@@ -93,7 +98,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "〔方言〕特定の（Ilex）の木本",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%82%E3%81%8A%E3%81%8D"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%82%E3%81%8A%E3%81%8D",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0007",
@@ -107,7 +113,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "叱る",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%8C%E3%82%8B"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%8C%E3%82%8B",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0008",
@@ -121,7 +128,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "近畿地方を中心とする地域で話される日本語の方言の総称で、大阪弁、京都弁、神戸弁などが含まれる",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E9%96%A2%E8%A5%BF%E5%BC%81"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E9%96%A2%E8%A5%BF%E5%BC%81",
+    "subArea": "京都市内（洛中）地区"
   },
   {
     "id": "wk-0009",
@@ -135,7 +143,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "伊豆大島で娘",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%82%E3%82%93%E3%81%93"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%82%E3%82%93%E3%81%93",
+    "subArea": "伊豆・東部地区"
   },
   {
     "id": "wk-0010",
@@ -149,7 +158,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "東京下町方言の",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%82%E3%81%9F%E3%81%BC%E3%81%86"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%82%E3%81%9F%E3%81%BC%E3%81%86",
+    "subArea": "下町・江戸（23区東部）地区"
   },
   {
     "id": "wk-0011",
@@ -163,7 +173,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "はえの古称、方言",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%AF%E3%81%84"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%AF%E3%81%84",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0012",
@@ -177,7 +188,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "温度が心地よいくらいに高い。あたたかい。ぬくとい",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%AC%E3%81%8F%E3%81%84"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%AC%E3%81%8F%E3%81%84",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0013",
@@ -191,7 +203,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "数を尋ねる場合に用いる疑問の接頭辞。常に助数詞が続く",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%AA%E3%82%93"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%AA%E3%82%93",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0014",
@@ -205,7 +218,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "（方言、徳島・茨城等）",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%B2%E3%81%99%E3%81%B0%E3%82%8B"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%B2%E3%81%99%E3%81%B0%E3%82%8B",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0015",
@@ -219,7 +233,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "「ては」の砕けた言い方",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%A1%E3%82%83"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%A1%E3%82%83",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0016",
@@ -233,7 +248,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "〜でも、〜でもは",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%BE%E3%82%8A"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%BE%E3%82%8A",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0017",
@@ -247,7 +263,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "湿田。水田",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%98%E3%82%85%E3%82%8B%E3%81%9F%E3%82%93%E3%81%BC"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%98%E3%82%85%E3%82%8B%E3%81%9F%E3%82%93%E3%81%BC",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0018",
@@ -261,7 +278,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "ウツボの地方名。ナマダ",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%AA%E3%81%A0"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%AA%E3%81%A0",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0019",
@@ -275,7 +293,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "物差し、定規",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%9B%E3%82%93%E3%81%B2%E3%81%8D"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%9B%E3%82%93%E3%81%B2%E3%81%8D",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0020",
@@ -289,7 +308,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "の一つ。赤色",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%82%E3%81%8B"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%82%E3%81%8B",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0021",
@@ -303,7 +323,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "【安芸】日本の旧国名の一つ。安芸国、芸州とも。現在の広島県",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%82%E3%81%8D"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%82%E3%81%8D",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0022",
@@ -317,7 +338,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "今日の二日後であり、明明後日の前の日",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E6%98%8E%E5%BE%8C%E6%97%A5"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E6%98%8E%E5%BE%8C%E6%97%A5",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0023",
@@ -331,7 +353,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "夜明けからしばらくの間。または夜明けから正午にかけての時間帯。午前",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%82%E3%81%95"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%82%E3%81%95",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0024",
@@ -345,7 +368,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "編板の訛",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%82%E3%82%93%E3%81%A0"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%82%E3%82%93%E3%81%A0",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0025",
@@ -359,7 +383,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "ミミガイ科の巻貝の総称。高級食材で、コリコリとした食感をもつ",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%82%E3%82%8F%E3%81%B3"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%82%E3%82%8F%E3%81%B3",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0026",
@@ -373,7 +398,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "琉球地方（鹿児島県奄美群島および、大東諸島を除く沖縄県）で話される言語。日本語とは共通の祖語から分岐したものであり、文法・語彙体系ともに現在の日本語と強い相関性があ…",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E7%90%89%E7%90%83%E8%AA%9E"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E7%90%89%E7%90%83%E8%AA%9E",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0027",
@@ -387,7 +413,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "模様、色合い",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%82%E3%82%84"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%82%E3%82%84",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0028",
@@ -401,7 +428,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "位置や価格などが高くなること",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%82%E3%81%8C%E3%82%8A"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%82%E3%81%8C%E3%82%8A",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0029",
@@ -415,7 +443,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "夕、薄暮",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%82%E3%81%93%E3%83%BC%E3%81%8F%E3%82%8D%E3%83%BC"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%82%E3%81%93%E3%83%BC%E3%81%8F%E3%82%8D%E3%83%BC",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0030",
@@ -429,7 +458,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "ほくろ",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%82%E3%81%98%E3%82%83"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%82%E3%81%98%E3%82%83",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0031",
@@ -443,7 +473,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "下手な字。また、字が下手なこと",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E6%82%AA%E7%AD%86"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E6%82%AA%E7%AD%86",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0032",
@@ -457,7 +488,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "油揚げ、揚げ物",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%82%E3%82%93%E3%81%A0%E3%83%BC%E3%81%8E%E3%83%BC"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%82%E3%82%93%E3%81%A0%E3%83%BC%E3%81%8E%E3%83%BC",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0033",
@@ -471,7 +503,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "揚げる",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%82%E3%81%8E%E3%83%BC"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%82%E3%81%8E%E3%83%BC",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0034",
@@ -485,7 +518,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "油揚げ、揚げ物、てんぷら",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%82%E3%82%93%E3%82%89%E3%81%8E%E3%83%BC"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%82%E3%82%93%E3%82%89%E3%81%8E%E3%83%BC",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0035",
@@ -499,7 +533,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "液体が、気体を含み表面張力により球状となったもの、あぶく",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%82%E3%82%8F"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%82%E3%82%8F",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0036",
@@ -513,7 +548,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "ヤスデ",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%82%E3%81%BE%E3%81%A0%E3%81%84%E3%82%80%E3%81%97"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%82%E3%81%BE%E3%81%A0%E3%81%84%E3%82%80%E3%81%97",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0037",
@@ -527,7 +563,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "針千本",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%82%E3%81%B0%E3%81%95%E3%83%BC"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%82%E3%81%B0%E3%81%95%E3%83%BC",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0038",
@@ -541,7 +578,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "椰子蟹",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%82%E3%82%93%E3%81%BE%E3%81%8F"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%82%E3%82%93%E3%81%BE%E3%81%8F",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0039",
@@ -555,7 +593,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "ヤドカリ",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%82%E3%83%BC%E3%81%BE%E3%82%93"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%82%E3%83%BC%E3%81%BE%E3%82%93",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0040",
@@ -569,7 +608,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "あかうみがめ",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%82%E3%81%8B%E3%81%8C%E3%83%BC%E3%81%BF"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%82%E3%81%8B%E3%81%8C%E3%83%BC%E3%81%BF",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0041",
@@ -583,7 +623,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "間違い。正しくないこと",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%82%E3%82%84%E3%81%BE%E3%82%8A"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%82%E3%82%84%E3%81%BE%E3%82%8A",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0042",
@@ -597,7 +638,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "余ったもの。あぶれたもの",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%82%E3%81%BE%E3%82%8A"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%82%E3%81%BE%E3%82%8A",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0043",
@@ -611,7 +653,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "日本語族琉球語派北琉球語群に属する言語。沖縄諸島中南部の言語",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E6%B2%96%E7%B8%84%E8%AA%9E"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E6%B2%96%E7%B8%84%E8%AA%9E",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0044",
@@ -625,7 +668,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "（士族の）。おかあさん",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%82%E3%82%84%E3%83%BC"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%82%E3%82%84%E3%83%BC",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0045",
@@ -639,7 +683,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "マクワウリ",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%82%E3%81%BE%E3%81%86%E3%82%8A"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%82%E3%81%BE%E3%81%86%E3%82%8A",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0046",
@@ -653,7 +698,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "（なぞなぞの答えを）明かす",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%82%E3%81%8B%E3%81%99%E3%82%93"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%82%E3%81%8B%E3%81%99%E3%82%93",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0047",
@@ -667,7 +713,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "なる",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%82%E3%81%8B%E3%82%80%E3%82%93"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%82%E3%81%8B%E3%82%80%E3%82%93",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0048",
@@ -681,7 +728,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "（人力車の）",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%82%E3%81%84%E3%81%AC%E3%81%84"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%82%E3%81%84%E3%81%AC%E3%81%84",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0049",
@@ -695,7 +743,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "の人力車",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%82%E3%81%84%E3%81%AC%E3%81%84%E3%81%90%E3%82%8B%E3%81%BE"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%82%E3%81%84%E3%81%AC%E3%81%84%E3%81%90%E3%82%8B%E3%81%BE",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0050",
@@ -709,7 +758,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "【泡】",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%82%E3%83%BC"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%82%E3%83%BC",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0051",
@@ -723,7 +773,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "あおさ",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%82%E3%83%BC%E3%81%95"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%82%E3%83%BC%E3%81%95",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0052",
@@ -737,7 +788,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "流儀、流派",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/ryu"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/ryu",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0053",
@@ -751,7 +803,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "（いちがつ、稀:いちげつ）一年の中の一番目の月",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E4%B8%80%E6%9C%88"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E4%B8%80%E6%9C%88",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0054",
@@ -765,7 +818,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "主に京都で、東西方向の移動を表す方言。単独では用いられず、「東入る」（東方向への移動）「西入る」（西方向への移動）の形で、若しくは「る」をカタカナにした「東入ル」「…",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%84%E3%82%8B"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%84%E3%82%8B",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0055",
@@ -779,7 +833,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "マンサク科の常緑高木であるいすのきの別名",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%84%E3%81%99"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%84%E3%81%99",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0056",
@@ -793,7 +848,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "【行く】目的地へ移動する。ゆく",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%84%E3%81%8F"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%84%E3%81%8F",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0057",
@@ -807,7 +863,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "場所を決めて、商品を取引すること、又はその場所。いちば",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%84%E3%81%A1"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%84%E3%81%A1",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0058",
@@ -821,7 +878,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "岩石や鉱物の塊。岩より小さく、砂よりも大きい状態のもの",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%84%E3%81%97"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%84%E3%81%97",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0059",
@@ -835,7 +893,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "職業として医療行為を行なう者。医師の平易な口語的表現",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E5%8C%BB%E8%80%85"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E5%8C%BB%E8%80%85",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0060",
@@ -849,7 +908,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "かまきり",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%84%E3%81%95%E3%81%A8%E3%81%85%E3%83%BC"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%84%E3%81%95%E3%81%A8%E3%81%85%E3%83%BC",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0061",
@@ -863,7 +923,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "中に入ること",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%84%E3%82%8A"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%84%E3%82%8A",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0062",
@@ -877,7 +938,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "五つ",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%84%E3%81%A1%E3%81%A1"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%84%E3%81%A1%E3%81%A1",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0063",
@@ -891,7 +953,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "親戚",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%86%E3%81%87%E3%83%BC%E3%81%8B"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%86%E3%81%87%E3%83%BC%E3%81%8B",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0064",
@@ -905,7 +968,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "木材を薄く平たく切ったもの",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%84%E3%81%9F"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%84%E3%81%9F",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0065",
@@ -919,7 +983,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "いかなる",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%84%E3%81%A1%E3%82%83%E3%82%8B"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%84%E3%81%A1%E3%82%83%E3%82%8B",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0066",
@@ -933,7 +998,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "（花を）",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%84%E3%81%A1%E3%82%86%E3%82%93"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%84%E3%81%A1%E3%82%86%E3%82%93",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0067",
@@ -947,7 +1013,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "忌むこと",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%84%E3%81%BF"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%84%E3%81%BF",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0068",
@@ -961,7 +1028,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "エラブウミヘビ",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%84%E3%82%89%E3%81%B6%E3%83%BC"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%84%E3%82%89%E3%81%B6%E3%83%BC",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0069",
@@ -975,7 +1043,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "いたちざめ",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%84%E3%81%A3%E3%81%A1%E3%82%87%E3%83%BC"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%84%E3%81%A3%E3%81%A1%E3%82%87%E3%83%BC",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0070",
@@ -989,7 +1058,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "かまきり",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%84%E3%81%97%E3%82%83%E3%81%A8%E3%81%85%E3%83%BC"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%84%E3%81%97%E3%82%83%E3%81%A8%E3%81%85%E3%83%BC",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0071",
@@ -1003,7 +1073,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "動物",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%84%E3%81%A1%E3%82%80%E3%81%97"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%84%E3%81%A1%E3%82%80%E3%81%97",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0072",
@@ -1017,7 +1088,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "戦い。戦争。合戦",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%84%E3%81%8F%E3%81%95"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%84%E3%81%8F%E3%81%95",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0073",
@@ -1031,7 +1103,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "沖縄本島、御嶽の中心に存在する神域。いべ",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%84%E3%81%B3"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%84%E3%81%B3",
+    "subArea": "沖縄本島地区"
   },
   {
     "id": "wk-0074",
@@ -1045,7 +1118,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "衣服",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%84%E3%81%9D%E3%83%BC"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%84%E3%81%9D%E3%83%BC",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0075",
@@ -1059,7 +1133,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "言葉に節をつけて声に出すこと。多くの場合音楽に合わせて歌うこと。また、その歌詞",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%86%E3%81%9F"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%86%E3%81%9F",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0076",
@@ -1073,7 +1148,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "（江戸における呼称）いなかもの<small>（参考：『角川古語大辞典』）</small>",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%86%E3%81%BE"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%86%E3%81%BE",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0077",
@@ -1087,7 +1163,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "哺乳綱ウシ目（偶蹄目）ウシ科ウシ亜科の動物の総称",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%86%E3%81%97"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%86%E3%81%97",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0078",
@@ -1101,7 +1178,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "（塩水）によって満たされた、地球の表面のおよそ七割を覆う領域。海洋",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%86%E3%81%BF"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%86%E3%81%BF",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0079",
@@ -1115,7 +1193,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "漁夫",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E6%B5%B7%E4%BA%BA"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E6%B5%B7%E4%BA%BA",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0080",
@@ -1129,7 +1208,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "うこん",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%86%E3%81%A3%E3%81%A1%E3%82%93"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%86%E3%81%A3%E3%81%A1%E3%82%93",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0081",
@@ -1143,7 +1223,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "漁師",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%86%E3%81%BF%E3%82%93%E3%81%A1%E3%82%85"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%86%E3%81%BF%E3%82%93%E3%81%A1%E3%82%85",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0082",
@@ -1157,7 +1238,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "でたたく台にして、脱穀、製粉や餅つきを行う道具。つき臼",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%86%E3%81%99"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%86%E3%81%99",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0083",
@@ -1171,7 +1253,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "牛乳",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%86%E3%81%97%E3%81%AC%E3%81%A1%E3%83%BC"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%86%E3%81%97%E3%81%AC%E3%81%A1%E3%83%BC",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0084",
@@ -1185,7 +1268,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "闘牛場",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%86%E3%81%97%E3%81%AA%E3%83%BC"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%86%E3%81%97%E3%81%AA%E3%83%BC",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0085",
@@ -1199,7 +1283,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "牛肉",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%86%E3%81%97%E3%81%AC%E3%81%97%E3%81%97"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%86%E3%81%97%E3%81%AC%E3%81%97%E3%81%97",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0086",
@@ -1213,7 +1298,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "である",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%86%E3%81%97%E3%81%95%E3%82%93"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%86%E3%81%97%E3%81%95%E3%82%93",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0087",
@@ -1227,7 +1313,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "、かわいい",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%86%E3%81%98%E3%82%89%E3%83%BC%E3%81%95%E3%82%93"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%86%E3%81%98%E3%82%89%E3%83%BC%E3%81%95%E3%82%93",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0088",
@@ -1241,7 +1328,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "国王",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%86%E3%81%99%E3%81%8C%E3%81%AA%E3%81%97%E3%83%BC%E3%82%81%E3%83%BC"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%86%E3%81%99%E3%81%8C%E3%81%AA%E3%81%97%E3%83%BC%E3%82%81%E3%83%BC",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0089",
@@ -1255,7 +1343,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "後輩",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%86%E3%81%A3%E3%81%A8%E3%81%85"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%86%E3%81%A3%E3%81%A8%E3%81%85",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0090",
@@ -1269,7 +1358,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "日本人",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%86%E3%81%B5%E3%82%84%E3%81%BE%E3%81%A8%E3%81%85%E3%82%93%E3%81%A1%E3%82%85"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%86%E3%81%B5%E3%82%84%E3%81%BE%E3%81%A8%E3%81%85%E3%82%93%E3%81%A1%E3%82%85",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0091",
@@ -1283,7 +1373,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "日本",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%86%E3%81%B5%E3%82%84%E3%81%BE%E3%81%A8%E3%81%85"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%86%E3%81%B5%E3%82%84%E3%81%BE%E3%81%A8%E3%81%85",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0092",
@@ -1297,7 +1388,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "清明祭",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%86%E3%81%97%E3%83%BC%E3%81%BF%E3%83%BC"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%86%E3%81%97%E3%83%BC%E3%81%BF%E3%83%BC",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0093",
@@ -1311,7 +1403,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "（海胆・海栗・棘蠃）ウニ綱に属する動物の総称。別名、がぜ",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%86%E3%81%AB"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%86%E3%81%AB",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0094",
@@ -1325,7 +1418,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "あおざめ",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%86%E3%81%8D%E3%81%96%E3%83%BC%E3%82%89"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%86%E3%81%8D%E3%81%96%E3%83%BC%E3%82%89",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0095",
@@ -1339,7 +1433,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "沖縄本島",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%86%E3%81%A1%E3%81%AA%E3%83%BC"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%86%E3%81%A1%E3%81%AA%E3%83%BC",
+    "subArea": "沖縄本島地区"
   },
   {
     "id": "wk-0096",
@@ -1353,7 +1448,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "沖縄方言、沖縄弁、沖縄語",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%86%E3%81%A1%E3%81%AA%E3%83%BC%E3%81%90%E3%81%A1"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%86%E3%81%A1%E3%81%AA%E3%83%BC%E3%81%90%E3%81%A1",
+    "subArea": "沖縄本島地区"
   },
   {
     "id": "wk-0097",
@@ -1367,7 +1463,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "沖縄人",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%86%E3%81%A1%E3%81%AA%E3%83%BC%E3%82%93%E3%81%A1%E3%82%85"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%86%E3%81%A1%E3%81%AA%E3%83%BC%E3%82%93%E3%81%A1%E3%82%85",
+    "subArea": "沖縄本島地区"
   },
   {
     "id": "wk-0098",
@@ -1381,7 +1478,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "。評判",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%86%E3%81%A8%E3%81%85"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%86%E3%81%A8%E3%81%85",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0099",
@@ -1395,7 +1493,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "（首里）",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%86%E3%81%A8%E3%81%85%E3%81%AA"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%86%E3%81%A8%E3%81%85%E3%81%AA",
+    "subArea": "沖縄本島地区"
   },
   {
     "id": "wk-0100",
@@ -1409,7 +1508,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "【起きゆん】。起床する",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%86%E3%81%8D%E3%82%86%E3%82%93"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%86%E3%81%8D%E3%82%86%E3%82%93",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0101",
@@ -1423,7 +1523,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "（方角）北東",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%86%E3%81%97%E3%81%A8%E3%81%85%E3%82%89"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%86%E3%81%97%E3%81%A8%E3%81%85%E3%82%89",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0102",
@@ -1437,7 +1538,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "【売ゆん】",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%86%E3%82%86%E3%82%93"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%86%E3%82%86%E3%82%93",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0103",
@@ -1451,7 +1553,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "(Corvus) カラス科カラス属の鳥類の総称。大型で黒色の種が多い。雑食",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%8B%E3%82%89%E3%81%99"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%8B%E3%82%89%E3%81%99",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0104",
@@ -1465,7 +1568,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "何らかの教育が体系的に行われる組織又はその設備。学舎、まなびや",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E5%AD%A6%E6%A0%A1"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E5%AD%A6%E6%A0%A1",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0105",
@@ -1479,7 +1583,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "のある方向、地面と反対の方向。うえ、上方。(現代日本語では「うえ」の方が普通。)",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%8B%E3%81%BF"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%8B%E3%81%BF",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0106",
@@ -1493,7 +1598,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "地表面に対しほぼ水平な空気の流れ",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%8B%E3%81%9C"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%8B%E3%81%9C",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0107",
@@ -1507,7 +1613,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "物質が空間に存在することによって、あるいは光や色彩が平面にあることで生じる、視角ないし触覚によって認知されるもの。外形。恰好",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%8B%E3%81%9F%E3%81%A1"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%8B%E3%81%9F%E3%81%A1",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0108",
@@ -1521,7 +1628,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "かにの鰓",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%8C%E3%81%AB"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%8C%E3%81%AB",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0109",
@@ -1535,7 +1643,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "金属を熱して打ち鍛え、いろいろな器物を作ること",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%8B%E3%81%98"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%8B%E3%81%98",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0110",
@@ -1549,7 +1658,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "縁起のこと",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%8B%E3%82%8A%E3%82%86%E3%81%97"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%8B%E3%82%8A%E3%82%86%E3%81%97",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0111",
@@ -1563,7 +1673,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "琉球方言で「乾杯」",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%8B%E3%82%8A%E3%83%BC"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%8B%E3%82%8A%E3%83%BC",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0112",
@@ -1577,7 +1688,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "喧嘩",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%8A%E3%83%BC%E3%81%88%E3%83%BC"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%8A%E3%83%BC%E3%81%88%E3%83%BC",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0113",
@@ -1591,7 +1703,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "いたずら",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%8C%E3%82%93%E3%81%BE%E3%82%8A"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%8C%E3%82%93%E3%81%BE%E3%82%8A",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0114",
@@ -1605,7 +1718,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "表面と反対の面。下または陰になって見えない部分",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%86%E3%82%89"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%86%E3%82%89",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0115",
@@ -1619,7 +1733,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "ウリ科の植物の総称",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%86%E3%82%8A"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%86%E3%82%8A",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0116",
@@ -1633,7 +1748,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "からす",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%8C%E3%82%89%E3%81%95%E3%83%BC"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%8C%E3%82%89%E3%81%95%E3%83%BC",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0117",
@@ -1647,7 +1763,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "ガラスヒバァ",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%8C%E3%82%89%E3%81%99%E3%81%B2%E3%81%B0%E3%81%81"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%8C%E3%82%89%E3%81%99%E3%81%B2%E3%81%B0%E3%81%81",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0118",
@@ -1661,7 +1778,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "撞木鮫。特に白撞木鮫",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%8B%E3%81%97%E3%83%BC"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%8B%E3%81%97%E3%83%BC",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0119",
@@ -1675,7 +1793,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "撞木鮫。特に白撞木鮫",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%8B%E3%81%97%E3%83%BC%E3%81%95%E3%81%B0"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%8B%E3%81%97%E3%83%BC%E3%81%95%E3%81%B0",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0120",
@@ -1689,7 +1808,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "大便、うんこ",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%86%E3%82%93%E3%81%A1"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%86%E3%82%93%E3%81%A1",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0121",
@@ -1703,7 +1823,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "こおろぎ",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%8B%E3%81%BE%E3%81%9C%E3%83%BC"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%8B%E3%81%BE%E3%81%9C%E3%83%BC",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0122",
@@ -1717,7 +1838,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "わたりがに",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%8C%E3%81%95%E3%81%BF"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%8C%E3%81%95%E3%81%BF",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0123",
@@ -1731,7 +1853,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "江戸時代、騎乗を許されなかった下級の武士",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%8B%E3%81%A1"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%8B%E3%81%A1",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0124",
@@ -1745,7 +1868,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "キジムナー",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%8D%E3%81%98%E3%82%80%E3%81%AA%E3%83%BC"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%8D%E3%81%98%E3%82%80%E3%81%AA%E3%83%BC",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0125",
@@ -1759,7 +1883,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "キジムナー",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%8D%E3%81%98%E3%82%80%E3%82%93"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%8D%E3%81%98%E3%82%80%E3%82%93",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0126",
@@ -1773,7 +1898,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "かわいい、愛らしい",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%8B%E3%81%AA%E3%81%95%E3%82%93"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%8B%E3%81%AA%E3%81%95%E3%82%93",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0127",
@@ -1787,7 +1913,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "（今帰仁）方向・場所を表す。〜に。〜へ",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%8B%E3%81%A6%E3%81%83"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%8B%E3%81%A6%E3%81%83",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0128",
@@ -1801,7 +1928,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "恨むこと。また、その心。怨恨",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%86%E3%82%89%E3%81%BF"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%86%E3%82%89%E3%81%BF",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0129",
@@ -1815,7 +1943,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "（肯定・承諾）ええ。ああ。はい",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%8A%E3%83%BC"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%8A%E3%83%BC",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0130",
@@ -1829,7 +1958,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "姉妹。兄弟。親が同じ人。うっとぅとしーじゃ",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%86%E3%81%A3%E3%81%A8%E3%81%85%E3%81%97%E3%83%BC%E3%81%98%E3%82%83"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%86%E3%81%A3%E3%81%A8%E3%81%85%E3%81%97%E3%83%BC%E3%81%98%E3%82%83",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0131",
@@ -1843,7 +1973,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "愛される",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%8B%E3%81%AA%E3%81%95%E3%82%8B"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%8B%E3%81%AA%E3%81%95%E3%82%8B",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0132",
@@ -1857,7 +1988,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "一年の中の五番目の月",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E4%BA%94%E6%9C%88"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E4%BA%94%E6%9C%88",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0133",
@@ -1871,7 +2003,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "草本に属する植物",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%8F%E3%81%95"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%8F%E3%81%95",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0134",
@@ -1885,7 +2018,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "親友、心を許した仲のよい友人",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%8F%E3%81%B3%E3%81%A1%E3%82%8A%E3%81%A9%E3%81%85%E3%81%97"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%8F%E3%81%B3%E3%81%A1%E3%82%8A%E3%81%A9%E3%81%85%E3%81%97",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0135",
@@ -1899,7 +2033,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "ごちそうさま",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%8F%E3%82%8F%E3%81%A3%E3%81%A1%E3%83%BC%E3%81%95%E3%81%B3%E3%81%9F%E3%82%93"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%8F%E3%82%8F%E3%81%A3%E3%81%A1%E3%83%BC%E3%81%95%E3%81%B3%E3%81%9F%E3%82%93",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0136",
@@ -1913,7 +2048,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "九つ",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%93%E3%81%93%E3%81%AE%E3%81%A1"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%93%E3%81%93%E3%81%AE%E3%81%A1",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0137",
@@ -1927,7 +2063,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "方言",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%8F%E3%81%A8%E3%81%85%E3%81%B0"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%8F%E3%81%A8%E3%81%85%E3%81%B0",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0138",
@@ -1941,7 +2078,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "警察",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%8D%E3%83%BC%E3%81%95%E3%81%A1"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%8D%E3%83%BC%E3%81%95%E3%81%A1",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0139",
@@ -1955,7 +2093,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "くも",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%8F%E3%82%80"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%8F%E3%82%80",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0140",
@@ -1969,7 +2108,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "消息",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%8F%E3%81%83%E3%83%BC"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%8F%E3%81%83%E3%83%BC",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0141",
@@ -1983,7 +2123,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "紐や縄を物の周囲に巻いて締める",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%8F%E3%81%8F%E3%82%8B"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%8F%E3%81%8F%E3%82%8B",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0142",
@@ -1997,7 +2138,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "唐竿。脱穀や麦打ちに用いられる農具",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%8F%E3%82%8B%E3%81%BE%E3%82%93%E3%81%BC%E3%83%BC"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%8F%E3%82%8B%E3%81%BE%E3%82%93%E3%81%BC%E3%83%BC",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0143",
@@ -2011,7 +2153,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "くすのき",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%8F%E3%81%99"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%8F%E3%81%99",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0144",
@@ -2025,7 +2168,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "砂糖",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%95%E3%83%BC%E3%81%9F%E3%83%BC"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%95%E3%83%BC%E3%81%9F%E3%83%BC",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0145",
@@ -2039,7 +2183,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "グミ科グミ属に属する植物の総称またはその果実",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%90%E3%81%BF"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%90%E3%81%BF",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0146",
@@ -2053,7 +2198,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "くも",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%8F%E3%83%BC%E3%81%B0%E3%83%BC"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%8F%E3%83%BC%E3%81%B0%E3%83%BC",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0147",
@@ -2067,7 +2213,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "てんとうむし",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%90%E3%81%99%E3%83%BC%E3%81%BE%E3%82%84%E3%81%90%E3%82%8E"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%90%E3%81%99%E3%83%BC%E3%81%BE%E3%82%84%E3%81%90%E3%82%8E",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0148",
@@ -2081,7 +2228,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "木材",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%8D%E3%83%BC"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%8D%E3%83%BC",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0149",
@@ -2095,7 +2243,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "びろう",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%8F%E3%81%B0"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%8F%E3%81%B0",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0150",
@@ -2109,7 +2258,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "。分配する",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%8F%E3%81%B0%E3%82%86%E3%82%93"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%8F%E3%81%B0%E3%82%86%E3%82%93",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0151",
@@ -2123,7 +2273,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "をて",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%8F%E3%81%B3%E3%82%8A%E3%82%86%E3%82%93"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%8F%E3%81%B3%E3%82%8A%E3%82%86%E3%82%93",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0152",
@@ -2137,7 +2288,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "地面に打ち込んで支柱・目印にする棒",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%8F%E3%81%84"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%8F%E3%81%84",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0153",
@@ -2151,7 +2303,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "似た性質または同じ目的用途などで一緒にされたあつまり。そろわされたもの。グループ。セット",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%8F%E3%81%BF"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%8F%E3%81%BF",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0154",
@@ -2165,7 +2318,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "。抵触する",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%8D%E3%82%86%E3%82%93"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%8D%E3%82%86%E3%82%93",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0155",
@@ -2179,7 +2333,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "こと",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%8F%E3%82%89%E3%81%97"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%8F%E3%82%89%E3%81%97",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0156",
@@ -2193,7 +2348,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "（連体形や助詞「ぬ」の後に付いて副詞的に）〜ように",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%90%E3%81%A8%E3%81%85"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%90%E3%81%A8%E3%81%85",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0157",
@@ -2207,7 +2363,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "、、事件",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%8F%E3%81%A8%E3%81%85"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%8F%E3%81%A8%E3%81%85",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0158",
@@ -2221,7 +2378,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "。。事件",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%8F%E3%81%A8%E3%81%85%E3%83%BC"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%8F%E3%81%A8%E3%81%85%E3%83%BC",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0159",
@@ -2235,7 +2393,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "、黒色",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%8F%E3%82%8B%E3%83%BC"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%8F%E3%82%8B%E3%83%BC",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0160",
@@ -2249,7 +2408,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "。背後",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%8F%E3%81%95%E3%83%BC"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%8F%E3%81%95%E3%83%BC",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0161",
@@ -2263,7 +2423,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "胡弓",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%8F%E3%83%BC%E3%81%A1%E3%82%87%E3%83%BC"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%8F%E3%83%BC%E3%81%A1%E3%82%87%E3%83%BC",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0162",
@@ -2277,7 +2438,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "くろねこ",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%8F%E3%82%8B%E3%81%BE%E3%82%84%E3%83%BC"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%8F%E3%82%8B%E3%81%BE%E3%82%84%E3%83%BC",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0163",
@@ -2291,7 +2453,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "一年の中の三番目の月",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E4%B8%89%E6%9C%88"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E4%B8%89%E6%9C%88",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0164",
@@ -2305,7 +2468,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "他のものから拘束・支配を受けないで、そのもののあるがままにあること。きまま",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E8%87%AA%E7%94%B1"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E8%87%AA%E7%94%B1",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0165",
@@ -2319,7 +2483,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "一年の中の七番目の月",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E4%B8%83%E6%9C%88"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E4%B8%83%E6%9C%88",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0166",
@@ -2333,7 +2498,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "一年の中の十番目の月",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E5%8D%81%E6%9C%88"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E5%8D%81%E6%9C%88",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0167",
@@ -2347,7 +2513,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "一年の中の十一番目の月",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E5%8D%81%E4%B8%80%E6%9C%88"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E5%8D%81%E4%B8%80%E6%9C%88",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0168",
@@ -2361,7 +2528,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "地球上のあらゆる場所を含んだ土地、空間",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E4%B8%96%E7%95%8C"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E4%B8%96%E7%95%8C",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0169",
@@ -2375,7 +2543,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "統治のために、立法、行政、司法などを介して社会的活動",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E6%94%BF%E6%B2%BB"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E6%94%BF%E6%B2%BB",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0170",
@@ -2389,7 +2558,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "桜（植物）の和名。サクラ。の落葉樹、特に春先に咲く花を言い日本の春を象徴する。また、その実を果物として収穫するものもある。(花:春の季語, 実:夏の季語)",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%95%E3%81%8F%E3%82%89"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%95%E3%81%8F%E3%82%89",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0171",
@@ -2403,7 +2573,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "でこと。晴明。霽明",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E6%B8%85%E6%98%8E"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E6%B8%85%E6%98%8E",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0172",
@@ -2417,7 +2588,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "ある事物についての知識を持つ、得る",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%97%E3%82%8B"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%97%E3%82%8B",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0173",
@@ -2431,7 +2603,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "磁気を帯びている物体",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E7%A3%81%E7%9F%B3"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E7%A3%81%E7%9F%B3",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0174",
@@ -2445,7 +2618,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "周囲を水に囲まれた陸地",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%97%E3%81%BE"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%97%E3%81%BE",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0175",
@@ -2459,7 +2633,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "のの",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%97%E3%81%97"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%97%E3%81%97",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0176",
@@ -2473,7 +2648,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "で打ち返した溝。また、",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%95%E3%81%8F"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%95%E3%81%8F",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0177",
@@ -2487,7 +2663,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "の住民",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%97%E3%81%BE%E3%82%93%E3%81%A1%E3%82%85"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%97%E3%81%BE%E3%82%93%E3%81%A1%E3%82%85",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0178",
@@ -2501,7 +2678,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "から牛を外したとき、車ののを載せる台",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%97%E3%81%98"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%97%E3%81%98",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0179",
@@ -2515,7 +2693,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "すぐ",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%97%E3%81%90"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%97%E3%81%90",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0180",
@@ -2529,7 +2708,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "世界",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%97%E3%81%91%E3%83%BC"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%97%E3%81%91%E3%83%BC",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0181",
@@ -2543,7 +2723,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "仏家で、餓鬼や鬼子母神などに供えるために、飯の上部を少し取り分けたもの。屋根など屋外にまいておく。さんば",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%95%E3%81%B0"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%95%E3%81%B0",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0182",
@@ -2557,7 +2738,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "複数の筆者の書いた記事や写真などを掲載し定期的に刊行する書物",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E9%9B%91%E8%AA%8C"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E9%9B%91%E8%AA%8C",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0183",
@@ -2571,7 +2753,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "清明",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%97%E3%83%BC%E3%81%BF%E3%83%BC"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%97%E3%83%BC%E3%81%BF%E3%83%BC",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0184",
@@ -2585,7 +2768,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "さいころ",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%95%E3%81%84"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%95%E3%81%84",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0185",
@@ -2599,7 +2783,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "中心から離れた部分。先端",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%95%E3%81%8D"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%95%E3%81%8D",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0186",
@@ -2613,7 +2798,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "サーターアンダーギー",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%95%E3%83%BC%E3%81%9F%E3%83%BC%E3%81%82%E3%82%93%E3%81%A0%E3%83%BC%E3%81%8E%E3%83%BC"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%95%E3%83%BC%E3%81%9F%E3%83%BC%E3%81%82%E3%82%93%E3%81%A0%E3%83%BC%E3%81%8E%E3%83%BC",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0187",
@@ -2627,7 +2813,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "砂糖を多めに油で揚げた沖縄県の球状のドーナツ",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%95%E3%83%BC%E3%81%9F%E3%83%BC%E3%81%82%E3%82%93%E3%82%89%E3%81%8E%E3%83%BC"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%95%E3%83%BC%E3%81%9F%E3%83%BC%E3%81%82%E3%82%93%E3%82%89%E3%81%8E%E3%83%BC",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0188",
@@ -2641,7 +2828,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "シークヮーサー（平実檸檬, Citrus depressa）",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%97%E3%83%BC%E3%81%8F%E3%82%8E%E3%83%BC%E3%81%95%E3%83%BC"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%97%E3%83%BC%E3%81%8F%E3%82%8E%E3%83%BC%E3%81%95%E3%83%BC",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0189",
@@ -2655,7 +2843,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "さわら",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%95%E3%83%BC%E3%82%89"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%95%E3%83%BC%E3%82%89",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0190",
@@ -2669,7 +2858,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "獅子。ライオン",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%97%E3%83%BC%E3%81%95%E3%83%BC"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%97%E3%83%BC%E3%81%95%E3%83%BC",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0191",
@@ -2683,7 +2873,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "イネ科タケ亜科に属する小形の植物の総称",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%95%E3%81%95"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%95%E3%81%95",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0192",
@@ -2697,7 +2888,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "弱弱しく泣くさま",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%97%E3%81%8F%E3%81%97%E3%81%8F"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%97%E3%81%8F%E3%81%97%E3%81%8F",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0193",
@@ -2711,7 +2903,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "珊瑚",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%95%E3%82%93%E3%81%90"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%95%E3%82%93%E3%81%90",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0194",
@@ -2725,7 +2918,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "から",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%97%E3%81%A1%E3%82%85%E3%82%93"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%97%E3%81%A1%E3%82%85%E3%82%93",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0195",
@@ -2739,7 +2933,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "使役を表す。～せる。～させる",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%97%E3%82%80"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%97%E3%82%80",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0196",
@@ -2753,7 +2948,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "【知ゆん】",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%97%E3%82%86%E3%82%93"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%97%E3%82%86%E3%82%93",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0197",
@@ -2767,7 +2963,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "空気中の酸素や水分などの作用により金属表面に生じる酸化物や水酸化物の皮膜",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%95%E3%81%B3"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%95%E3%81%B3",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0198",
@@ -2781,7 +2978,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "しぬの連用形",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%97%E3%81%AB"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%97%E3%81%AB",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0199",
@@ -2795,7 +2993,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "酸っぱいさま。酸味があるさま",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%82%B5%E3%83%AF%E3%83%BC"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%82%B5%E3%83%AF%E3%83%BC",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0200",
@@ -2809,7 +3008,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "一年の中の四番目の月。夏の季語",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E5%9B%9B%E6%9C%88"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E5%9B%9B%E6%9C%88",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0201",
@@ -2823,7 +3023,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "一年の中の十二番目の月。ディセンバー",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E5%8D%81%E4%BA%8C%E6%9C%88"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E5%8D%81%E4%BA%8C%E6%9C%88",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0202",
@@ -2837,7 +3038,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "楽しみとして行う行為",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E8%B6%A3%E5%91%B3"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E8%B6%A3%E5%91%B3",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0203",
@@ -2851,7 +3053,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "（原義）先に生まれた人",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E5%85%88%E7%94%9F"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E5%85%88%E7%94%9F",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0204",
@@ -2865,7 +3068,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "満足する。満たされる",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%9F%E3%82%8B"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%9F%E3%82%8B",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0205",
@@ -2879,7 +3083,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "このむ",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%99%E3%81%8F"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%99%E3%81%8F",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0206",
@@ -2893,7 +3098,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "二つ",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%9F%E3%83%BC%E3%81%A1"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%9F%E3%83%BC%E3%81%A1",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0207",
@@ -2907,7 +3113,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "河川の途中がになっていて、水が落ちているところ",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%9F%E3%81%8D"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%9F%E3%81%8D",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0208",
@@ -2921,7 +3128,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "【焚く】枝葉や材木などを燃やして、火を使えるようにする",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%9F%E3%81%8F"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%9F%E3%81%8F",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0209",
@@ -2935,7 +3143,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "時間をおかずに。極めて短い時間のうちに。ただちに",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%99%E3%81%90"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%99%E3%81%90",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0210",
@@ -2949,7 +3158,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "、戦闘する",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%9F%E3%81%9F%E3%81%8B%E3%82%86%E3%82%93"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%9F%E3%81%9F%E3%81%8B%E3%82%86%E3%82%93",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0211",
@@ -2963,7 +3173,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "です",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%A0%E3%82%84%E3%81%B3%E3%82%8B"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%A0%E3%82%84%E3%81%B3%E3%82%8B",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0212",
@@ -2977,7 +3188,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "琉球古武術で用いられる鎖または縄の先端に石や分銅等をつけた武器",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%99%E3%82%8B%E3%81%A1%E3%82%93"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%99%E3%82%8B%E3%81%A1%E3%82%93",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0213",
@@ -2991,7 +3203,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "琉球古武術で用いられる鎖または縄の先端に石や分銅等をつけた武器",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%99%E3%82%8B%E3%81%98%E3%82%93"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%99%E3%82%8B%E3%81%98%E3%82%93",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0214",
@@ -3005,7 +3218,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "琉球古武術で用いられる鎖または縄の先端に石や分銅等をつけた武器",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%99%E3%82%8B%E3%81%86%E3%81%A1%E3%82%93"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%99%E3%82%8B%E3%81%86%E3%81%A1%E3%82%93",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0215",
@@ -3019,7 +3233,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "先輩",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%97%E3%83%BC%E3%81%98%E3%82%83"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%97%E3%83%BC%E3%81%98%E3%82%83",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0216",
@@ -3033,7 +3248,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "地表の狭くて細長い窪地",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%9F%E3%81%AB"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%9F%E3%81%AB",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0217",
@@ -3047,7 +3263,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "軍鶏",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%9F%E3%81%86%E3%81%A1%E3%83%BC"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%9F%E3%81%86%E3%81%A1%E3%83%BC",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0218",
@@ -3061,7 +3278,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "極端なことを例示し、他を類推させる意。また成立しにくいと思われる事例でも成立するほどの状況であるという意味。でさえ",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%99%E3%82%89"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%99%E3%82%89",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0219",
@@ -3075,7 +3293,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "目白",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%9D%E3%83%BC%E3%81%BF%E3%81%AA%E3%83%BC"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%9D%E3%83%BC%E3%81%BF%E3%81%AA%E3%83%BC",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0220",
@@ -3089,7 +3308,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "ばった",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%9B%E3%83%BC"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%9B%E3%83%BC",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0221",
@@ -3103,7 +3323,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "シロアリ",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%97%E3%82%8B%E3%81%82%E3%81%84"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%97%E3%82%8B%E3%81%82%E3%81%84",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0222",
@@ -3117,7 +3338,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "てながえび（沖縄語と同様）",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%9F%E3%81%AA%E3%81%8C%E3%83%BC"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%9F%E3%81%AA%E3%81%8C%E3%83%BC",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0223",
@@ -3131,7 +3353,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "もずく",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%99%E3%81%AC%E3%81%84"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%99%E3%81%AC%E3%81%84",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0224",
@@ -3145,7 +3368,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "しるすの連用形",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%97%E3%82%8B%E3%81%97"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%97%E3%82%8B%E3%81%97",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0225",
@@ -3159,7 +3383,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "丸い物。球状の物",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%9F%E3%81%BE"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%9F%E3%81%BE",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0226",
@@ -3173,7 +3398,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "反逆する",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%99%E3%82%80%E3%81%A1%E3%82%85%E3%82%93"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%99%E3%82%80%E3%81%A1%E3%82%85%E3%82%93",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0227",
@@ -3187,7 +3413,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "フナ",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%9F%E3%83%BC%E3%81%84%E3%82%86"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%9F%E3%83%BC%E3%81%84%E3%82%86",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0228",
@@ -3201,7 +3428,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "（位置・値段・声などが）",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%9F%E3%81%8B%E3%81%95%E3%82%93"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%9F%E3%81%8B%E3%81%95%E3%82%93",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0229",
@@ -3215,7 +3443,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "有機物の不完全燃焼により生じる黒色の炭素の微粒子",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%99%E3%81%99"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%99%E3%81%99",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0230",
@@ -3229,7 +3458,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "（女が男に）。結婚する",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%99%E3%82%86%E3%82%93"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%99%E3%82%86%E3%82%93",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0231",
@@ -3243,7 +3473,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "。誰の",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%9F%E3%83%BC"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%9F%E3%83%BC",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0232",
@@ -3257,7 +3488,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "和船の船長",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E8%88%B9%E9%A0%AD"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E8%88%B9%E9%A0%AD",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0233",
@@ -3271,7 +3503,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "しろねこ",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%97%E3%82%8B%E3%81%BE%E3%82%84%E3%83%BC"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%97%E3%82%8B%E3%81%BE%E3%82%84%E3%83%BC",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0234",
@@ -3285,7 +3518,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "今過ごしているその日、この日。本日。明日の前日",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E4%BB%8A%E6%97%A5"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E4%BB%8A%E6%97%A5",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0235",
@@ -3299,7 +3533,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "事実を客観的に書き記すこと。また、その文章",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E8%A8%98%E4%BA%8B"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E8%A8%98%E4%BA%8B",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0236",
@@ -3313,7 +3548,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "誕生日",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E7%94%9F%E6%97%A5"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E7%94%9F%E6%97%A5",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0237",
@@ -3327,7 +3563,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "東アジア東北部、日本海と東シナ海に伸びた半島部（朝鮮半島）およびその周辺島嶼部の呼称",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E6%9C%9D%E9%AE%AE"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E6%9C%9D%E9%AE%AE",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0238",
@@ -3341,7 +3578,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "ばらける。離散する。散乱する",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%A1%E3%82%8B"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%A1%E3%82%8B",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0239",
@@ -3355,7 +3593,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "他のものに働きかけ運動や停止、変形などの変化をさせる作用",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%A1%E3%81%8B%E3%82%89"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%A1%E3%81%8B%E3%82%89",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0240",
@@ -3369,7 +3608,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "こんにちは",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%A1%E3%82%85%E3%83%BC%E3%81%86%E3%81%8C%E3%81%AA%E3%81%B3%E3%82%89"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%A1%E3%82%85%E3%83%BC%E3%81%86%E3%81%8C%E3%81%AA%E3%81%B3%E3%82%89",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0241",
@@ -3383,7 +3623,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "鳳仙花（Impatiens balsamina）",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%A6%E3%81%83%E3%82%93%E3%81%95%E3%81%90"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%A6%E3%81%83%E3%82%93%E3%81%95%E3%81%90",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0242",
@@ -3397,7 +3638,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "太陽",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%A6%E3%81%83%E3%83%BC%E3%81%A0"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%A6%E3%81%83%E3%83%BC%E3%81%A0",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0243",
@@ -3411,7 +3653,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "綺麗だ",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%A1%E3%82%85%E3%82%89%E3%81%95%E3%82%93"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%A1%E3%82%85%E3%82%89%E3%81%95%E3%82%93",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0244",
@@ -3425,7 +3668,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "天然痘",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%A1%E3%82%85%E3%82%89%E3%81%8C%E3%81%95"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%A1%E3%82%85%E3%82%89%E3%81%8C%E3%81%95",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0245",
@@ -3439,7 +3683,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "かたつむり",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%A1%E3%82%93%E3%81%AA%E3%82%93"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%A1%E3%82%93%E3%81%AA%E3%82%93",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0246",
@@ -3453,7 +3698,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "一つ",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%A6%E3%81%83%E3%83%BC%E3%81%A1"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%A6%E3%81%83%E3%83%BC%E3%81%A1",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0247",
@@ -3467,7 +3713,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "大概",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%A6%E3%83%BC%E3%81%92%E3%83%BC"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%A6%E3%83%BC%E3%81%92%E3%83%BC",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0248",
@@ -3481,7 +3728,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "マメ科の落葉高木。インド、マレー原産。庭木として栽培される。（梯梧, Erythrina variegata）",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%A7%E3%81%84%E3%81%94"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%A7%E3%81%84%E3%81%94",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0249",
@@ -3495,7 +3743,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "です",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%A7%E3%83%BC%E3%81%B3%E3%82%8B"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%A7%E3%83%BC%E3%81%B3%E3%82%8B",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0250",
@@ -3509,7 +3758,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "。ろーちんと対で使用する",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%A6%E3%81%83%E3%82%93%E3%81%B9%E3%83%BC"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%A6%E3%81%83%E3%82%93%E3%81%B9%E3%83%BC",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0251",
@@ -3523,7 +3773,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "鉄甲",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%A6%E3%81%A3%E3%81%93"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%A6%E3%81%A3%E3%81%93",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0252",
@@ -3537,7 +3788,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "、自立、独立",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%A1%E3%82%85%E3%81%84%E3%81%A0%E3%81%A1"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%A1%E3%82%85%E3%81%84%E3%81%A0%E3%81%A1",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0253",
@@ -3551,7 +3803,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "愛玩用の日本犬の品種",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%A1%E3%82%93"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%A1%E3%82%93",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0254",
@@ -3565,7 +3818,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "化粧する",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%A1%E3%82%85%E3%81%8F%E3%82%86%E3%82%93"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%A1%E3%82%85%E3%81%8F%E3%82%86%E3%82%93",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0255",
@@ -3579,7 +3833,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "誕生日",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%A3%E3%82%93%E3%81%BE%E3%82%8A%E3%81%B3%E3%83%BC"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%A3%E3%82%93%E3%81%BE%E3%82%8A%E3%81%B3%E3%83%BC",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0256",
@@ -3593,7 +3848,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "、丈夫だ",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%A1%E3%82%85%E3%83%BC%E3%81%95%E3%82%93"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%A1%E3%82%85%E3%83%BC%E3%81%95%E3%82%93",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0257",
@@ -3607,7 +3863,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "技術。手腕",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%A6%E3%81%83%E3%83%BC"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%A6%E3%81%83%E3%83%BC",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0258",
@@ -3621,7 +3878,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "。肝臓",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%A1%E3%82%80"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%A1%E3%82%80",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0259",
@@ -3635,7 +3893,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "【切ーん】",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%A1%E3%83%BC%E3%82%93"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%A1%E3%83%BC%E3%82%93",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0260",
@@ -3649,7 +3908,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "【切ゆん】",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%A1%E3%82%86%E3%82%93"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%A1%E3%82%86%E3%82%93",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0261",
@@ -3663,7 +3923,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "偉人",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%A3%E3%81%A1%E3%82%85%E3%81%8C%E3%82%8F%E3%81%84%E3%83%BC%E3%82%80%E3%82%93"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%A3%E3%81%A1%E3%82%85%E3%81%8C%E3%82%8F%E3%81%84%E3%83%BC%E3%82%80%E3%82%93",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0262",
@@ -3677,7 +3938,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "トンファー",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%A8%E3%81%84%E3%81%B5%E3%81%81%E3%83%BC"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%A8%E3%81%84%E3%81%B5%E3%81%81%E3%83%BC",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0263",
@@ -3691,7 +3953,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "ジャワフトモモの果実",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E8%93%AE%E9%9C%A7"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E8%93%AE%E9%9C%A7",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0264",
@@ -3705,7 +3968,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "鉄柱",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%A6%E3%81%A3%E3%81%A1%E3%82%85%E3%83%BC"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%A6%E3%81%A3%E3%81%A1%E3%82%85%E3%83%BC",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0265",
@@ -3719,7 +3983,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "地球上における、方角・方位であり、一般には春分又は秋分における日の入りの地点の方向。北に向かって垂直に左の方向。地球上のある点において、その点をとおる子午線に垂直に…",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%AB%E3%81%97"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%AB%E3%81%97",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0266",
@@ -3733,7 +3998,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "目がとき、目の中に物が入ったとき、感動、興奮したときなどに目の涙腺から出てくる体液",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%AA%E3%81%BF%E3%81%A0"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%AA%E3%81%BF%E3%81%A0",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0267",
@@ -3747,7 +4013,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "粘度の高い液体を物の表面になすりつける",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%AC%E3%82%8B"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%AC%E3%82%8B",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0268",
@@ -3761,7 +4028,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "7。6より1多い数",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%AA%E3%81%AA"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%AA%E3%81%AA",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0269",
@@ -3775,7 +4043,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "へちま",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%AA%E3%83%BC%E3%81%B9%E3%83%BC%E3%82%89%E3%83%BC"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%AA%E3%83%BC%E3%81%B9%E3%83%BC%E3%82%89%E3%83%BC",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0270",
@@ -3789,7 +4058,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "ごきぶり",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%A8%E3%83%BC%E3%81%B3%E3%83%BC%E3%82%89%E3%83%BC"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%A8%E3%83%BC%E3%81%B3%E3%83%BC%E3%82%89%E3%83%BC",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0271",
@@ -3803,7 +4073,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "結婚",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%AB%E3%83%BC%E3%81%B3%E3%81%A1"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%AB%E3%83%BC%E3%81%B3%E3%81%A1",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0272",
@@ -3817,7 +4088,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "七つ",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%AA%E3%81%AA%E3%81%A1"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%AA%E3%81%AA%E3%81%A1",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0273",
@@ -3831,7 +4103,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "あるや領域や組織をいる者。支配する者",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%AC%E3%81%97"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%AC%E3%81%97",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0274",
@@ -3845,7 +4118,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "東京",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%A8%E3%83%BC%E3%81%A1%E3%82%87%E3%83%BC"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%A8%E3%83%BC%E3%81%A1%E3%82%87%E3%83%BC",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0275",
@@ -3859,7 +4133,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "まだ",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%AA%E3%83%BC%E3%81%A0"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%AA%E3%83%BC%E3%81%A0",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0276",
@@ -3873,7 +4148,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "（起点）～から",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%AA%E3%83%BC%E3%81%A7%E3%81%83%E3%83%BC"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%AA%E3%83%BC%E3%81%A7%E3%81%83%E3%83%BC",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0277",
@@ -3887,7 +4163,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "感謝",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%AB%E3%81%B5%E3%81%87%E3%83%BC"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%AB%E3%81%B5%E3%81%87%E3%83%BC",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0278",
@@ -3901,7 +4178,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "なめくじ",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%AA%E3%81%BF%E3%82%80%E3%81%95%E3%83%BC"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%AA%E3%81%BF%E3%82%80%E3%81%95%E3%83%BC",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0279",
@@ -3915,7 +4193,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "虎毛の琉球犬",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%A8%E3%81%85%E3%82%89%E3%83%BC"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%A8%E3%81%85%E3%82%89%E3%83%BC",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0280",
@@ -3929,7 +4208,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "トンファー",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%A8%E3%82%93%E3%81%B5%E3%81%81%E3%83%BC"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%A8%E3%82%93%E3%81%B5%E3%81%81%E3%83%BC",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0281",
@@ -3943,7 +4223,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "ヌンチャク",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%AC%E3%82%93%E3%81%A1%E3%82%83%E3%81%8F"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%AC%E3%82%93%E3%81%A1%E3%82%83%E3%81%8F",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0282",
@@ -3957,7 +4238,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "なめくじ",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%AA%E3%82%93%E3%81%A9%E3%81%85%E3%82%8B%E3%83%BC%E3%82%80%E3%81%97"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%AA%E3%82%93%E3%81%A9%E3%81%85%E3%82%8B%E3%83%BC%E3%82%80%E3%81%97",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0283",
@@ -3971,7 +4253,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "列。となりあい",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%AA%E3%82%89%E3%81%B3"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%AA%E3%82%89%E3%81%B3",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0284",
@@ -3985,7 +4268,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "要衝、要塞",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%AC%E3%81%BF"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%AC%E3%81%BF",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0285",
@@ -3999,7 +4283,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "。負担",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%AB%E3%83%BC"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%AB%E3%83%BC",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0286",
@@ -4013,7 +4298,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "（人の）。人名",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%AA%E3%82%81%E3%83%BC"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%AA%E3%82%81%E3%83%BC",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0287",
@@ -4027,7 +4313,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "穀物を精白する際に分離した果皮・種皮・胚芽など",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%AC%E3%81%8B"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%AC%E3%81%8B",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0288",
@@ -4041,7 +4328,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "こと",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%AA%E3%82%8C%E3%83%BC"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%AA%E3%82%8C%E3%83%BC",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0289",
@@ -4055,7 +4343,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "の恩人",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%AC%E3%81%A1%E3%81%AC%E3%81%86%E3%82%84"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%AC%E3%81%A1%E3%81%AC%E3%81%86%E3%82%84",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0290",
@@ -4069,7 +4358,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "一年の中の八番目の月",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E5%85%AB%E6%9C%88"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E5%85%AB%E6%9C%88",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0291",
@@ -4083,7 +4373,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "～れる。～なさる。相手または第三者の行動に対する軽い尊敬語。五段動詞の連用形（大阪など）または未然形（京都など）に付く。サ変・カ変・一段動詞の場合は「連用形＋はる」…",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%AF%E3%82%8B"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%AF%E3%82%8B",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0292",
@@ -4097,7 +4388,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "ひりひりする。しみて痛む",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%AF%E3%81%97%E3%82%8B"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%AF%E3%81%97%E3%82%8B",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0293",
@@ -4111,7 +4403,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "（草の生えた）な土地",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%AF%E3%82%89"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%AF%E3%82%89",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0294",
@@ -4125,7 +4418,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "皮膚。（特にの）",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%AF%E3%81%A0"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%AF%E3%81%A0",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0295",
@@ -4139,7 +4433,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "谷などの低地や水路の、両端の比較的高くなっている箇所を結んで、低地に降りずに渡るための構築物、又はそのような状態にあるもの",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%AF%E3%81%97"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%AF%E3%81%97",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0296",
@@ -4153,7 +4448,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "大型のの異称",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%B5%E3%81%8B"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%B5%E3%81%8B",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0297",
@@ -4167,7 +4463,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "方位の一つ。地球上では、太陽の昇る方向を向いて",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%B5%E3%81%87%E3%83%BC"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%B5%E3%81%87%E3%83%BC",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0298",
@@ -4181,7 +4478,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "に、待機する：",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%AF%E3%81%B9%E3%82%8B"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%AF%E3%81%B9%E3%82%8B",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0299",
@@ -4195,7 +4493,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "〔長崎弁〕",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%AF%E3%81%9F"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%AF%E3%81%9F",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0300",
@@ -4209,7 +4508,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "、間",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%B0%E3%81%A3%E3%81%BA%E3%83%BC"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%B0%E3%81%A3%E3%81%BA%E3%83%BC",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0301",
@@ -4223,7 +4523,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "農民",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%AF%E3%82%8B%E3%81%95%E3%83%BC"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%AF%E3%82%8B%E3%81%95%E3%83%BC",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0302",
@@ -4237,7 +4538,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "琉球古武術で用いられる武器で棒の先端に卍型のさいを取り付けた銛",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%AC%E3%82%93%E3%81%A6%E3%81%83"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%AC%E3%82%93%E3%81%A6%E3%81%83",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0303",
@@ -4251,7 +4553,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "やまかがし",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%B5%E3%81%83%E3%83%BC%E3%81%B0%E3%83%BC"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%B5%E3%81%83%E3%83%BC%E3%81%B0%E3%83%BC",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0304",
@@ -4265,7 +4568,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "ごきぶり",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%B2%E3%83%BC%E3%82%89%E3%83%BC"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%B2%E3%83%BC%E3%82%89%E3%83%BC",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0305",
@@ -4279,7 +4583,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "ひまわり",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%B2%E3%83%BC%E3%81%90%E3%82%8B%E3%81%BE"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%B2%E3%83%BC%E3%81%90%E3%82%8B%E3%81%BE",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0306",
@@ -4293,7 +4598,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "はさみ",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%AF%E3%81%95%E3%82%93"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%AF%E3%81%95%E3%82%93",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0307",
@@ -4307,7 +4613,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "くわがたむし",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%AF%E3%81%95%E3%81%BE%E3%83%BC"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%AF%E3%81%95%E3%81%BE%E3%83%BC",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0308",
@@ -4321,7 +4628,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "ヒザマ",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%B2%E3%81%96%E3%81%BE"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%B2%E3%81%96%E3%81%BE",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0309",
@@ -4335,7 +4643,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "。する。労働する",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%AF%E3%81%9F%E3%82%89%E3%81%A1%E3%82%85%E3%82%93"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%AF%E3%81%9F%E3%82%89%E3%81%A1%E3%82%85%E3%82%93",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0310",
@@ -4349,7 +4658,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "ヒル",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%B3%E3%83%BC%E3%82%8B"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%B3%E3%83%BC%E3%82%8B",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0311",
@@ -4363,7 +4673,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "【羽】。。羽毛",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%AF%E3%81%AB"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%AF%E3%81%AB",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0312",
@@ -4377,7 +4688,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "、、火事",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%B5%E3%81%83%E3%83%BC"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%B5%E3%81%83%E3%83%BC",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0313",
@@ -4391,7 +4703,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "【舵】",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%AF%E3%81%A2%E3%83%BC"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%AF%E3%81%A2%E3%83%BC",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0314",
@@ -4405,7 +4718,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "【髭】",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%B5%E3%81%83%E3%81%98"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%B5%E3%81%83%E3%81%98",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0315",
@@ -4419,7 +4733,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "女性のあいさつ",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%AF%E3%81%84%E3%81%9F%E3%81%84"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%AF%E3%81%84%E3%81%9F%E3%81%84",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0316",
@@ -4433,7 +4748,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "一年のうちで一番寒い季節。北半球では十二月から二月あたり、南半球では六月から八月あたり",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%B5%E3%82%86"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%B5%E3%82%86",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0317",
@@ -4447,7 +4763,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "（物体等が）上から落ちてくる。特に雨、雪、霰などがまとまって落ちてくる",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%B5%E3%82%8B"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%B5%E3%82%8B",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0318",
@@ -4461,7 +4778,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "現在地から、ある場所まで移動する際に経由する平面上の点の集合。道路",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%BF%E3%81%A1"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%BF%E3%81%A1",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0319",
@@ -4475,7 +4793,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "南からの風。夏の季語",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%BE%E3%81%98"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%BE%E3%81%98",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0320",
@@ -4489,7 +4808,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "（俗語_古いやくざ言葉）（女性に対して）美しい、魅力的な",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%BE%E3%81%B6%E3%81%84"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%BE%E3%81%B6%E3%81%84",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0321",
@@ -4503,7 +4823,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "三つ",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%BF%E3%83%BC%E3%81%A1"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%BF%E3%83%BC%E3%81%A1",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0322",
@@ -4517,7 +4838,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "増すこと",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%BE%E3%81%97"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%BE%E3%81%97",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0323",
@@ -4531,7 +4853,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "～まで",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%BE%E3%81%A7%E3%81%83"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%BE%E3%81%A7%E3%81%83",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0324",
@@ -4545,7 +4868,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "（蒔く・播く）植物をために、をに散布する",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%BE%E3%81%8F"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%BE%E3%81%8F",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0325",
@@ -4559,7 +4883,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "心臓",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%B5%E3%81%8F%E3%81%BE%E3%83%BC%E3%81%BF"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%B5%E3%81%8F%E3%81%BE%E3%83%BC%E3%81%BF",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0326",
@@ -4573,7 +4898,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "腎臓",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%BE%E3%83%BC%E3%81%BF"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%BE%E3%83%BC%E3%81%BF",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0327",
@@ -4587,7 +4913,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "（方言、山口など）",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%B5%E3%81%8F"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%B5%E3%81%8F",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0328",
@@ -4601,7 +4928,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "みみず",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%BF%E3%81%BF%E3%81%98"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%BF%E3%81%BF%E3%81%98",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0329",
@@ -4615,7 +4943,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "琉球古武術で用いられる石打ちで約6尺の縄の先端に自然石を付けた武器",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%BE%E3%83%BC%E3%81%84%E3%81%95%E3%83%BC%E3%81%99%E3%82%8B%E3%81%98%E3%81%AA"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%BE%E3%83%BC%E3%81%84%E3%81%95%E3%83%BC%E3%81%99%E3%82%8B%E3%81%98%E3%81%AA",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0330",
@@ -4629,7 +4958,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "馬具の轡の一種",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%82%80%E3%83%BC%E3%81%92%E3%83%BC"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%82%80%E3%83%BC%E3%81%92%E3%83%BC",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0331",
@@ -4643,7 +4973,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "魔物",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%BE%E3%81%98%E3%82%80%E3%82%93"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%BE%E3%81%98%E3%82%80%E3%82%93",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0332",
@@ -4657,7 +4988,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "烏骨鶏",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%B5%E3%81%8F%E3%81%8C%E3%83%BC%E3%81%A9%E3%81%85%E3%81%84"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%B5%E3%81%8F%E3%81%8C%E3%83%BC%E3%81%A9%E3%81%85%E3%81%84",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0333",
@@ -4671,7 +5003,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "はえ",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%B8%E3%83%BC"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%B8%E3%83%BC",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0334",
@@ -4685,7 +5018,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "かわらばと",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%BB%E3%83%BC%E3%81%A8%E3%81%85"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%BB%E3%83%BC%E3%81%A8%E3%81%85",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0335",
@@ -4699,7 +5033,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "あおうみがめ",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%BF%E3%81%9A%E3%81%8C%E3%83%BC%E3%81%BF"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%BF%E3%81%9A%E3%81%8C%E3%83%BC%E3%81%BF",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0336",
@@ -4713,7 +5048,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "天皇の居所。皇居。御所",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%BF%E3%82%84"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%BF%E3%82%84",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0337",
@@ -4727,7 +5063,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "ブナガヤ",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%B6%E3%81%AA%E3%81%8C%E3%82%84"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%B6%E3%81%AA%E3%81%8C%E3%82%84",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0338",
@@ -4741,7 +5078,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "アカマタ",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%BE%E3%81%A3%E3%81%9F%E3%81%B6"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%BE%E3%81%A3%E3%81%9F%E3%81%B6",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0339",
@@ -4755,7 +5093,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "製の",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%BE%E3%83%BC%E3%81%90"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%BE%E3%83%BC%E3%81%90",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0340",
@@ -4769,7 +5108,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "。都会",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%BF%E3%82%84%E3%81%8F"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%BF%E3%82%84%E3%81%8F",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0341",
@@ -4783,7 +5123,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "小さい子供を叱る時に言う語。めっ",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%BF%E3%83%BC"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%BF%E3%83%BC",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0342",
@@ -4797,7 +5138,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "位相空間<math>(X, \\mathcal{O})</math>内のある点<math>x</math>に対して局所開近傍基<math>B</math>が存在して<…",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E6%97%A5%E6%9C%AC"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E6%97%A5%E6%9C%AC",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0343",
@@ -4811,7 +5153,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "。山林",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%82%84%E3%81%BE"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%82%84%E3%81%BE",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0344",
@@ -4825,7 +5168,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "ようこそ、いらっしゃいませ",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%82%81%E3%82%93%E3%81%9D%E3%81%86%E3%82%8C"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%82%81%E3%82%93%E3%81%9D%E3%81%86%E3%82%8C",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0345",
@@ -4839,7 +5183,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "（動物）やもり",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%82%84%E3%83%BC%E3%81%A9%E3%81%85%E3%83%BC"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%82%84%E3%83%BC%E3%81%A9%E3%81%85%E3%83%BC",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0346",
@@ -4853,7 +5198,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "四つ",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%82%86%E3%83%BC%E3%81%A1"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%82%86%E3%83%BC%E3%81%A1",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0347",
@@ -4867,7 +5213,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "六つ",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%82%80%E3%83%BC%E3%81%A1"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%82%80%E3%83%BC%E3%81%A1",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0348",
@@ -4881,7 +5228,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "八つ",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%82%84%E3%83%BC%E3%81%A1"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%82%84%E3%83%BC%E3%81%A1",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0349",
@@ -4895,7 +5243,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "薩摩人",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%82%84%E3%81%BE%E3%81%A8%E3%81%85%E3%82%93%E3%81%A1%E3%82%85"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%82%84%E3%81%BE%E3%81%A8%E3%81%85%E3%82%93%E3%81%A1%E3%82%85",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0350",
@@ -4909,7 +5258,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "薩摩",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%82%84%E3%81%BE%E3%81%A8%E3%81%85"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%82%84%E3%81%BE%E3%81%A8%E3%81%85",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0351",
@@ -4923,7 +5273,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "山刀",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%82%84%E3%81%BE%E3%81%AA%E3%81%98"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%82%84%E3%81%BE%E3%81%AA%E3%81%98",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0352",
@@ -4937,7 +5288,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "家族の人数",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%82%84%E3%83%BC%E3%81%AB%E3%82%93%E3%81%98%E3%82%85"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%82%84%E3%83%BC%E3%81%AB%E3%82%93%E3%81%98%E3%82%85",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0353",
@@ -4951,7 +5303,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "日本語、標準語",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%82%84%E3%81%BE%E3%81%A8%E3%81%85%E3%81%90%E3%81%A1"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%82%84%E3%81%BE%E3%81%A8%E3%81%85%E3%81%90%E3%81%A1",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0354",
@@ -4965,7 +5318,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "日本語、標準語",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%82%84%E3%81%BE%E3%81%A8%E3%81%90%E3%81%A1"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%82%84%E3%81%BE%E3%81%A8%E3%81%90%E3%81%A1",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0355",
@@ -4979,7 +5333,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "いのしし",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%82%84%E3%81%BE%E3%81%97%E3%81%97"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%82%84%E3%81%BE%E3%81%97%E3%81%97",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0356",
@@ -4993,7 +5348,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "猪槍",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%82%84%E3%81%BE%E3%81%97%E3%81%97%E3%82%84%E3%81%84"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%82%84%E3%81%BE%E3%81%97%E3%81%97%E3%82%84%E3%81%84",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0357",
@@ -5007,7 +5363,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "非難・揶揄の気持ちを含んだ呼びかけの際に発する語",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%82%84%E3%81%84"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%82%84%E3%81%84",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0358",
@@ -5021,7 +5378,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "だか。か",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%82%84%E3%81%8B"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%82%84%E3%81%8B",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0359",
@@ -5035,7 +5393,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "悪霊",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%82%84%E3%81%AA%E3%82%80%E3%82%93"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%82%84%E3%81%AA%E3%82%80%E3%82%93",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0360",
@@ -5049,7 +5408,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "やんばるくいな",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%82%84%E3%82%93%E3%81%B0%E3%82%8B%E3%81%8F%E3%81%BF%E3%82%89%E3%83%BC"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%82%84%E3%82%93%E3%81%B0%E3%82%8B%E3%81%8F%E3%81%BF%E3%82%89%E3%83%BC",
+    "subArea": "沖縄本島地区"
   },
   {
     "id": "wk-0361",
@@ -5063,7 +5423,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "山刀",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%82%84%E3%81%BE%E3%81%8B%E3%81%9F%E3%81%AA"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%82%84%E3%81%BE%E3%81%8B%E3%81%9F%E3%81%AA",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0362",
@@ -5077,7 +5438,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "終助詞。主張を表す。～よ。～さ",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%82%80%E3%82%93"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%82%80%E3%82%93",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0363",
@@ -5091,7 +5453,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "魔物",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%82%80%E3%81%AC"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%82%80%E3%81%AC",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0364",
@@ -5105,7 +5468,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "六年",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%82%80%E3%81%A8%E3%81%85"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%82%80%E3%81%A8%E3%81%85",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0365",
@@ -5119,7 +5483,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "杭や石で川の水流を堰き止めて一箇所を開け、そこに張った簀で魚を捕獲する仕掛け",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%82%84%E3%81%AA"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%82%84%E3%81%AA",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0366",
@@ -5133,7 +5498,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "方向。方面",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%82%80%E3%81%A6%E3%81%83"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%82%80%E3%81%A6%E3%81%83",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0367",
@@ -5147,7 +5513,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "家庭での",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%82%84%E3%83%BC%E3%81%AA%E3%82%8C%E3%83%BC"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%82%84%E3%83%BC%E3%81%AA%E3%82%8C%E3%83%BC",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0368",
@@ -5161,7 +5528,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "（紐などを）。つなぐ",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%82%80%E3%81%99%E3%81%B6%E3%82%93"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%82%80%E3%81%99%E3%81%B6%E3%82%93",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0369",
@@ -5175,7 +5543,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "悪人",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%82%84%E3%81%AA%E3%83%BC"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%82%84%E3%81%AA%E3%83%BC",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0370",
@@ -5189,7 +5558,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "アオイ科の一年草（熱帯では多年草の木本）。果実は熟すと裂開し綿毛に包まれた種子の塊（綿花）を現す",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%82%8F%E3%81%9F"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%82%8F%E3%81%9F",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0371",
@@ -5203,7 +5573,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "強い復元力のある、細い板等に、それより短い弦を張り、その復元力を利用し、矢を射るのに用いた武器",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%82%86%E3%81%BF"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%82%86%E3%81%BF",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0372",
@@ -5217,7 +5588,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "夕方",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%82%86%E3%81%95%E3%82%93%E3%81%A7%E3%81%83"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%82%86%E3%81%95%E3%82%93%E3%81%A7%E3%81%83",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0373",
@@ -5231,7 +5603,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "（時刻）",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%82%86%E3%81%A1"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%82%86%E3%81%A1",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0374",
@@ -5245,7 +5618,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "湯で煮ること",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%82%86%E3%81%AB"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%82%86%E3%81%AB",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0375",
@@ -5259,7 +5633,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "沖縄・奄美の民間の霊媒師",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%82%86%E3%81%9F"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%82%86%E3%81%9F",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0376",
@@ -5273,7 +5648,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "多く備わっているさま",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%82%86%E3%81%9F%E3%81%8B"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%82%86%E3%81%9F%E3%81%8B",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0377",
@@ -5287,7 +5663,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "てぃんべーと対で使う手鉾、手槍、小刀、短剣、短棒などを総称したもの",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%82%8D%E3%83%BC%E3%81%A1%E3%82%93"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%82%8D%E3%83%BC%E3%81%A1%E3%82%93",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0378",
@@ -5301,7 +5678,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "張り具合や締り具合が弱い",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%82%86%E3%82%8B%E3%81%84"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%82%86%E3%82%8B%E3%81%84",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0379",
@@ -5315,7 +5693,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "水などが地中から絶えず出る",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%82%8F%E3%81%8F"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%82%8F%E3%81%8F",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0380",
@@ -5329,7 +5708,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "に属するしだの一種。学名: Pteridium aquilinum",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%82%8F%E3%82%89%E3%81%B3"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%82%8F%E3%82%89%E3%81%B3",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0381",
@@ -5343,7 +5723,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "せみえび",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%82%8F%E3%82%89%E3%81%90%E3%81%A1%E3%81%88%E3%81%B3"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%82%8F%E3%82%89%E3%81%90%E3%81%A1%E3%81%88%E3%81%B3",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0382",
@@ -5357,7 +5738,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "あおさ",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%82%8F%E3%81%81%E3%81%82%E3%83%BC%E3%81%95"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%82%8F%E3%81%81%E3%81%82%E3%83%BC%E3%81%95",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0383",
@@ -5371,7 +5753,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "幽霊",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%82%86%E3%83%BC%E3%82%8A%E3%83%BC"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%82%86%E3%83%BC%E3%82%8A%E3%83%BC",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0384",
@@ -5385,7 +5768,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "土を直方体に焼き固めた建築材料",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E7%85%89%E7%93%A6"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E7%85%89%E7%93%A6",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0385",
@@ -5399,7 +5783,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "ぶりの若魚の内、35cm以下のもの",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%82%8F%E3%81%8B%E3%81%97"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%82%8F%E3%81%8B%E3%81%97",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0386",
@@ -5413,7 +5798,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "未熟だ",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%82%8F%E3%81%8B%E3%81%95%E3%82%93"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%82%8F%E3%81%8B%E3%81%95%E3%82%93",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0387",
@@ -5427,7 +5813,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "（両手で扱う）",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%82%92%E3%81%85%E3%83%BC%E3%82%93"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%82%92%E3%81%85%E3%83%BC%E3%82%93",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0388",
@@ -5441,7 +5828,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "。躊躇する",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%82%86%E3%82%8B"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%82%86%E3%82%8B",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0389",
@@ -5455,7 +5843,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "インドヨーロッパ語族ゲルマン語派に属し、イングランドに発祥した言語。イギリス、アメリカ合衆国、オーストラリアなどの国語もしくは公用語。また国際連合をはじめとする世界…",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E8%8B%B1%E8%AA%9E"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E8%8B%B1%E8%AA%9E",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0390",
@@ -5469,7 +5858,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "中国発祥の表語文字（表意文字とする学説もある）の一種。また、その造字法に従って日本や朝鮮で作られた文字を含めていう。漢字は中国の周辺国に伝わり、現在でも日本語や朝鮮…",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E6%BC%A2%E5%AD%97"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E6%BC%A2%E5%AD%97",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0391",
@@ -5483,7 +5873,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "学校の旧字体表記",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E5%AD%B8%E6%A0%A1"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E5%AD%B8%E6%A0%A1",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0392",
@@ -5497,7 +5888,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "世間における話から",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E4%B8%96%E8%A9%B1"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E4%B8%96%E8%A9%B1",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0393",
@@ -5511,7 +5903,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "犯罪を犯した者が刑に服する場所。刑務所の旧称（における呼び名）",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E7%9B%A3%E7%8D%84"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E7%9B%A3%E7%8D%84",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0394",
@@ -5525,7 +5918,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "こうもり",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E8%9D%99%E8%9D%A0"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E8%9D%99%E8%9D%A0",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0395",
@@ -5539,7 +5933,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "ベトナム",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E8%B6%8A%E5%8D%97"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E8%B6%8A%E5%8D%97",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0396",
@@ -5553,7 +5948,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "あるがままであること。人の意思を持った行為により、変化が加えられていないこと。無為",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E8%87%AA%E7%84%B6"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E8%87%AA%E7%84%B6",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0397",
@@ -5567,7 +5963,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "「ます」または「しゃんす」を参照",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%82%93%E3%81%99"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%82%93%E3%81%99",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0398",
@@ -5581,7 +5978,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "拒絶。嫌がること",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%82%93%E3%81%B0"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%82%93%E3%81%B0",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0399",
@@ -5595,7 +5993,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "汁料理",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%82%93%E3%81%AA%E3%81%97%E3%82%8B%E3%83%BC"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%82%93%E3%81%AA%E3%81%97%E3%82%8B%E3%83%BC",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0400",
@@ -5609,7 +6008,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "さつまいも",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%82%93%E3%82%80"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%82%93%E3%82%80",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0401",
@@ -5623,7 +6023,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "味噌煮",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%82%93%E3%81%B6%E3%81%97%E3%83%BC"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%82%93%E3%81%B6%E3%81%97%E3%83%BC",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0402",
@@ -5637,7 +6038,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "（俗語）そんな",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%82%93%E3%81%AA"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%82%93%E3%81%AA",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0403",
@@ -5651,7 +6053,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "空芯菜",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%82%93%E3%83%BC%E3%81%A1%E3%81%83%E3%81%B0%E3%83%BC"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%82%93%E3%83%BC%E3%81%A1%E3%81%83%E3%81%B0%E3%83%BC",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0404",
@@ -5665,7 +6068,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "そうか",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%82%93%E3%81%98"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%82%93%E3%81%98",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0405",
@@ -5679,7 +6083,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "嫌がること",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%82%93%E3%81%B1%E3%81%82%E3%82%93%E3%81%B1%E3%81%82"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%82%93%E3%81%B1%E3%81%82%E3%82%93%E3%81%B1%E3%81%82",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0406",
@@ -5693,7 +6098,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "あざみ",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%82%93%E3%81%98%E3%81%A4%E3%81%83%E3%81%A1%E3%82%83%E3%81%82"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%82%93%E3%81%98%E3%81%A4%E3%81%83%E3%81%A1%E3%82%83%E3%81%82",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0407",
@@ -5707,7 +6113,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "恋人",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%82%93%E3%81%98%E3%82%87"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%82%93%E3%81%98%E3%82%87",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0408",
@@ -5721,7 +6128,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "苦笑い",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%82%93%E3%81%98%E3%82%83%E3%82%8F%E3%82%8C%E3%81%88"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%82%93%E3%81%98%E3%82%83%E3%82%8F%E3%82%8C%E3%81%88",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0409",
@@ -5735,7 +6143,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "竹の一種。ほうらいちく",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%82%93%E3%81%98%E3%82%83%E3%81%A0%E3%81%8D"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%82%93%E3%81%98%E3%82%83%E3%81%A0%E3%81%8D",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0410",
@@ -5749,7 +6158,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "乱暴",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%82%93%E3%81%98%E3%82%83%E3%82%8A"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%82%93%E3%81%98%E3%82%83%E3%82%8A",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0411",
@@ -5763,7 +6173,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "乱暴者",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%82%93%E3%81%98%E3%82%83%E3%82%8A%E3%82%80%E3%82%93"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%82%93%E3%81%98%E3%82%83%E3%82%8A%E3%82%80%E3%82%93",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0412",
@@ -5777,7 +6188,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "アメリカ合衆国",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%82%A2%E3%83%9F%E3%83%AA%E3%82%AB"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%82%A2%E3%83%9F%E3%83%AA%E3%82%AB",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0413",
@@ -5791,7 +6203,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "イギリス",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%82%A4%E3%83%B3%E3%83%81%E3%83%AA%E3%83%BC"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%82%A4%E3%83%B3%E3%83%81%E3%83%AA%E3%83%BC",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0414",
@@ -5805,7 +6218,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "フランス",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%83%95%E3%83%A9%E3%83%B3%E3%82%B7"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%83%95%E3%83%A9%E3%83%B3%E3%82%B7",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0415",
@@ -5819,7 +6233,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "かつての琉球王国の首都。現在は沖縄県那覇市の一地区",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E9%A6%96%E9%87%8C"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E9%A6%96%E9%87%8C",
+    "subArea": "沖縄本島地区"
   },
   {
     "id": "wk-0416",
@@ -5833,7 +6248,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "にがうり",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%82%B4%E3%83%BC%E3%83%A4"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%82%B4%E3%83%BC%E3%83%A4",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0417",
@@ -5847,7 +6263,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "にがうり",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%82%B4%E3%83%BC%E3%83%A4%E3%83%BC"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%82%B4%E3%83%BC%E3%83%A4%E3%83%BC",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0418",
@@ -5861,7 +6278,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "さけぶ、大声を出す",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%8A%E3%82%89%E3%81%B6"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%8A%E3%82%89%E3%81%B6",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0419",
@@ -5875,7 +6293,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "（鍵などを）掛けるの北海道方言",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%8B%E3%82%8B"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%8B%E3%82%8B",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0420",
@@ -5889,7 +6308,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "おととい、一昨日。現在でも西日本では用い東京でも老人語などとして残る",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%8A%E3%81%A8%E3%81%A4%E3%81%84"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%8A%E3%81%A8%E3%81%A4%E3%81%84",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0421",
@@ -5903,7 +6323,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "唐辛子を用いた香辛料。なお同方言では、語義2を洋胡椒と呼んで区別することがある",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E8%83%A1%E6%A4%92"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E8%83%A1%E6%A4%92",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0422",
@@ -5917,7 +6338,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "本当",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%BB%E3%82%93%E3%81%BE"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%BB%E3%82%93%E3%81%BE",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0423",
@@ -5931,7 +6353,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "鳥の名。タカを参照",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%9F%E3%81%8B"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%9F%E3%81%8B",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0424",
@@ -5945,7 +6368,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "いけない、だめだ",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%84%E3%81%8B%E3%82%93"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%84%E3%81%8B%E3%82%93",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0425",
@@ -5959,7 +6383,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "よい",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%88%E3%81%88"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%88%E3%81%88",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0426",
@@ -5973,7 +6398,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "殴る。くらわす",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%8F%E3%82%89%E3%81%99"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%8F%E3%82%89%E3%81%99",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0427",
@@ -5987,7 +6413,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "幾ら",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%AA%E3%82%93%E3%81%BC"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%AA%E3%82%93%E3%81%BC",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0428",
@@ -6001,7 +6428,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "女性器。おまんこ",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%BE%E3%82%93%E3%81%93"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%BE%E3%82%93%E3%81%93",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0429",
@@ -6015,7 +6443,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "人間を含む動物が発声器官を通して出す音",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%93%E3%81%88"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%93%E3%81%88",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0430",
@@ -6029,7 +6458,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "（穴が）開く",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%BB%E3%81%92%E3%82%8B"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%BB%E3%81%92%E3%82%8B",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0431",
@@ -6043,7 +6473,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "（穴を）開ける",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%BB%E3%81%8C%E3%81%99"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%BB%E3%81%8C%E3%81%99",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0432",
@@ -6057,7 +6488,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "話題を次の段階に進めるときや転換するときに使う。接続詞としての「では」と同義",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%98%E3%82%83"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%98%E3%82%83",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0433",
@@ -6071,7 +6503,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "～から",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%91%E3%82%93"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%91%E3%82%93",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0434",
@@ -6085,7 +6518,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "思っていることを言葉にして表す",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%8B%E3%81%9F%E3%82%8B"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%8B%E3%81%9F%E3%82%8B",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0435",
@@ -6099,7 +6533,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "さかさま。逆",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%95%E3%81%8B%E3%81%97"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%95%E3%81%8B%E3%81%97",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0436",
@@ -6113,7 +6548,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "いる",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%84%E3%82%88%E3%82%8B"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%84%E3%82%88%E3%82%8B",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0437",
@@ -6127,7 +6563,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "離れたり集まったりすること",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E9%9B%A2%E5%90%88"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E9%9B%A2%E5%90%88",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0438",
@@ -6141,7 +6578,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "かっぱ",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%8B%E3%82%8F%E3%81%A3%E3%81%B1"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%8B%E3%82%8F%E3%81%A3%E3%81%B1",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0439",
@@ -6155,7 +6593,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "機織りを行う建物。はたどの",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%AF%E3%81%9F%E3%82%84"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%AF%E3%81%9F%E3%82%84",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0440",
@@ -6169,7 +6608,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "断定の助動詞終止形「や」+順接原因の助詞「けん」）～を理由として。～だから",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%82%84%E3%81%91%E3%82%93"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%82%84%E3%81%91%E3%82%93",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0441",
@@ -6183,7 +6623,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "折烏帽子のの下部左右に穴をあけ、に結んだ小紐を引き出して後部で結ぶこと",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%93%E3%82%86%E3%81%84"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%93%E3%82%86%E3%81%84",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0442",
@@ -6197,7 +6638,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "代価を払って品物や情報を手に入れる",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%8B%E3%81%86"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%8B%E3%81%86",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0443",
@@ -6211,7 +6653,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "～しようよ。～しようじゃないか",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%BE%E3%81%84"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%BE%E3%81%84",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0444",
@@ -6225,7 +6668,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "しんどい。疲れている。くたびれている。大変そうだ",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%88%E3%82%89%E3%81%84"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%88%E3%82%89%E3%81%84",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0445",
@@ -6239,7 +6683,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "（生）生命を維持する",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%84%E3%81%8D%E3%82%8B"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%84%E3%81%8D%E3%82%8B",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0446",
@@ -6253,7 +6698,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "疲れた。だるい",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%93%E3%82%8F%E3%81%84"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%93%E3%82%8F%E3%81%84",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0447",
@@ -6267,7 +6713,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "子供をあやすときに用いる語。よしよし",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%82%88%E3%81%86%E3%81%8B%E3%81%84"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%82%88%E3%81%86%E3%81%8B%E3%81%84",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0448",
@@ -6281,7 +6728,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "たくさん",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%8E%E3%82%87%E3%81%86%E3%81%95%E3%82%93"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%8E%E3%82%87%E3%81%86%E3%81%95%E3%82%93",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0449",
@@ -6295,7 +6743,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "じゃんけん",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%84%E3%82%93%E3%81%98%E3%82%83%E3%82%93"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%84%E3%82%93%E3%81%98%E3%82%83%E3%82%93",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0450",
@@ -6309,7 +6758,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "タイ科に属する魚の総称",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%9F%E3%81%84"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%9F%E3%81%84",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0451",
@@ -6323,7 +6773,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "エゾバイ科の巻き貝。貝殻は紡錘形で堅くて丈夫。高さは6～7cmくらい。北海道南部から九州までの浅い海に生息。肉は食用にし、殻はべいごまや貝細工の材料にする",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%B0%E3%81%84"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%B0%E3%81%84",
+    "subArea": "道南（函館・松前）地区"
   },
   {
     "id": "wk-0452",
@@ -6337,7 +6788,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "じゃんけんぽん",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%84%E3%82%93%E3%81%98%E3%82%83%E3%82%93%E3%81%BB%E3%81%84"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%84%E3%82%93%E3%81%98%E3%82%83%E3%82%93%E3%81%BB%E3%81%84",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0453",
@@ -6351,7 +6803,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "恥知らずで遠慮のない様子",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%82%E3%81%A4%E3%81%8B%E3%81%BE%E3%81%97%E3%81%84"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%82%E3%81%A4%E3%81%8B%E3%81%BE%E3%81%97%E3%81%84",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0454",
@@ -6365,7 +6818,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "それでは",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%BB%E3%82%93%E3%81%AA%E3%82%89"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%BB%E3%82%93%E3%81%AA%E3%82%89",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0455",
@@ -6379,7 +6833,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "調子に乗る",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%84%E3%81%A1%E3%81%B3%E3%82%8B"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%84%E3%81%A1%E3%81%B3%E3%82%8B",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0456",
@@ -6393,7 +6848,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "。返事をする",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%84%E3%82%89%E3%81%86"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%84%E3%82%89%E3%81%86",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0457",
@@ -6407,7 +6863,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "～であるけれども",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%B0%E3%81%A3%E3%81%A6%E3%82%93"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%B0%E3%81%A3%E3%81%A6%E3%82%93",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0458",
@@ -6421,7 +6878,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "久し振り",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%82%84%E3%81%A3%E3%81%A8%E3%81%8B%E3%82%81"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%82%84%E3%81%A3%E3%81%A8%E3%81%8B%E3%82%81",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0459",
@@ -6435,7 +6893,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "つねる",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%A1%E3%81%AD%E3%82%8B"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%A1%E3%81%AD%E3%82%8B",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0460",
@@ -6449,7 +6908,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "〔方言： 香川・徳島県・兵庫・愛知県・静岡県・大阪府・山口県等〕 つねる",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%A1%E3%81%BF%E3%81%8D%E3%82%8B"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%A1%E3%81%BF%E3%81%8D%E3%82%8B",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0461",
@@ -6463,7 +6923,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "同意を表す。そうだよね",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%A0%E3%81%8B%E3%82%89"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%A0%E3%81%8B%E3%82%89",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0462",
@@ -6477,7 +6938,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "3 × 5 = 15",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E4%B8%89%E4%BA%94%E5%8D%81%E4%BA%94"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E4%B8%89%E4%BA%94%E5%8D%81%E4%BA%94",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0463",
@@ -6491,7 +6953,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "さつまいも",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%8B%E3%82%89%E3%81%84%E3%82%82"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%8B%E3%82%89%E3%81%84%E3%82%82",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0464",
@@ -6505,7 +6968,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "【鬢太】（俗語）鬢",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%B3%E3%82%93%E3%81%9F"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%B3%E3%82%93%E3%81%9F",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0465",
@@ -6519,7 +6983,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "気持ち悪い",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%8D%E3%82%82%E3%81%84"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%8D%E3%82%82%E3%81%84",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0466",
@@ -6533,7 +6998,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "怖い。恐ろしい",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%8A%E3%81%9D%E3%81%8C%E3%81%84"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%8A%E3%81%9D%E3%81%8C%E3%81%84",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0467",
@@ -6547,7 +7013,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "一度。ひとたび",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E4%B8%80%E5%9B%9E"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E4%B8%80%E5%9B%9E",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0468",
@@ -6561,7 +7028,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "（食べ物が）ない",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%97%E3%81%AD"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%97%E3%81%AD",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0469",
@@ -6575,7 +7043,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "奔走する。忙しく働く",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%82%E3%81%9A%E3%82%8B"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%82%E3%81%9A%E3%82%8B",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0470",
@@ -6589,7 +7058,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "「いらつ」の連用形",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%84%E3%82%89%E3%81%A1"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%84%E3%82%89%E3%81%A1",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0471",
@@ -6603,7 +7073,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "沁みる",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%99%E3%82%82%E3%82%8B"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%99%E3%82%82%E3%82%8B",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0472",
@@ -6617,7 +7088,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "捨てる",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%BB%E3%81%8B%E3%82%8B"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%BB%E3%81%8B%E3%82%8B",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0473",
@@ -6631,7 +7103,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "いたまえ",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%84%E3%81%9F%E3%82%82%E3%81%A8"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%84%E3%81%9F%E3%82%82%E3%81%A8",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0474",
@@ -6645,7 +7118,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "言うようにさせる",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%84%E3%82%8F%E3%81%99"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%84%E3%82%8F%E3%81%99",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0475",
@@ -6659,7 +7133,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "驚いた時に発する声",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%82%84%E3%81%82"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%82%84%E3%81%82",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0476",
@@ -6673,7 +7148,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "社会の窓",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E4%B8%96%E7%95%8C%E3%81%AE%E7%AA%93"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E4%B8%96%E7%95%8C%E3%81%AE%E7%AA%93",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0477",
@@ -6687,7 +7163,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "阿呆を強調した語。あほだら",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%82%E3%81%BB%E3%82%93%E3%81%A0%E3%82%89"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%82%E3%81%BB%E3%82%93%E3%81%A0%E3%82%89",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0478",
@@ -6701,7 +7178,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "阿呆を強調した語。あほんだら",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%82%E3%81%BB%E3%81%A0%E3%82%89"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%82%E3%81%BB%E3%81%A0%E3%82%89",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0479",
@@ -6715,7 +7193,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "「自動車学校」の略。自動車教習所",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E8%BB%8A%E6%A0%A1"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E8%BB%8A%E6%A0%A1",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0480",
@@ -6729,7 +7208,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "1から転じて、あべこべ、逆、交互の意（関西地方の方言）",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%A6%E3%82%8C%E3%81%93"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%A6%E3%82%8C%E3%81%93",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0481",
@@ -6743,7 +7223,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "おまえ、あんた",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E8%87%AA%E5%88%86"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E8%87%AA%E5%88%86",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0482",
@@ -6757,7 +7238,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "体に重い荷物がのしかかっているかのようにだるい。疲れて体がうごかしにくい。くたびれた",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%97%E3%82%93%E3%81%A9%E3%81%84"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%97%E3%82%93%E3%81%A9%E3%81%84",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0483",
@@ -6771,7 +7253,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "（口語、主に東京）「てしまう」（補助動詞）の転「ちまう」がさらに訛ったもの。動作・作用が完了すること、特に元に戻らない結果を残すことを表現し、そのことを嫌う（場合に…",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%A1%E3%82%83%E3%81%86"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%A1%E3%82%83%E3%81%86",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0484",
@@ -6785,7 +7268,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "がを呼ぶときの語",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%8A%E3%81%8B%E3%82%93"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%8A%E3%81%8B%E3%82%93",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0485",
@@ -6799,7 +7283,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "～から。理由を表す。「さかいに」「さかいで」「さけ」とも",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%95%E3%81%8B%E3%81%84"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%95%E3%81%8B%E3%81%84",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0486",
@@ -6813,7 +7298,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "仕方が無い、しょうがない",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%97%E3%82%83%E3%81%82%E3%81%AA%E3%81%84"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%97%E3%82%83%E3%81%82%E3%81%AA%E3%81%84",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0487",
@@ -6827,7 +7313,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "関西地方でオイカワの異名",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%AF%E3%81%99"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%AF%E3%81%99",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0488",
@@ -6841,7 +7328,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "奇妙な様子",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%91%E3%81%A3%E3%81%9F%E3%81%84"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%91%E3%81%A3%E3%81%9F%E3%81%84",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0489",
@@ -6855,7 +7343,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "食べ物。食糧",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%8B%E3%81%A6"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%8B%E3%81%A6",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0490",
@@ -6869,7 +7358,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "相手を軽んじたり勝ち誇った気持ちを表す語",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%B8%E3%82%93"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%B8%E3%82%93",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0491",
@@ -6883,7 +7373,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "違う違う。違うよ。間違っているよ",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%A1%E3%82%83%E3%81%86%E3%81%A1%E3%82%83%E3%81%86"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%A1%E3%82%83%E3%81%86%E3%81%A1%E3%82%83%E3%81%86",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0492",
@@ -6897,7 +7388,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "するな。すんな。「する」+禁止を表す助詞「な」の音変化",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%99%E3%81%AA"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%99%E3%81%AA",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0493",
@@ -6911,7 +7403,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "すり",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%A1%E3%81%BC"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%A1%E3%81%BC",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0494",
@@ -6925,7 +7418,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "側。方",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%B8%E3%82%89"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%B8%E3%82%89",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0495",
@@ -6939,7 +7433,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "くすぐる",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%93%E3%81%9D%E3%81%B0%E3%81%99"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%93%E3%81%9D%E3%81%B0%E3%81%99",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0496",
@@ -6953,7 +7448,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "着物、服",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%B9%E3%81%B9"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%B9%E3%81%B9",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0497",
@@ -6967,7 +7463,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "物を遠くへ投げる",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%BB%E3%81%86%E3%82%8B"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%BB%E3%81%86%E3%82%8B",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0498",
@@ -6981,7 +7478,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "三十分",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E5%8D%8A%E6%99%82%E9%96%93"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E5%8D%8A%E6%99%82%E9%96%93",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0499",
@@ -6995,7 +7493,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "皿の上に一つだけ残った料理。関東の一つ残し",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E9%81%A0%E6%85%AE%E3%81%AE%E5%A1%8A"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E9%81%A0%E6%85%AE%E3%81%AE%E5%A1%8A",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0500",
@@ -7009,7 +7508,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "挫く。捻挫する",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%90%E3%81%AD%E3%82%8B"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%90%E3%81%AD%E3%82%8B",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0501",
@@ -7023,7 +7523,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "大丈夫だ。。問題ない",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%A0%E3%82%93%E3%81%AA%E3%81%84"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%A0%E3%82%93%E3%81%AA%E3%81%84",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0502",
@@ -7037,7 +7538,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "ものさし、定規",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%95%E3%81%97"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%95%E3%81%97",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0503",
@@ -7051,7 +7553,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "大阪ミナミの繁華街",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%AA%E3%82%93%E3%81%B0"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%AA%E3%82%93%E3%81%B0",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0504",
@@ -7065,7 +7568,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "棒や鞭などで叩く",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%97%E3%81%B0%E3%81%8F"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%97%E3%81%B0%E3%81%8F",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0505",
@@ -7079,7 +7583,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "狡い。けちで抜け目が無い",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%B2%E3%81%99%E3%81%84"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%B2%E3%81%99%E3%81%84",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0506",
@@ -7093,7 +7598,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "ある動作をしようという意志を表す。～してやる",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%93%E3%81%BE%E3%81%99"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%93%E3%81%BE%E3%81%99",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0507",
@@ -7107,7 +7613,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "このようであるさま",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%93%E3%81%AA%E3%81%84"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%93%E3%81%AA%E3%81%84",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0508",
@@ -7121,7 +7628,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "（噛み切れないものや硬いものを）いつまでも噛む。何度もくりかえし噛む",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%97%E3%81%8C%E3%82%80"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%97%E3%81%8C%E3%82%80",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0509",
@@ -7135,7 +7643,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "野菜などを炊いたもの。特に、出汁や調味料で煮含めた料理。煮物。なかでも、京都のおばんざいなどをいう",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%9F%E3%81%84%E3%81%9F%E3%82%93"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%9F%E3%81%84%E3%81%9F%E3%82%93",
+    "subArea": "京都市内（洛中）地区"
   },
   {
     "id": "wk-0510",
@@ -7149,7 +7658,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "何で？どうしてだよ？",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%AA%E3%82%93%E3%81%A7%E3%82%84%E3%81%AD%E3%82%93"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%AA%E3%82%93%E3%81%A7%E3%82%84%E3%81%AD%E3%82%93",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0511",
@@ -7163,7 +7673,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "面白くない",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%8A%E3%82%82%E3%82%93%E3%81%AA%E3%81%84"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%8A%E3%82%82%E3%82%93%E3%81%AA%E3%81%84",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0512",
@@ -7177,7 +7688,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "知らないけれども、まあ知らないが",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%97%E3%82%89%E3%82%93%E3%81%91%E3%81%A9"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%97%E3%82%89%E3%82%93%E3%81%91%E3%81%A9",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0513",
@@ -7191,7 +7703,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "動作・作用が完了することを表現する",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%BE%E3%81%86"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%BE%E3%81%86",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0514",
@@ -7205,7 +7718,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "「みている」の音便",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%BF%E3%81%A6%E3%82%8B"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%BF%E3%81%A6%E3%82%8B",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0515",
@@ -7219,7 +7733,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "【掘る】穴や溝などの凹みを作る",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%BB%E3%82%8B"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%BB%E3%82%8B",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0516",
@@ -7233,7 +7748,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "晩秋に、赤や黄に色づいた葉。秋の季語",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%82%82%E3%81%BF%E3%81%98"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%82%82%E3%81%BF%E3%81%98",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0517",
@@ -7247,7 +7763,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "うつくしい。かわいらしい",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%BF%E3%82%88%E3%81%84"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%BF%E3%82%88%E3%81%84",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0518",
@@ -7261,7 +7778,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "たくさん",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%82%88%E3%81%86%E3%81%91"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%82%88%E3%81%86%E3%81%91",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0519",
@@ -7275,7 +7793,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "江戸時代の刑罰の一つ。女性に対して課せられ人別帳から除き、個人に下げ渡し一種の奴婢身分とする身分刑。引取りを希望するものがあれば下げ渡し、多くはなどの娼婦として使役された",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%82%84%E3%81%A3%E3%81%93"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%82%84%E3%81%A3%E3%81%93",
+    "subArea": "下町・江戸（23区東部）地区"
   },
   {
     "id": "wk-0520",
@@ -7289,7 +7808,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "投げる、ほうる",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%BB%E3%81%8B%E3%81%99"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%BB%E3%81%8B%E3%81%99",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0521",
@@ -7303,7 +7823,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "おめかしをする",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%82%84%E3%81%A4%E3%81%99"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%82%84%E3%81%A4%E3%81%99",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0522",
@@ -7317,7 +7838,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "ふざける",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%BB%E3%81%9F%E3%81%88%E3%82%8B"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%BB%E3%81%9F%E3%81%88%E3%82%8B",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0523",
@@ -7331,7 +7853,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "止める",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%82%88%E3%81%99"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%82%88%E3%81%99",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0524",
@@ -7345,7 +7868,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "腐る",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%82%E3%82%81%E3%82%8B"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%82%E3%82%81%E3%82%8B",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0525",
@@ -7359,7 +7883,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "つねる",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%97%E3%81%AD%E3%81%8F%E3%82%8B"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%97%E3%81%AD%E3%81%8F%E3%82%8B",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0526",
@@ -7373,7 +7898,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "〔方言: 山形県・宮城県仙台・・新潟県中部〕 つねる",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%97%E3%81%AD%E3%82%8B"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%97%E3%81%AD%E3%82%8B",
+    "subArea": "仙台・県央地区"
   },
   {
     "id": "wk-0527",
@@ -7387,7 +7913,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "本物",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%BB%E3%82%93%E3%81%BE%E3%82%82%E3%82%93"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%BB%E3%82%93%E3%81%BE%E3%82%82%E3%82%93",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0528",
@@ -7401,7 +7928,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "大便",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%83%9D%E3%83%B3"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%83%9D%E3%83%B3",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0529",
@@ -7415,7 +7943,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "より一層。ますます",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%84%E3%82%88%E3%81%84%E3%82%88"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%84%E3%82%88%E3%81%84%E3%82%88",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0530",
@@ -7429,7 +7958,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "貰う",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%82%E3%81%9F%E3%82%8B"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%82%E3%81%9F%E3%82%8B",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0531",
@@ -7443,7 +7973,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "溢れる。こぼれる",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%BE%E3%81%91%E3%82%8B"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%BE%E3%81%91%E3%82%8B",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0532",
@@ -7457,7 +7988,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "（方言、中国地方・四国地方・兵庫・京都府北部・福井県若狭・大阪府泉北郡）",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%82%81%E3%81%90"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%82%81%E3%81%90",
+    "subArea": "京都市内（洛中）地区"
   },
   {
     "id": "wk-0533",
@@ -7471,7 +8003,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "壊れる",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%82%81%E3%81%92%E3%82%8B"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%82%81%E3%81%92%E3%82%8B",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0534",
@@ -7485,7 +8018,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "理由を表す。～から",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%8D%E3%82%93"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%8D%E3%82%93",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0535",
@@ -7499,7 +8033,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "引き摺る",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%97%E3%81%B3%E3%81%8F"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%97%E3%81%B3%E3%81%8F",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0536",
@@ -7513,7 +8048,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "優れていると思い自慢する",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%BB%E3%81%93%E3%82%8B"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%BB%E3%81%93%E3%82%8B",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0537",
@@ -7527,7 +8063,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "「まわる」の連用形",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%BE%E3%82%8F%E3%82%8A"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%BE%E3%82%8F%E3%82%8A",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0538",
@@ -7541,7 +8078,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "男の子。若旦那。ぼんぼん",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%BC%E3%82%93%E3%81%A1"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%BC%E3%82%93%E3%81%A1",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0539",
@@ -7555,7 +8093,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "麦粒腫、ものもらい",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%82%81%E3%81%B0%E3%81%A1%E3%81%93"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%82%81%E3%81%B0%E3%81%A1%E3%81%93",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0540",
@@ -7569,7 +8108,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "何らかの原因で船底にたまる水",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%82%E3%81%8B%E3%81%BF%E3%81%9A"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%82%E3%81%8B%E3%81%BF%E3%81%9A",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0541",
@@ -7583,7 +8123,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "断定の助動詞終止形「じゃ」+順接原因の助詞「けん」）～を理由として。～だから",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%98%E3%82%83%E3%81%91%E3%82%93"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%98%E3%82%83%E3%81%91%E3%82%93",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0542",
@@ -7597,7 +8138,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "アイスコーヒー",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E5%86%B7%E3%82%B3%E3%83%BC"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E5%86%B7%E3%82%B3%E3%83%BC",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0543",
@@ -7611,7 +8153,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "新潟弁でめだか",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%86%E3%82%8B%E3%82%81"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%86%E3%82%8B%E3%82%81",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0544",
@@ -7625,7 +8168,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "駐車場",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%83%A2%E3%83%BC%E3%82%BF%E3%83%BC%E3%83%97%E3%83%BC%E3%83%AB"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%83%A2%E3%83%BC%E3%82%BF%E3%83%BC%E3%83%97%E3%83%BC%E3%83%AB",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0545",
@@ -7639,7 +8183,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "朝鮮半島伝統の冷やし麺",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E5%86%B7%E9%BA%BA"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E5%86%B7%E9%BA%BA",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0546",
@@ -7653,7 +8198,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "左右の手",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%82%82%E3%82%8D%E3%81%A6"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%82%82%E3%82%8D%E3%81%A6",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0547",
@@ -7667,7 +8213,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "最下位。びり",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%92%E3%81%A3%E3%81%BD"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%92%E3%81%A3%E3%81%BD",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0548",
@@ -7681,7 +8228,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "奈良地方で奈良茶飯",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E8%8C%97%E7%B2%A5"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E8%8C%97%E7%B2%A5",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0549",
@@ -7695,7 +8243,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "なぜなら",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%82%84%E3%81%95%E3%81%8B%E3%81%84"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%82%84%E3%81%95%E3%81%8B%E3%81%84",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0550",
@@ -7709,7 +8258,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "鶏のから揚げ",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%96%E3%82%93%E3%81%8E"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%96%E3%82%93%E3%81%8E",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0551",
@@ -7723,7 +8273,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "若く男気がありであること。心意気のあること。また、その人",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%84%E3%81%AA%E3%81%9B"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%84%E3%81%AA%E3%81%9B",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0552",
@@ -7737,7 +8288,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "電力を生成する器具。狭義には、電解液と電極を内部に持ち、化学エネルギーを発生させるものを指し、乾電池、鉛蓄電池などがある。広義には、燃料電池、太陽電池、原子力電池な…",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E9%9B%BB%E6%B1%A0"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E9%9B%BB%E6%B1%A0",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0553",
@@ -7751,7 +8303,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "理由を表す。～から",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%99%E3%81%91"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%99%E3%81%91",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0554",
@@ -7765,7 +8318,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "「たら」が、ガ・ナ・バ・マ行五段活用の動詞に付いた場合の変化",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%A0%E3%82%89"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%A0%E3%82%89",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0555",
@@ -7779,7 +8333,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "自分で勉強すること。自主学習",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E8%87%AA%E5%AD%A6"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E8%87%AA%E5%AD%A6",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0556",
@@ -7793,7 +8348,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "食パン",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E8%A7%92%E9%A3%9F"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E8%A7%92%E9%A3%9F",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0557",
@@ -7807,7 +8363,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "交換する",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%B0%E3%81%8F%E3%82%8B"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%B0%E3%81%8F%E3%82%8B",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0558",
@@ -7821,7 +8378,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "気持ちいい、心地よい、くつろいでホッとする",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%82%E3%81%9A%E3%81%BE%E3%81%97%E3%81%84"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%82%E3%81%9A%E3%81%BE%E3%81%97%E3%81%84",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0559",
@@ -7835,7 +8393,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "友人、",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%91%E3%82%84%E3%81%90"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%91%E3%82%84%E3%81%90",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0560",
@@ -7849,7 +8408,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "頑張る",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%91%E3%81%A3%E3%81%B1%E3%82%8B"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%91%E3%81%A3%E3%81%B1%E3%82%8B",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0561",
@@ -7863,7 +8423,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "（方言、北海道）",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%98%E3%82%87%E3%81%A3%E3%81%B4%E3%82%93"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%98%E3%82%87%E3%81%A3%E3%81%B4%E3%82%93",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0562",
@@ -7877,7 +8438,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "ふざける、はしゃぐ、調子に乗る、いい気になる",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%8A%E3%81%A0%E3%81%A4"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%8A%E3%81%A0%E3%81%A4",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0563",
@@ -7891,7 +8453,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "たたらの技術を使って砂鉄からつくられる海綿の形をした粗鉄",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%91%E3%82%89"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%91%E3%82%89",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0564",
@@ -7905,7 +8468,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "〔・・方言〕 馬鹿者",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%A0%E3%81%BC"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%A0%E3%81%BC",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0565",
@@ -7919,7 +8483,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "もったいない",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%84%E3%81%9F%E3%81%BE%E3%81%97%E3%81%84"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%84%E3%81%9F%E3%81%BE%E3%81%97%E3%81%84",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0566",
@@ -7933,7 +8498,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "「のだ」の転訛",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%82%93%E3%81%A0"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%82%93%E3%81%A0",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0567",
@@ -7947,7 +8513,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "相手を負けさせる",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%BE%E3%81%8B%E3%81%99"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%BE%E3%81%8B%E3%81%99",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0568",
@@ -7961,7 +8528,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "違和感がある。しっくりこない。フィットしない。居心地が悪い。気持ちが落ち着かない",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%84%E3%81%9A%E3%81%84"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%84%E3%81%9A%E3%81%84",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0569",
@@ -7975,7 +8543,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "（北海道、東北）やまめの別称",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%82%84%E3%81%BE%E3%81%B9"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%82%84%E3%81%BE%E3%81%B9",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0570",
@@ -7989,7 +8558,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "（腹の）調子が悪いさま",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%AB%E3%82%84%E3%81%AB%E3%82%84"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%AB%E3%82%84%E3%81%AB%E3%82%84",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0571",
@@ -8003,7 +8573,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "黴が生える",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%8B%E3%81%B6%E3%82%8C%E3%82%8B"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%8B%E3%81%B6%E3%82%8C%E3%82%8B",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0572",
@@ -8017,7 +8588,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "キャベツを鉄板で炒めた料理を意味する東京周辺の方言。大正時代に流行したどんどん焼きに由来するが、現在ではほぼ死語と化しており、一部の老舗お好み焼き店でのみ用いられる",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%82%AD%E3%83%A3%E3%83%99%E3%83%84%E3%83%9C%E3%83%BC%E3%83%AB"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%82%AD%E3%83%A3%E3%83%99%E3%83%84%E3%83%9C%E3%83%BC%E3%83%AB",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0573",
@@ -8031,7 +8603,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "落ちる",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%8A%E3%81%A3%E3%81%93%E3%81%A1%E3%82%8B"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%8A%E3%81%A3%E3%81%93%E3%81%A1%E3%82%8B",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0574",
@@ -8045,7 +8618,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "片付ける",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%8B%E3%81%9F%E3%81%99"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%8B%E3%81%9F%E3%81%99",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0575",
@@ -8059,7 +8633,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "岩手県三陸沿岸地域における、おなもみの異名",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%AA%E3%82%82%E3%81%BF"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%AA%E3%82%82%E3%81%BF",
+    "subArea": "盛岡・県央（旧南部領）地区"
   },
   {
     "id": "wk-0576",
@@ -8073,7 +8648,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "小麦粉や蕎麦粉などを練った皮で、小豆や野菜などを包み焼いて作られる、長野県の郷土料理",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%8A%E3%82%84%E3%81%8D"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%8A%E3%82%84%E3%81%8D",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0577",
@@ -8087,7 +8663,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "道路の案内標識",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E9%9D%92%E7%9C%8B"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E9%9D%92%E7%9C%8B",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0578",
@@ -8101,7 +8678,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "物事の始まったばかりのところ",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%A8%E3%81%B0%E3%81%8F%E3%81%A1"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%A8%E3%81%B0%E3%81%8F%E3%81%A1",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0579",
@@ -8115,7 +8693,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "物事の始まったばかりのところ",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%A8%E3%81%B0%E3%81%90%E3%81%A1"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%A8%E3%81%B0%E3%81%90%E3%81%A1",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0580",
@@ -8129,7 +8708,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "積むことができる",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%A4%E3%81%BE%E3%81%95%E3%82%8B"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%A4%E3%81%BE%E3%81%95%E3%82%8B",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0581",
@@ -8143,7 +8723,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "「自動車学校」の略。自動車教習所",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E8%BB%8A%E5%AD%A6"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E8%BB%8A%E5%AD%A6",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0582",
@@ -8157,7 +8738,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "落とす",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%8A%E3%81%A3%E3%81%93%E3%81%A8%E3%81%99"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%8A%E3%81%A3%E3%81%93%E3%81%A8%E3%81%99",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0583",
@@ -8171,7 +8753,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "恋に落ちること。情人関係になること。また、その相手。情人。愛人",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%8A%E3%81%A3%E3%81%93%E3%81%A1"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%8A%E3%81%A3%E3%81%93%E3%81%A1",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0584",
@@ -8185,7 +8768,8 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "ばからしい",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%AF%E3%82%93%E3%81%8B%E3%81%8F%E3%81%95%E3%81%84"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%AF%E3%82%93%E3%81%8B%E3%81%8F%E3%81%95%E3%81%84",
+    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0585",
@@ -8199,6 +8783,7 @@ const WIKTIONARY_DIALECT_WORDS = [
     "exampleMeaning": "気が狂うこと。発狂",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E4%B9%B1%E6%B0%97"
+    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E4%B9%B1%E6%B0%97",
+    "subArea": "県内全域・その他"
   }
 ];
