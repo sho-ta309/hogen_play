@@ -1744,10 +1744,87 @@ function convertStandardToTarget(standardText, targetKey, intensity, changes) {
   const rules = [];
 
   // Layer 1 & 2: 語彙（強めオプション時は strongVocab を優先合成）
+  const baseVerbsByProfile = {
+    osaka: {
+      "行かない": "行かへん",
+      "食べない": "食べへん",
+      "分からない": "わからへん",
+      "わからない": "わからへん",
+      "できない": "できへん",
+      "来ない": "けえへん",
+      "見ない": "みいへん",
+      "知らない": "知らへん",
+      "言わない": "言わへん",
+      "飲まない": "飲まへん",
+      "降らない": "降らへん",
+      "てしまう": "てまう",
+      "ちゃう": "てまう",
+      "けれど": "けど",
+    },
+    kyoto: {
+      "行かない": "行かへん",
+      "食べない": "食べへん",
+      "分からない": "わからへん",
+      "わからない": "わからへん",
+      "できない": "できへん",
+      "知らない": "知らへん",
+    },
+    hyogo: {
+      "行かない": "行かへん",
+      "食べない": "食べへん",
+      "分からない": "わからへん",
+      "わからない": "わからへん",
+      "できない": "できへん",
+    },
+    hiroshima_yamaguchi: {
+      "行かない": "行かん",
+      "食べない": "食べん",
+      "分からない": "わからん",
+      "わからない": "わからん",
+      "できない": "できん",
+      "知らない": "知らん",
+      "来ない": "こん",
+      "飲まない": "飲まん",
+    },
+    okayama: {
+      "行かない": "行かん",
+      "食べない": "食べん",
+      "分からない": "わからん",
+      "わからない": "わからん",
+      "できない": "できん",
+      "知らない": "知らん",
+    },
+    fukuoka: {
+      "行かない": "行かん",
+      "食べない": "食べん",
+      "分からない": "わからん",
+      "わからない": "わからん",
+      "できない": "できん",
+      "知らない": "知らん",
+      "来ない": "こん",
+    },
+    saga_nagasaki: {
+      "行かない": "行かん",
+      "分からない": "わからん",
+      "わからない": "わからん",
+      "知らない": "知らん",
+    },
+    kumamoto: {
+      "行かない": "行かん",
+      "分からない": "わからん",
+      "わからない": "わからん",
+      "知らない": "知らん",
+    },
+    aomori: {
+      "てしまう": "てしまうじゃ",
+      "けれど": "ばって",
+    },
+  };
+
   const vocabMap =
     intensity === "strong"
-      ? { ...profile.vocab, ...(profile.strongVocab || {}) }
-      : { ...profile.vocab };
+      ? { ...(baseVerbsByProfile[profile.id] || {}), ...profile.vocab, ...(profile.strongVocab || {}) }
+      : { ...(baseVerbsByProfile[profile.id] || {}), ...profile.vocab };
 
   const vocabEntries = Object.entries(vocabMap).sort(
     (a, b) => b[0].length - a[0].length
@@ -1839,7 +1916,14 @@ function convertStandardToTarget(standardText, targetKey, intensity, changes) {
   }
 
   const tokenized = replaceWithTokens(standardText, rules, tokens, "target", changes);
-  return unpackTokens(tokenized, tokens);
+  let unpacked = unpackTokens(tokenized, tokens);
+
+  // ナ形容詞系（例：ちんちん・でら・ばか）に「から」が直結した不自然な接続を補正
+  if (profile.id === "aichi_gifu") {
+    unpacked = unpacked.replace(/ちんちんから(?=[\s、。！？!?]|$)/g, "ちんちんだもんで");
+  }
+
+  return unpacked;
 }
 
 /**
@@ -1921,3 +2005,545 @@ const TRANSLATE_PRESETS = [
     text: "自転車で行けばすぐ着くよ！すごく熱いから気をつけてね。",
   },
 ];
+
+/* ============================================================
+   自動方言判定（文章がどこの方言か・標準語かを判定）
+   ============================================================ */
+
+const HOMOGRAPH_STANDARD_WORDS = new Set([
+  "こわい",
+  "なおす",
+  "ばか",
+  "だいじ",
+  "せこい",
+  "まける",
+  "たう",
+  "さら",
+]);
+
+const DISTINCTIVE_CLAUSE_ENDINGS = [
+  { regex: /(?:じゃけぇ|じゃけん)(?=[\s、。！？!?]|$)/, pref: "広島県", regionId: "chugoku", label: "〜じゃけぇ／じゃけん", weight: 22 },
+  { regex: /(?:ほいじゃけぇ)(?=[\s、。！？!?]|$)/, pref: "山口県", regionId: "chugoku", label: "ほいじゃけぇ", weight: 22 },
+  { regex: /(?:やねん|やんか|やねんけど)(?=[\s、。！？!?]|$)/, pref: "大阪府", regionId: "kansai", label: "〜やねん／やんか", weight: 22 },
+  { regex: /(?:[あかさたなはまやらわ]へん|できへん|わからへん)(?=[\s、。！？!?]|$)/, pref: "大阪府", regionId: "kansai", label: "〜へん（否定）", weight: 18 },
+  { regex: /(?:どすえ|おいでやす)(?=[\s、。！？!?]|$)/, pref: "京都府", regionId: "kansai", label: "〜どすえ／おいでやす", weight: 22 },
+  { regex: /(?:やさかい|さかい)(?=[\s、。！？!?]|$)/, pref: "京都府", regionId: "kansai", label: "〜さかい", weight: 18 },
+  { regex: /(?:[っん]|り|し|食べ)よるけん(?=[\s、。！？!?]|$)/, pref: "広島県", regionId: "chugoku", label: "〜よるけん", weight: 20 },
+  { regex: /(?:ばい|とばい|とよ|なんしよっと)(?=[\s、。！？!?]|$)/, pref: "福岡県", regionId: "kyushu", label: "〜ばい／とよ", weight: 20 },
+  { regex: /(?:[っとな]たい)(?=[\s、。！？!?]|$)/, pref: "福岡県", regionId: "kyushu", label: "〜たい", weight: 16 },
+  { regex: /(?:やきね|やき|ぜよ)(?=[\s、。！？!?]|$)/, pref: "高知県", regionId: "shikoku", label: "〜やき／ぜよ", weight: 22 },
+  { regex: /(?:でないで)(?=[\s、。！？!?]|$)/, pref: "徳島県", regionId: "shikoku", label: "〜でないで", weight: 22 },
+  { regex: /(?:じゃっど|ごわんど)(?=[\s、。！？!?]|$)/, pref: "鹿児島県", regionId: "kyushu", label: "〜じゃっど", weight: 22 },
+  { regex: /(?:だがや|だがね|みゃあ|やろまい)(?=[\s、。！？!?]|$)/, pref: "愛知県", regionId: "tokai_tosan", label: "〜だがや／だがね", weight: 22 },
+  { regex: /(?:だっぺ)(?=[\s、。！？!?]|$)/, pref: "茨城県", regionId: "kanto", label: "〜だっぺ", weight: 20 },
+  { regex: /(?:っしょ)(?=[\s、。！？!?]|$)/, pref: "北海道", regionId: "hokkaido", label: "〜っしょ", weight: 18 },
+  { regex: /(?:だべ|めぇじゃ|はんで|へばな|せばな|せばね)(?=[\s、。！？!?]|$)/, pref: "青森県", regionId: "tohoku", label: "〜だべ／はんで／へばな", weight: 18 },
+  { regex: /(?:んだっちゃ|だっちゃ)(?=[\s、。！？!?]|$)/, pref: "宮城県", regionId: "tohoku", label: "〜んだっちゃ", weight: 20 },
+  { regex: /(?:ずら)(?=[\s、。！？!?]|$)/, pref: "山梨県", regionId: "tokai_tosan", label: "〜ずら", weight: 18 },
+  { regex: /(?:やさ|やいびーん|なんくるないさ|にふぇーでーびる)(?=[\s、。！？!?]|$)/, pref: "沖縄県", regionId: "ryukyu", label: "うちなーぐち表現", weight: 20 },
+  { regex: /(?:しとう|っとう|べっちょない)(?=[\s、。！？!?]|$)/, pref: "兵庫県", regionId: "kansai", label: "〜しとう／べっちょない", weight: 18 },
+];
+
+const DEFAULT_PREF_BY_REGION = {
+  hokkaido: "北海道",
+  tohoku: "宮城県",
+  kanto: "茨城県",
+  hokuriku: "石川県",
+  tokai_tosan: "愛知県",
+  kansai: "大阪府",
+  chugoku: "広島県",
+  shikoku: "高知県",
+  kyushu: "福岡県",
+  ryukyu: "沖縄県",
+};
+
+/**
+ * 文章を読み取り、どこの方言か（または標準語か）をオフライン内蔵ロジックで自動判定します。
+ */
+function autoDetectInputDialect(rawText) {
+  const input = String(rawText || "").trim();
+  if (!input) {
+    return {
+      isStandard: true,
+      detectedKey: "standard",
+      detectedPrefecture: "標準語",
+      detectedSubArea: "",
+      regionId: "kanto",
+      confidence: "高",
+      reason: "文章が未入力のため標準語として扱います。",
+      clues: [],
+      engine: "local",
+    };
+  }
+
+  const prefScores = {};
+  const prefClues = {};
+  const prefSubAreas = {};
+
+  const addScore = (prefName, pts, clue, subArea = "") => {
+    if (!prefName || prefName === "東京都" && pts < 15) {
+      // 東京都は特徴語（べらぼう等）以外で過剰反応しないよう控えめに
+    }
+    prefScores[prefName] = (prefScores[prefName] || 0) + pts;
+    if (!prefClues[prefName]) prefClues[prefName] = [];
+    if (clue && !prefClues[prefName].includes(clue)) {
+      prefClues[prefName].push(clue);
+    }
+    if (subArea && subArea !== "県内全域" && subArea !== "県内全域・その他" && !prefSubAreas[prefName]) {
+      prefSubAreas[prefName] = subArea;
+    }
+  };
+
+  // 1. 翻訳プロフィールの地域語彙（sourceToStd）と照合
+  for (const prof of Object.values(TRANSLATE_PROFILES)) {
+    if (!Array.isArray(prof.sourceToStd)) continue;
+    for (const [dialectWord] of prof.sourceToStd) {
+      if (dialectWord.length < 2) continue;
+      if (HOMOGRAPH_STANDARD_WORDS.has(dialectWord)) continue;
+      if (input.includes(dialectWord)) {
+        const weight = 12 + dialectWord.length * 2.5;
+        addScore(prof.prefecture, weight, dialectWord);
+      }
+    }
+  }
+
+  // 2. 文節末・文末の特徴的な語尾ルールと照合
+  for (const rule of DISTINCTIVE_CLAUSE_ENDINGS) {
+    if (rule.regex.test(input)) {
+      addScore(rule.pref, rule.weight, rule.label);
+    }
+  }
+
+  // 3. 収録方言（DEFAULT_DIALECT_WORDS 145語）が文中に含まれるか照合
+  if (typeof DEFAULT_DIALECT_WORDS !== "undefined") {
+    for (const w of DEFAULT_DIALECT_WORDS) {
+      const clean = w.word.replace(/^〜/, "");
+      if (clean.length < 2) continue;
+      if (HOMOGRAPH_STANDARD_WORDS.has(clean)) continue;
+      if (input.includes(clean)) {
+        const pts = clean.length >= 3 ? 16 : 9;
+        addScore(w.prefecture, pts, clean, w.subArea || "");
+      }
+    }
+  }
+
+  // 4. 音の近さ・補助分析（analyzeDialectInput が使える場合）
+  if (typeof analyzeDialectInput === "function") {
+    const analysis = analyzeDialectInput(input);
+    if (analysis && analysis.bestWord && analysis.bestWord.score >= 86) {
+      const bw = analysis.bestWord.item;
+      if (!HOMOGRAPH_STANDARD_WORDS.has(bw.word.replace(/^〜/, ""))) {
+        const matchedPref =
+          typeof PREFECTURES !== "undefined" &&
+          PREFECTURES.find((p) => p.name === bw.prefecture);
+        const targetPref = matchedPref
+          ? matchedPref.name
+          : DEFAULT_PREF_BY_REGION[bw.regionId];
+        if (targetPref) {
+          addScore(targetPref, 14, `${bw.word}（類似${analysis.bestWord.score}%）`, bw.subArea || "");
+        }
+      }
+    }
+  }
+
+  const ranked = Object.entries(prefScores).sort((a, b) => b[1] - a[1]);
+  if (ranked.length === 0 || ranked[0][1] < 14) {
+    return {
+      isStandard: true,
+      detectedKey: "standard",
+      detectedPrefecture: "標準語",
+      detectedSubArea: "",
+      regionId: "kanto",
+      confidence: "高",
+      reason: "方言特有の語彙や語尾が見つからないため、標準語（共通語）の文章と判定しました。",
+      clues: [],
+      engine: "local",
+    };
+  }
+
+  const [topPref, topScore] = ranked[0];
+  const matchedPrefObj =
+    typeof PREFECTURES !== "undefined"
+      ? PREFECTURES.find((p) => p.name === topPref)
+      : null;
+  const clues = prefClues[topPref] || [];
+  const confidence = topScore >= 28 ? "高" : topScore >= 18 ? "中" : "低";
+
+  return {
+    isStandard: false,
+    detectedKey: topPref,
+    detectedPrefecture: topPref,
+    detectedSubArea: prefSubAreas[topPref] || "",
+    regionId: matchedPrefObj ? matchedPrefObj.regionId : getTranslateProfile(topPref).regionId,
+    confidence,
+    reason: `文中の「${clues.slice(0, 3).join("・")}」から ${topPref} の方言と判定しました。`,
+    clues: clues.slice(0, 5),
+    engine: "local",
+  };
+}
+
+/* ============================================================
+   無料 Gemini API ハイブリッド連携（Vercel / ブラウザ無料キー / 内蔵フォールバック）
+   ============================================================ */
+
+const FREE_GEMINI_MODELS = [
+  "gemini-3.5-flash-lite",
+  "gemini-2.5-flash-lite",
+  "gemini-2.5-flash",
+];
+
+function stripClientJsonFence(rawText) {
+  let cleaned = String(rawText || "").trim();
+  if (cleaned.startsWith("```")) {
+    cleaned = cleaned.replace(/^```(?:json)?\s*/i, "").replace(/\s*```$/i, "").trim();
+  }
+  return cleaned;
+}
+
+function parseClientJsonSafely(rawText) {
+  const cleaned = stripClientJsonFence(rawText);
+  try {
+    return JSON.parse(cleaned);
+  } catch {
+    const s = cleaned.indexOf("{");
+    const e = cleaned.lastIndexOf("}");
+    if (s !== -1 && e > s) {
+      return JSON.parse(cleaned.slice(s, e + 1));
+    }
+    throw new Error("AI応答のJSON解析に失敗しました。");
+  }
+}
+
+function collectTargetHints(targetKey, targetSubArea) {
+  if (!targetKey || targetKey === "standard") return [];
+  const hints = [];
+  const prof = getTranslateProfile(targetKey);
+  if (prof && Array.isArray(prof.sourceToStd)) {
+    for (const [d, s] of prof.sourceToStd.slice(0, 4)) {
+      hints.push(`${s} → ${d}`);
+    }
+  }
+  if (typeof DEFAULT_DIALECT_WORDS !== "undefined") {
+    const words = DEFAULT_DIALECT_WORDS.filter((w) => w.prefecture === targetKey);
+    const prioritized =
+      targetSubArea && targetSubArea !== "all"
+        ? [
+            ...words.filter((w) => w.subArea === targetSubArea),
+            ...words.filter((w) => w.subArea !== targetSubArea),
+          ]
+        : words;
+    for (const w of prioritized.slice(0, 6)) {
+      hints.push(`${w.word}（意味：${w.meaning}）`);
+    }
+  }
+  if (
+    targetSubArea &&
+    targetSubArea !== "all" &&
+    typeof PREFECTURE_SUBAREAS !== "undefined" &&
+    typeof PREFECTURES !== "undefined"
+  ) {
+    const prefObj = PREFECTURES.find((p) => p.name === targetKey);
+    const subObj = prefObj
+      ? (PREFECTURE_SUBAREAS[prefObj.code] || []).find((s) => s.name === targetSubArea)
+      : null;
+    if (subObj) {
+      hints.push(`${subObj.name}の特徴：${subObj.note}`);
+    }
+  }
+  return hints;
+}
+
+function buildBrowserAiPrompts(action, payload) {
+  const text = String(payload.text || "").trim();
+  if (action === "translate") {
+    const subAreaLine =
+      payload.targetSubArea && payload.targetSubArea !== "all"
+        ? `特に県内地区「${payload.targetSubArea}」の口調・特徴を意識してください。`
+        : "";
+    const strengthLine =
+      payload.intensity === "strong"
+        ? "対象地域らしさを濃いめに表現してください（意味が読める範囲で）。"
+        : "自然で会話として違和感のない範囲で変換してください。";
+    const hintsLine =
+      Array.isArray(payload.hints) && payload.hints.length > 0
+        ? `参考語彙ヒント：\n${payload.hints.map((h) => `- ${h}`).join("\n")}`
+        : "";
+
+    return {
+      systemInstruction:
+        "あなたは日本各地47都道府県・各地区の方言に精通した専門家です。入力文の意味や敬語度を保ちつつ指定地域の方言に変換し、指定JSONのみを返してください。",
+      userPrompt: [
+        `入力元想定: ${payload.sourceLabel || "不明"}`,
+        `変換先: ${payload.targetLabel || "標準語"}`,
+        subAreaLine,
+        strengthLine,
+        hintsLine,
+        `変換する文章: ${text}`,
+        '出力JSON形式: {"outputText":"...","intermediateStandard":"...","changes":[{"from":"...","to":"...","label":"..."}],"explanation":"..."}',
+      ]
+        .filter(Boolean)
+        .join("\n"),
+    };
+  }
+  if (action === "detect") {
+    return {
+      systemInstruction:
+        "あなたは日本語方言の識別専門家です。文章が標準語かどの都道府県・地区の方言かを判定し、一般的な標準語文には isStandard: true を返し、指定JSONのみ返してください。",
+      userPrompt: [
+        `判定対象の文章: ${text}`,
+        '出力JSON形式: {"isStandard":false,"detectedPrefecture":"標準語または都道府県名","detectedSubArea":"","regionId":"hokkaido|tohoku|kanto|hokuriku|tokai_tosan|kansai|chugoku|shikoku|kyushu|ryukyu","confidence":"高|中|低","reason":"...","clues":[]}',
+      ].join("\n"),
+    };
+  }
+  return {
+    systemInstruction:
+      "あなたは日本語方言の専門家です。調べたい方言やフレーズの意味・地域・語源ニュアンスを解説し、指定JSONのみ返してください。",
+    userPrompt: [
+      `調べたい表現: ${text}`,
+      '出力JSON形式: {"standardTranslation":"...","regionId":"...","prefecture":"...","subArea":"","confidence":"高|中|低","explanation":"..."}',
+    ].join("\n"),
+  };
+}
+
+async function checkServerAiStatus() {
+  if (
+    typeof window === "undefined" ||
+    !window.location ||
+    !["http:", "https:"].includes(window.location.protocol)
+  ) {
+    return false;
+  }
+  try {
+    const res = await fetch("/api/dialect-ai", { method: "GET" });
+    if (!res.ok) return false;
+    const json = await res.json();
+    return Boolean(json && json.configured);
+  } catch {
+    return false;
+  }
+}
+
+async function callGeminiDirectFromBrowser(action, payload, apiKey) {
+  const key = String(apiKey || "").trim();
+  if (!key) throw new Error("Gemini APIキーが設定されていません。");
+
+  const { systemInstruction, userPrompt } = buildBrowserAiPrompts(action, payload);
+  let lastErrorMsg = "Gemini APIの呼び出しに失敗しました。";
+
+  for (const model of FREE_GEMINI_MODELS) {
+    const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(
+      model
+    )}:generateContent?key=${encodeURIComponent(key)}`;
+
+    const res = await fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        systemInstruction: { parts: [{ text: systemInstruction }] },
+        contents: [{ role: "user", parts: [{ text: userPrompt }] }],
+        generationConfig: { responseMimeType: "application/json" },
+      }),
+    });
+
+    if (!res.ok) {
+      let msg = `HTTP ${res.status}`;
+      try {
+        const errJson = await res.json();
+        if (errJson?.error?.message) msg = errJson.error.message;
+      } catch {
+        // ignore
+      }
+      lastErrorMsg = msg;
+      if ([404, 429, 503].includes(res.status)) continue;
+      throw new Error(msg);
+    }
+
+    const data = await res.json();
+    const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text || "";
+    if (!rawText) continue;
+
+    const parsed = parseClientJsonSafely(rawText);
+    return { ...parsed, modelUsed: model, provider: "gemini-free-tier" };
+  }
+
+  throw new Error(lastErrorMsg);
+}
+
+async function invokeAiBackend({ action, payload, serverConfigured, browserApiKey }) {
+  if (serverConfigured) {
+    const res = await fetch("/api/dialect-ai", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ action, ...payload }),
+    });
+    const json = await res.json().catch(() => ({}));
+    if (!res.ok) {
+      throw new Error(json?.error || `HTTP ${res.status}`);
+    }
+    return { data: json, engine: "ai-server" };
+  }
+
+  if (browserApiKey && String(browserApiKey).trim()) {
+    const json = await callGeminiDirectFromBrowser(action, payload, browserApiKey);
+    return { data: json, engine: "ai-browser" };
+  }
+
+  return null;
+}
+
+/**
+ * ハイブリッド自動判定：AIが有効なら文脈から判定し、未設定・失敗時は内蔵エンジンへフォールバックします。
+ */
+async function detectDialectHybrid({ text, serverConfigured, browserApiKey }) {
+  const input = String(text || "").trim();
+  const localResult = autoDetectInputDialect(input);
+  if (!input) return localResult;
+
+  if (!serverConfigured && !String(browserApiKey || "").trim()) {
+    return localResult;
+  }
+
+  try {
+    const aiResp = await invokeAiBackend({
+      action: "detect",
+      payload: { text: input },
+      serverConfigured,
+      browserApiKey,
+    });
+    if (!aiResp || !aiResp.data) return localResult;
+
+    const d = aiResp.data;
+    const isStandard = Boolean(d.isStandard) || d.detectedPrefecture === "標準語";
+    let matchedPrefName = "";
+    if (!isStandard && typeof PREFECTURES !== "undefined") {
+      const rawPref = String(d.detectedPrefecture || "").trim();
+      const found = PREFECTURES.find(
+        (p) => p.name === rawPref || p.shortName === rawPref || rawPref.includes(p.shortName)
+      );
+      if (found) matchedPrefName = found.name;
+    }
+
+    const detectedKey = isStandard
+      ? "standard"
+      : matchedPrefName || localResult.detectedKey || "standard";
+
+    const detectedPrefObj =
+      typeof PREFECTURES !== "undefined"
+        ? PREFECTURES.find((p) => p.name === detectedKey)
+        : null;
+
+    return {
+      isStandard: detectedKey === "standard",
+      detectedKey,
+      detectedPrefecture: detectedKey === "standard" ? "標準語" : detectedKey,
+      detectedSubArea: String(d.detectedSubArea || "").trim(),
+      regionId:
+        (detectedPrefObj && detectedPrefObj.regionId) ||
+        d.regionId ||
+        localResult.regionId,
+      confidence: d.confidence || "高",
+      reason: d.reason || localResult.reason,
+      clues: Array.isArray(d.clues) ? d.clues : localResult.clues,
+      engine: aiResp.engine,
+      modelUsed: d.modelUsed || "",
+    };
+  } catch (err) {
+    return {
+      ...localResult,
+      aiNotice: `AI自動判定に失敗したため内蔵判定を使用しました（${err.message}）`,
+    };
+  }
+}
+
+/**
+ * ハイブリッド方言変換：AIが有効ならGemini無料枠で自然に変換し、未設定・失敗時は内蔵エンジンへフォールバックします。
+ */
+async function translateDialectHybrid({
+  text,
+  sourceKey,
+  targetKey,
+  targetSubArea = "all",
+  intensity = "natural",
+  serverConfigured = false,
+  browserApiKey = "",
+}) {
+  const input = String(text || "").trim();
+  const localResult = translateDialectText(input, sourceKey, targetKey, intensity);
+  if (!input) {
+    return { ...localResult, engine: "local", targetSubArea };
+  }
+
+  if (sourceKey === targetKey && (!targetSubArea || targetSubArea === "all")) {
+    return { ...localResult, engine: "local", targetSubArea };
+  }
+
+  if (!serverConfigured && !String(browserApiKey || "").trim()) {
+    return { ...localResult, engine: "local", targetSubArea };
+  }
+
+  try {
+    const hints = collectTargetHints(targetKey, targetSubArea);
+    const aiResp = await invokeAiBackend({
+      action: "translate",
+      payload: {
+        text: input,
+        sourceLabel: resolveLocationLabel(sourceKey),
+        targetLabel: resolveLocationLabel(targetKey),
+        targetSubArea,
+        intensity,
+        hints,
+      },
+      serverConfigured,
+      browserApiKey,
+    });
+
+    if (!aiResp || !aiResp.data || !aiResp.data.outputText) {
+      return { ...localResult, engine: "local", targetSubArea };
+    }
+
+    const d = aiResp.data;
+    return {
+      ...localResult,
+      outputText: String(d.outputText).trim(),
+      intermediateStandard: String(
+        d.intermediateStandard || localResult.intermediateStandard || ""
+      ).trim(),
+      changes: Array.isArray(d.changes) ? d.changes : localResult.changes,
+      explanation: String(d.explanation || "").trim(),
+      targetSubArea,
+      engine: aiResp.engine,
+      modelUsed: d.modelUsed || "",
+    };
+  } catch (err) {
+    return {
+      ...localResult,
+      targetSubArea,
+      engine: "local",
+      aiNotice: `AI変換に接続できなかったため内蔵ルール変換を使用しました（${err.message}）`,
+    };
+  }
+}
+
+/**
+ * 方言判定画面からのAI詳細解説リクエスト
+ */
+async function analyzeDialectWithAi({ text, serverConfigured, browserApiKey }) {
+  const input = String(text || "").trim();
+  if (!input) throw new Error("判定する言葉が入力されていません。");
+
+  const aiResp = await invokeAiBackend({
+    action: "analyze",
+    payload: { text: input },
+    serverConfigured,
+    browserApiKey,
+  });
+
+  if (!aiResp || !aiResp.data) {
+    throw new Error("無料のGemini APIキーが設定されていません。");
+  }
+  return {
+    ...aiResp.data,
+    engine: aiResp.engine,
+  };
+}
+

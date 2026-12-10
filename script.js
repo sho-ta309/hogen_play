@@ -52,6 +52,13 @@ function isWholePrefSubArea(subAreaName) {
   return subAreaName === "県内全域" || subAreaName === "県内全域・その他";
 }
 
+function hasRealExample(item) {
+  const ex = String(item?.example || "").trim();
+  if (!ex) return false;
+  if (/を使う(?:地域)?表現です。?$/.test(ex)) return false;
+  return true;
+}
+
 // localStorage の保存キー
 const STORAGE_KEYS = {
   checked: "dialect-map-checked-words",
@@ -59,6 +66,7 @@ const STORAGE_KEYS = {
   syncedWords: "dialect-map-synced-words",
   syncUrl: "dialect-map-sync-url",
   autoSync: "dialect-map-auto-sync",
+  aiBrowserKey: "dialect-map-gemini-api-key",
 };
 
 function loadJsonStorage(key, fallback) {
@@ -109,12 +117,24 @@ const state = {
   checkerQuery: "",
   checkerPrefillForAdd: "",
   checkerSamples: [],
+  checkerAiLoading: false,
+  checkerAiResult: null,
+  checkerAiError: "",
+
+  // 無料生成AI（Gemini API 無料枠）設定
+  aiServerConfigured: false,
+  aiBrowserKey: loadStringStorage(STORAGE_KEYS.aiBrowserKey, ""),
+  aiSettingsOpen: false,
 
   // 方言変換画面の状態
   translateSource: "standard",
   translateTarget: "福岡県",
+  translateTargetSubArea: "all",
   translateInput: "",
   translateIntensity: "natural", // "natural" | "strong"
+  translateLoading: false,
+  translateDetecting: false,
+  translateDetectedInfo: null,
   translateResult: null,
   translateCopied: false,
 
@@ -632,12 +652,16 @@ function renderHome() {
                   <div class="pickup-word">${escapeHtml(pickup.word)}</div>
                   ${
                     canSpeak
-                      ? `<button type="button" class="icon-action-btn" data-speak="${escapeHtml(pickup.example)}">音声で聞く</button>`
+                      ? `<button type="button" class="icon-action-btn" data-speak="${escapeHtml(hasRealExample(pickup) ? pickup.example : pickup.word)}">音声で聞く</button>`
                       : ""
                   }
                 </div>
                 <div class="pickup-meaning">意味：${escapeHtml(pickup.meaning)}</div>
-                <div class="pickup-example">例：「${escapeHtml(pickup.example)}」</div>
+                ${
+                  hasRealExample(pickup)
+                    ? `<div class="pickup-example">例：「${escapeHtml(pickup.example)}」</div>`
+                    : `<div class="pickup-example">${escapeHtml(pickup.note || `${pickup.prefecture}で使われる言葉です。`)}</div>`
+                }
                 <div class="card-tap-hint">タップで詳しい解説を開く</div>
               </div>`
             : ""
@@ -1319,7 +1343,7 @@ function renderRegionDetail() {
                   <div class="word-card-actions">
                     ${
                       canSpeak
-                        ? `<button type="button" class="icon-action-btn" data-speak="${escapeHtml(item.example)}" title="例文を音声で聞く">聞く</button>`
+                        ? `<button type="button" class="icon-action-btn" data-speak="${escapeHtml(hasRealExample(item) ? item.example : item.word)}" title="音声で聞く">聞く</button>`
                         : ""
                     }
                     <button type="button" class="check-btn ${isChecked ? "is-checked" : ""}" data-check-word="${escapeHtml(item.id)}">
@@ -1328,10 +1352,14 @@ function renderRegionDetail() {
                   </div>
                 </div>
                 <div class="word-meaning">意味：${escapeHtml(item.meaning)}</div>
-                <div class="word-example">
-                  <div>例：「${escapeHtml(item.example)}」</div>
-                  <div class="word-example-meaning">訳：${escapeHtml(item.exampleMeaning)}</div>
-                </div>
+                ${
+                  hasRealExample(item)
+                    ? `<div class="word-example">
+                        <div>例：「${escapeHtml(item.example)}」</div>
+                        <div class="word-example-meaning">訳：${escapeHtml(item.exampleMeaning)}</div>
+                      </div>`
+                    : ""
+                }
                 <div class="card-tap-hint">タップで詳しい解説・調べる機能を表示</div>
               </article>
             `;
@@ -1655,18 +1683,24 @@ function renderDictionary() {
             <span class="dict-meaning-label">標準語の意味</span>
             <p class="dict-meaning-text">${escapeHtml(item.meaning)}</p>
           </div>
-          <div class="dict-example-box">
-            <div class="dict-example-top">
-              <span class="dict-example-label">例文</span>
-              ${
-                canSpeak
-                  ? `<button type="button" class="icon-action-btn" data-speak="${escapeHtml(item.example)}">聞く</button>`
-                  : ""
-              }
-            </div>
-            <p class="dict-example-text">「${escapeHtml(item.example)}」</p>
-            <p class="dict-example-meaning">訳：${escapeHtml(item.exampleMeaning)}</p>
-          </div>
+          ${
+            hasRealExample(item)
+              ? `<div class="dict-example-box">
+                  <div class="dict-example-top">
+                    <span class="dict-example-label">例文</span>
+                    ${
+                      canSpeak
+                        ? `<button type="button" class="icon-action-btn" data-speak="${escapeHtml(item.example)}">聞く</button>`
+                        : ""
+                    }
+                  </div>
+                  <p class="dict-example-text">「${escapeHtml(item.example)}」</p>
+                  <p class="dict-example-meaning">訳：${escapeHtml(item.exampleMeaning)}</p>
+                </div>`
+              : canSpeak
+              ? `<div><button type="button" class="icon-action-btn" data-speak="${escapeHtml(item.word)}">発音を聞く</button></div>`
+              : ""
+          }
           <p class="dict-note">${escapeHtml(item.note)}</p>
           <div class="dict-card-footer">
             <button type="button" class="icon-action-btn" data-open-word-modal-btn="${escapeHtml(item.id)}">詳しい解説</button>
@@ -1941,8 +1975,10 @@ function renderQuiz() {
               ? `<div class="quiz-hint-area">
                   ${
                     qState.showHint
-                      ? `<p class="quiz-hint-text">例文ヒント：「${escapeHtml(currentQ.wordItem.example)}」</p>`
-                      : `<button type="button" id="quiz-hint-btn" class="link-reset-btn">例文ヒントを見る</button>`
+                      ? hasRealExample(currentQ.wordItem)
+                        ? `<p class="quiz-hint-text">例文ヒント：「${escapeHtml(currentQ.wordItem.example)}」</p>`
+                        : `<p class="quiz-hint-text">ヒント：${escapeHtml(currentQ.wordItem.prefecture)}の表現（${escapeHtml(CATEGORY_BY_ID[currentQ.wordItem.category]?.name || "方言")}）</p>`
+                      : `<button type="button" id="quiz-hint-btn" class="link-reset-btn">ヒントを見る</button>`
                   }
                 </div>`
               : ""
@@ -1961,9 +1997,11 @@ function renderQuiz() {
                 <p class="feedback-detail">
                   <strong>${escapeHtml(currentQ.wordItem.word)}</strong>（${escapeHtml(currentQ.region.name)}・${escapeHtml(currentQ.wordItem.prefecture)}）：${escapeHtml(currentQ.wordItem.meaning)}
                 </p>
-                <p class="feedback-example">
-                  例：「${escapeHtml(currentQ.wordItem.example)}」→ ${escapeHtml(currentQ.wordItem.exampleMeaning)}
-                </p>
+                ${
+                  hasRealExample(currentQ.wordItem)
+                    ? `<p class="feedback-example">例：「${escapeHtml(currentQ.wordItem.example)}」→ ${escapeHtml(currentQ.wordItem.exampleMeaning)}</p>`
+                    : ""
+                }
                 <div class="feedback-actions">
                   <button type="button" class="check-btn ${isChecked ? "is-checked" : ""}" data-check-word="${escapeHtml(currentQ.wordItem.id)}">
                     ${isChecked ? "図鑑で覚えた済み" : "図鑑で覚えたにする"}
@@ -2976,8 +3014,8 @@ function parseWiktLivePage(page) {
     regionId: loc ? loc.regionId : "kansai",
     prefecture: loc ? loc.prefecture : "地域未分類（Wiktionary）",
     category: catId,
-    example: `「${page.title}」を使う表現です。`,
-    exampleMeaning: meaning.length > 90 ? `${meaning.slice(0, 87)}…` : meaning,
+    example: "",
+    exampleMeaning: "",
     note: "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     source: "wiktionary",
     wiktionaryUrl: `https://ja.wiktionary.org/wiki/${encodeURIComponent(page.title)}`,
@@ -3313,9 +3351,11 @@ function renderChecker() {
                       }
                     </div>
                     <div class="word-meaning">意味：${escapeHtml(item.meaning)}</div>
-                    <div class="word-example">
-                      例：「${escapeHtml(item.example)}」
-                    </div>
+                    ${
+                      hasRealExample(item)
+                        ? `<div class="word-example">例：「${escapeHtml(item.example)}」</div>`
+                        : ""
+                    }
                     <div class="card-action-footer">
                       <button type="button" class="icon-action-btn"
                         data-open-map-region="${escapeHtml(item.regionId)}"
@@ -3328,7 +3368,7 @@ function renderChecker() {
                       </button>
                       ${
                         canSpeak
-                          ? `<button type="button" class="icon-action-btn" data-speak="${escapeHtml(item.example)}">聞く</button>`
+                          ? `<button type="button" class="icon-action-btn" data-speak="${escapeHtml(hasRealExample(item) ? item.example : item.word)}">聞く</button>`
                           : ""
                       }
                     </div>
@@ -3372,7 +3412,11 @@ function renderChecker() {
                     </div>
                     <div class="word-text">${escapeHtml(item.word)}</div>
                     <div class="word-meaning">意味：${escapeHtml(item.meaning)}</div>
-                    <div class="word-example">例：「${escapeHtml(item.example)}」</div>
+                    ${
+                      hasRealExample(item)
+                        ? `<div class="word-example">例：「${escapeHtml(item.example)}」</div>`
+                        : ""
+                    }
                     <div class="card-action-footer">
                       <button type="button" class="icon-action-btn"
                         data-open-map-region="${escapeHtml(item.regionId)}"
@@ -3475,7 +3519,79 @@ function renderChecker() {
       `;
     }
 
-    // 5. 新しい方言として登録する導線
+    // 5. 生成AI（Gemini無料枠）による文脈判定・詳細解説カード
+    const hasFreeAi = state.aiServerConfigured || Boolean(String(state.aiBrowserKey || "").trim());
+    let checkerAiHtml = "";
+    if (state.checkerAiLoading) {
+      checkerAiHtml = `
+        <div class="card checker-ai-card">
+          <h3 class="section-title">生成AI（Gemini無料枠）詳細分析</h3>
+          <div class="wikt-loading">「${escapeHtml(analysis.query)}」の文脈・語源・地域差をAIで分析しています...</div>
+        </div>
+      `;
+    } else if (state.checkerAiResult) {
+      const aiRes = state.checkerAiResult;
+      const aiReg = REGION_BY_ID[aiRes.regionId];
+      const aiPrefName = PREF_BY_NAME[aiRes.prefecture] ? aiRes.prefecture : "";
+      checkerAiHtml = `
+        <div class="card checker-ai-card">
+          <div class="verdict-top-row">
+            <div>
+              <span class="translate-engine-badge is-ai">AI分析結果（Gemini無料枠・確信度 ${escapeHtml(aiRes.confidence || "中")}）</span>
+              <h3 class="section-title" style="margin-top:6px;">
+                ${
+                  aiPrefName
+                    ? `${escapeHtml(aiPrefName)}${aiRes.subArea ? `（${escapeHtml(aiRes.subArea)}）` : ""}`
+                    : aiReg
+                    ? escapeHtml(aiReg.name)
+                    : "文脈分析結果"
+                }
+              </h3>
+              <p class="word-meaning" style="margin-top:6px;">標準語訳：${escapeHtml(aiRes.standardTranslation || "—")}</p>
+            </div>
+            ${
+              aiReg || aiPrefName
+                ? `<button type="button" class="btn-primary" style="flex:0 0 auto;min-width:170px;"
+                    data-open-map-region="${escapeHtml(aiRes.regionId || "")}"
+                    data-open-map-pref="${escapeHtml(aiPrefName)}"
+                    data-open-map-subarea="${escapeHtml(aiRes.subArea || "all")}">
+                    地図で確認する →
+                  </button>`
+                : ""
+            }
+          </div>
+          <p class="verdict-reason" style="margin-top:10px;">${escapeHtml(aiRes.explanation || "")}</p>
+        </div>
+      `;
+    } else {
+      checkerAiHtml = `
+        <div class="card checker-ai-card" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+          <div>
+            <strong>${hasFreeAi ? "生成AI（Gemini無料枠）で文脈から詳しく解説しますか？" : "無料AI（Gemini無料枠）で長い文章や活用も詳しく判定できます"}</strong>
+            <div class="empty-sub">
+              ${
+                state.checkerAiError
+                  ? `<span style="color:var(--danger);">${escapeHtml(state.checkerAiError)}</span>`
+                  : hasFreeAi
+                  ? "辞書に載っていない言い回しや文脈のニュアンスまでAIが解説し、地図上の場所も示します。"
+                  : "方言変換タブの「無料AI設定」からGoogle AI Studioの無料キーを設定すると使えます。"
+              }
+            </div>
+          </div>
+          ${
+            hasFreeAi
+              ? `<button type="button" id="checker-ai-btn" class="btn-primary" style="flex:0 0 auto;min-width:210px;">
+                  AIで詳しく判定・解説する
+                </button>`
+              : `<button type="button" id="checker-open-ai-settings-btn" class="btn-secondary" style="flex:0 0 auto;">
+                  無料AI設定を開く →
+                </button>`
+          }
+        </div>
+      `;
+    }
+
+    // 6. 新しい方言として登録する導線
     const addBannerHtml = `
       <div class="card checker-section-card" style="display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;">
         <div>
@@ -3488,7 +3604,7 @@ function renderChecker() {
       </div>
     `;
 
-    resultHtml = `${verdictHtml}${similarHtml}${meaningHtml}${wiktLiveHtml}${addBannerHtml}`;
+    resultHtml = `${verdictHtml}${checkerAiHtml}${similarHtml}${meaningHtml}${wiktLiveHtml}${addBannerHtml}`;
   }
 
   container.innerHTML = `
@@ -3708,7 +3824,7 @@ function renderWordModal() {
           <div class="word-card-actions">
             ${
               canSpeak
-                ? `<button type="button" class="icon-action-btn" data-speak="${escapeHtml(item.example)}">音声で聞く</button>`
+                ? `<button type="button" class="icon-action-btn" data-speak="${escapeHtml(hasRealExample(item) ? item.example : item.word)}">音声で聞く</button>`
                 : ""
             }
             <button type="button" class="check-btn ${isChecked ? "is-checked" : ""}" data-check-word="${escapeHtml(item.id)}">
@@ -3722,10 +3838,16 @@ function renderWordModal() {
           <div class="word-modal-meaning-text">${escapeHtml(item.meaning)}</div>
         </div>
 
-        <div class="word-modal-example-box">
-          <div class="word-modal-example-line">例：「${escapeHtml(item.example)}」</div>
-          <div class="word-modal-example-trans">訳：${escapeHtml(item.exampleMeaning)}</div>
-        </div>
+        ${
+          hasRealExample(item)
+            ? `<div class="word-modal-example-box">
+                <div class="word-modal-example-line">例：「${escapeHtml(item.example)}」</div>
+                <div class="word-modal-example-trans">訳：${escapeHtml(item.exampleMeaning)}</div>
+              </div>`
+            : `<div class="word-modal-example-box">
+                <div class="word-modal-example-trans">会話例文は未登録です（上の意味・下の解説、または「Wiktionaryで調べる」から用例をご確認いただけます）。</div>
+              </div>`
+        }
       </div>
 
       <div class="word-modal-section">
@@ -3825,6 +3947,22 @@ function buildTranslateLocationOptions(selectedKey) {
   return stdOption + prefOptions;
 }
 
+function buildTranslateSubAreaOptions(targetKey, selectedSubArea) {
+  if (!targetKey || targetKey === "standard" || !PREF_BY_NAME[targetKey]) {
+    return `<option value="all">標準語では地区指定なし</option>`;
+  }
+  const subAreas = getPrefectureSubAreas(targetKey);
+  return [
+    `<option value="all" ${selectedSubArea === "all" ? "selected" : ""}>おまかせ（県の代表表現）</option>`,
+    ...subAreas.map(
+      (s) =>
+        `<option value="${escapeHtml(s.name)}" ${
+          selectedSubArea === s.name ? "selected" : ""
+        }>${escapeHtml(s.name)}</option>`
+    ),
+  ].join("");
+}
+
 function renderTranslate() {
   let container = document.getElementById("translate-container");
   if (!container) {
@@ -3838,6 +3976,21 @@ function renderTranslate() {
     typeof TRANSLATE_PRESETS !== "undefined" ? TRANSLATE_PRESETS : [];
   const res = state.translateResult;
   const targetReg = res ? REGION_BY_ID[res.targetRegionId] : null;
+  const hasServerAi = state.aiServerConfigured;
+  const hasBrowserAi = Boolean(String(state.aiBrowserKey || "").trim());
+  const isAiReady = hasServerAi || hasBrowserAi;
+
+  const aiStatusText = hasServerAi
+    ? "AI高精度モード（Vercel + Gemini無料枠）"
+    : hasBrowserAi
+    ? "AI高精度モード（ブラウザ設定・Gemini無料枠）"
+    : "内蔵ルールモード（無料のGemini APIキー設定でAI高精度変換が使えます）";
+
+  const targetIsPref = Boolean(
+    state.translateTarget &&
+      state.translateTarget !== "standard" &&
+      PREF_BY_NAME[state.translateTarget]
+  );
 
   const uniqueChanges = [];
   if (res && Array.isArray(res.changes)) {
@@ -3863,13 +4016,83 @@ function renderTranslate() {
     )
     .join("");
 
+  const detectInfo = state.translateDetectedInfo;
+  let detectBannerHtml = "";
+  if (detectInfo) {
+    const detIsStd = detectInfo.isStandard || detectInfo.detectedKey === "standard";
+    const detReg = REGION_BY_ID[detectInfo.regionId];
+    const detEngineLabel =
+      detectInfo.engine && detectInfo.engine.startsWith("ai")
+        ? "AI自動判定"
+        : "内蔵自動判定";
+
+    detectBannerHtml = `
+      <div class="translate-detect-banner">
+        <div class="translate-detect-top">
+          <div class="dict-tags-group">
+            <span class="translate-engine-badge ${detectInfo.engine && detectInfo.engine.startsWith("ai") ? "is-ai" : ""}">${detEngineLabel}</span>
+            <strong>
+              判定結果：${escapeHtml(detectInfo.detectedPrefecture)}${
+      detectInfo.detectedSubArea ? `（${escapeHtml(detectInfo.detectedSubArea)}）` : ""
+    }
+            </strong>
+            <span class="category-tag">確信度：${escapeHtml(detectInfo.confidence || "中")}</span>
+          </div>
+          ${
+            !detIsStd && PREF_BY_NAME[detectInfo.detectedKey]
+              ? `<button type="button" class="icon-action-btn"
+                  data-open-map-region="${escapeHtml(detectInfo.regionId || detReg?.id || "")}"
+                  data-open-map-pref="${escapeHtml(detectInfo.detectedKey)}"
+                  data-open-map-subarea="${escapeHtml(detectInfo.detectedSubArea || "all")}">
+                  地図で確認
+                </button>`
+              : ""
+          }
+        </div>
+        <div class="translate-detect-reason">${escapeHtml(detectInfo.reason || "")}</div>
+        ${
+          Array.isArray(detectInfo.clues) && detectInfo.clues.length > 0
+            ? `<div class="translate-detect-clues">
+                手がかり：${detectInfo.clues
+                  .map((c) => `<span class="category-tag">${escapeHtml(c)}</span>`)
+                  .join("")}
+              </div>`
+            : ""
+        }
+        ${
+          detectInfo.aiNotice
+            ? `<div class="translate-notice-text">${escapeHtml(detectInfo.aiNotice)}</div>`
+            : ""
+        }
+      </div>
+    `;
+  }
+
   let resultHtml = "";
-  if (res && res.outputText) {
+  if (state.translateLoading) {
+    resultHtml = `
+      <div class="card translate-result-card">
+        <div class="wikt-loading">「${escapeHtml(state.translateTarget)}」の言葉へ変換しています...</div>
+      </div>
+    `;
+  } else if (res && res.outputText) {
+    const usedAi = res.engine && res.engine.startsWith("ai");
     resultHtml = `
       <div class="card translate-result-card" style="border-left-color:${targetReg ? targetReg.activeColor : "var(--primary)"}">
         <div class="translate-result-top">
           <div>
-            <span class="verdict-confidence">${escapeHtml(res.sourceLabel)} → ${escapeHtml(res.targetLabel)}</span>
+            <div class="dict-tags-group" style="margin-bottom:6px;">
+              <span class="translate-engine-badge ${usedAi ? "is-ai" : ""}">
+                ${usedAi ? "AI変換（Gemini無料枠）" : "内蔵ルール変換"}
+              </span>
+              <span class="verdict-confidence" style="margin-bottom:0;">
+                ${escapeHtml(res.sourceLabel)} → ${escapeHtml(res.targetLabel)}${
+      res.targetSubArea && res.targetSubArea !== "all"
+        ? `（${escapeHtml(res.targetSubArea)}）`
+        : ""
+    }
+              </span>
+            </div>
             <h3 class="section-title">変換結果</h3>
           </div>
           <div class="translate-result-actions">
@@ -3884,6 +4107,12 @@ function renderTranslate() {
           </div>
         </div>
 
+        ${
+          res.aiNotice
+            ? `<div class="translate-notice-box">${escapeHtml(res.aiNotice)}</div>`
+            : ""
+        }
+
         <div class="translate-output-box">${escapeHtml(res.outputText)}</div>
 
         ${
@@ -3891,6 +4120,15 @@ function renderTranslate() {
             ? `<div class="translate-intermediate-box">
                 <span class="translate-intermediate-label">共通語（標準語）としての解釈：</span>
                 <span>${escapeHtml(res.intermediateStandard)}</span>
+              </div>`
+            : ""
+        }
+
+        ${
+          res.explanation
+            ? `<div class="translate-intermediate-box" style="background-color:var(--bg-card);border:1px solid var(--border-color);">
+                <span class="translate-intermediate-label">AI変換の解説：</span>
+                <span>${escapeHtml(res.explanation)}</span>
               </div>`
             : ""
         }
@@ -3904,12 +4142,12 @@ function renderTranslate() {
                     .map(
                       (ch) => `<span class="pattern-match-chip">
                         <strong>${escapeHtml(ch.from)}</strong> → <strong>${escapeHtml(ch.to)}</strong>
-                        <span class="translate-change-label">（${escapeHtml(ch.label)}）</span>
+                        ${ch.label ? `<span class="translate-change-label">（${escapeHtml(ch.label)}）</span>` : ""}
                       </span>`
                     )
                     .join("")}
                 </div>`
-              : `<p class="empty-sub">この文章に含まれる語彙・語尾はそのままの表現で通じます。文末に地域特有の語尾（「〜だよ」「〜だから」等）を入れると変化が見やすくなります。</p>`
+              : `<p class="empty-sub">この文章に含まれる語彙・語尾はそのままの表現で通じます。</p>`
           }
         </div>
 
@@ -3918,7 +4156,8 @@ function renderTranslate() {
             res.targetKey !== "standard"
               ? `<button type="button" class="btn-primary"
                   data-open-map-region="${escapeHtml(res.targetRegionId)}"
-                  data-open-map-pref="${escapeHtml(res.targetPrefecture)}">
+                  data-open-map-pref="${escapeHtml(res.targetPrefecture)}"
+                  data-open-map-subarea="${escapeHtml(res.targetSubArea || "all")}">
                   ${escapeHtml(res.targetPrefecture)}を地図で確認する →
                 </button>`
               : `<button type="button" class="btn-secondary" data-open-map-region="">
@@ -3934,9 +4173,9 @@ function renderTranslate() {
   } else {
     resultHtml = `
       <div class="card checker-section-card empty-state">
-        <p>自分の地域の文章を入力し、変換したい地域を選んで「方言に変換する」を押してください。</p>
+        <p>文章を入力し、「自動判定」または地域を選んで「方言に変換する」を押してください。</p>
         <p class="empty-sub">
-          標準語から各都道府県への変換はもちろん、「大阪府 → 青森県」「広島県 → 京都府」のように地域同士の変換にも対応しています。
+          文章からどこの方言かを自動判定して入力元へセットしたり、標準語や別地域の方言へ変換したりできます。
         </p>
       </div>
     `;
@@ -3945,15 +4184,65 @@ function renderTranslate() {
   container.innerHTML = `
     <div class="translate-inner">
       <div class="card translate-control-card">
-        <h2 class="section-title">方言変換（地域ことば翻訳）</h2>
+        <div class="ai-status-bar">
+          <span class="ai-status-pill ${isAiReady ? "is-ready" : ""}">
+            ${escapeHtml(aiStatusText)}
+          </span>
+          <button type="button" id="translate-ai-settings-toggle" class="icon-action-btn">
+            ${state.aiSettingsOpen ? "無料AI設定を閉じる" : "無料AI設定を開く"}
+          </button>
+        </div>
+
+        <div id="ai-settings-drawer" class="ai-settings-drawer" ${state.aiSettingsOpen ? "" : "hidden"}>
+          <div class="sub-heading" style="margin-top:0;">完全無料・Gemini API（Google AI Studio）連携設定</div>
+          <p class="empty-sub" style="margin:0 0 10px;">
+            Google AI Studio の無料枠APIキー（クレジットカード登録不要・1日あたりの無料枠あり）を設定すると、文脈や活用を踏まえた自然な方言変換・自動判定が使えるようになります。
+          </p>
+          <div class="ai-key-input-row">
+            <input
+              id="ai-browser-key-input"
+              type="password"
+              class="text-input"
+              value="${escapeHtml(state.aiBrowserKey)}"
+              placeholder="無料の Gemini APIキーを入力（お使いのブラウザ内にのみ保存されます）"
+            />
+            <button type="button" id="ai-browser-key-save-btn" class="btn-primary" style="flex:0 0 auto;min-width:120px;">
+              保存する
+            </button>
+            ${
+              state.aiBrowserKey
+                ? `<button type="button" id="ai-browser-key-clear-btn" class="btn-danger-outline" style="flex:0 0 auto;min-width:80px;">
+                    削除
+                  </button>`
+                : ""
+            }
+          </div>
+          <ol class="ai-guide-list">
+            <li><a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">Google AI Studio</a> にGoogleアカウントでログインし、無料で「APIキーを作成」します。</li>
+            <li>手元のPC（<code>file:///</code> 等）ですぐ試す場合は上の欄に貼り付けて保存します。</li>
+            <li>Vercel で全員向けに公開する場合は、Vercel 管理画面の <strong>Settings → Environment Variables</strong> に <code>GEMINI_API_KEY</code> を追加するだけでサーバー側が自動有効化されます。</li>
+          </ol>
+        </div>
+
+        <h2 class="section-title" style="margin-top:14px;">方言変換（地域ことば翻訳）</h2>
         <p class="section-subtitle">
-          自分の地域の文章を打ち込み、対象の都道府県を選ぶとその地域に合わせた言い回しや語尾に変換します。
+          自分の地域の文章を打ち込み、「自動判定」または地域・地区を選んで方言へ変換できます。
         </p>
 
         <form id="translate-form">
           <div class="translate-region-row">
             <div class="filter-group">
-              <label for="translate-source-select" class="filter-label">1. 自分の地域（入力元）</label>
+              <div class="translate-label-with-btn">
+                <label for="translate-source-select" class="filter-label">1. 自分の地域（入力元）</label>
+                <button
+                  type="button"
+                  id="translate-auto-detect-btn"
+                  class="translate-detect-btn"
+                  ${state.translateDetecting ? "disabled" : ""}
+                >
+                  ${state.translateDetecting ? "判定中..." : "文章から自動判定"}
+                </button>
+              </div>
               <select id="translate-source-select" class="select-input">
                 ${buildTranslateLocationOptions(state.translateSource)}
               </select>
@@ -3968,8 +4257,18 @@ function renderTranslate() {
               <select id="translate-target-select" class="select-input">
                 ${buildTranslateLocationOptions(state.translateTarget)}
               </select>
+              <select
+                id="translate-target-subarea"
+                class="select-input"
+                aria-label="変換先の県内地区（〇〇地区）"
+                ${targetIsPref ? "" : "disabled"}
+              >
+                ${buildTranslateSubAreaOptions(state.translateTarget, state.translateTargetSubArea)}
+              </select>
             </div>
           </div>
+
+          ${detectBannerHtml}
 
           <div class="sample-chips-row">
             <span class="sample-chips-label">よく使う変換先：</span>
@@ -3996,8 +4295,8 @@ function renderTranslate() {
           >${escapeHtml(state.translateInput)}</textarea>
 
           <div class="translate-submit-row">
-            <button type="submit" class="btn-primary translate-submit-btn">
-              選んだ地域の方言に変換する →
+            <button type="submit" class="btn-primary translate-submit-btn" ${state.translateLoading ? "disabled" : ""}>
+              ${state.translateLoading ? "方言へ変換中..." : "選んだ地域の方言に変換する →"}
             </button>
           </div>
         </form>
@@ -4094,20 +4393,95 @@ function setupEvents() {
   // 方言変換画面のイベント
   const translateContainer = document.getElementById("translate-container");
   if (translateContainer) {
-    const runTranslate = () => {
+    const syncTranslateInputField = () => {
       const inputEl = document.getElementById("translate-input-text");
       if (inputEl) state.translateInput = inputEl.value;
+    };
+
+    const runTranslate = async () => {
+      syncTranslateInputField();
       state.translateCopied = false;
-      state.translateResult =
-        typeof translateDialectText === "function"
-          ? translateDialectText(
-              state.translateInput,
-              state.translateSource,
-              state.translateTarget,
-              state.translateIntensity
-            )
-          : null;
-      renderTranslate();
+      const trimmed = String(state.translateInput || "").trim();
+      if (!trimmed) {
+        state.translateResult = null;
+        state.translateLoading = false;
+        renderTranslate();
+        return;
+      }
+
+      if (typeof translateDialectHybrid === "function") {
+        const useAi =
+          state.aiServerConfigured ||
+          Boolean(String(state.aiBrowserKey || "").trim());
+        if (useAi) {
+          state.translateLoading = true;
+          renderTranslate();
+        }
+        try {
+          state.translateResult = await translateDialectHybrid({
+            text: state.translateInput,
+            sourceKey: state.translateSource,
+            targetKey: state.translateTarget,
+            targetSubArea: state.translateTargetSubArea,
+            intensity: state.translateIntensity,
+            serverConfigured: state.aiServerConfigured,
+            browserApiKey: state.aiBrowserKey,
+          });
+        } finally {
+          state.translateLoading = false;
+          renderTranslate();
+        }
+      } else if (typeof translateDialectText === "function") {
+        state.translateResult = translateDialectText(
+          state.translateInput,
+          state.translateSource,
+          state.translateTarget,
+          state.translateIntensity
+        );
+        renderTranslate();
+      }
+    };
+
+    const runAutoDetect = async () => {
+      syncTranslateInputField();
+      const trimmed = String(state.translateInput || "").trim();
+      if (!trimmed) {
+        state.translateDetectedInfo = {
+          isStandard: true,
+          detectedKey: "standard",
+          detectedPrefecture: "標準語",
+          detectedSubArea: "",
+          regionId: "kanto",
+          confidence: "—",
+          reason: "先に文章を入力してから「自動判定」を押してください。",
+          clues: [],
+          engine: "local",
+        };
+        renderTranslate();
+        return;
+      }
+
+      if (typeof detectDialectHybrid === "function") {
+        const useAi =
+          state.aiServerConfigured ||
+          Boolean(String(state.aiBrowserKey || "").trim());
+        if (useAi) {
+          state.translateDetecting = true;
+          renderTranslate();
+        }
+        try {
+          const detected = await detectDialectHybrid({
+            text: state.translateInput,
+            serverConfigured: state.aiServerConfigured,
+            browserApiKey: state.aiBrowserKey,
+          });
+          state.translateDetectedInfo = detected;
+          state.translateSource = detected.detectedKey || "standard";
+        } finally {
+          state.translateDetecting = false;
+          renderTranslate();
+        }
+      }
     };
 
     translateContainer.addEventListener("submit", (e) => {
@@ -4123,27 +4497,61 @@ function setupEvents() {
     });
 
     translateContainer.addEventListener("change", (e) => {
-      const inputEl = document.getElementById("translate-input-text");
-      if (inputEl) state.translateInput = inputEl.value;
+      syncTranslateInputField();
       if (e.target.id === "translate-source-select") {
         state.translateSource = e.target.value;
+        state.translateDetectedInfo = null;
         if (state.translateInput.trim()) runTranslate();
         else renderTranslate();
       } else if (e.target.id === "translate-target-select") {
         state.translateTarget = e.target.value;
+        state.translateTargetSubArea = "all";
+        if (state.translateInput.trim()) runTranslate();
+        else renderTranslate();
+      } else if (e.target.id === "translate-target-subarea") {
+        state.translateTargetSubArea = e.target.value;
         if (state.translateInput.trim()) runTranslate();
         else renderTranslate();
       }
     });
 
     translateContainer.addEventListener("click", (e) => {
-      const inputEl = document.getElementById("translate-input-text");
-      if (inputEl) state.translateInput = inputEl.value;
+      syncTranslateInputField();
+
+      if (e.target.closest("#translate-ai-settings-toggle")) {
+        state.aiSettingsOpen = !state.aiSettingsOpen;
+        renderTranslate();
+        return;
+      }
+
+      if (e.target.closest("#ai-browser-key-save-btn")) {
+        const keyInput = document.getElementById("ai-browser-key-input");
+        const val = keyInput ? keyInput.value.trim() : "";
+        state.aiBrowserKey = val;
+        saveStringStorage(STORAGE_KEYS.aiBrowserKey, val);
+        state.aiSettingsOpen = false;
+        renderTranslate();
+        return;
+      }
+
+      if (e.target.closest("#ai-browser-key-clear-btn")) {
+        state.aiBrowserKey = "";
+        saveStringStorage(STORAGE_KEYS.aiBrowserKey, "");
+        renderTranslate();
+        return;
+      }
+
+      if (e.target.closest("#translate-auto-detect-btn")) {
+        runAutoDetect();
+        return;
+      }
 
       if (e.target.closest("#translate-swap-btn")) {
         const prevSrc = state.translateSource;
         state.translateSource = state.translateTarget;
         state.translateTarget = prevSrc;
+        state.translateTargetSubArea = "all";
+        state.translateDetectedInfo = null;
         if (state.translateInput.trim()) runTranslate();
         else renderTranslate();
         return;
@@ -4152,6 +4560,7 @@ function setupEvents() {
       const quickTargetBtn = e.target.closest("[data-translate-target-quick]");
       if (quickTargetBtn) {
         state.translateTarget = quickTargetBtn.dataset.translateTargetQuick;
+        state.translateTargetSubArea = "all";
         if (state.translateInput.trim()) runTranslate();
         else renderTranslate();
         return;
@@ -4171,15 +4580,10 @@ function setupEvents() {
         if (preset) {
           state.translateSource = preset.source;
           state.translateTarget = preset.target;
+          state.translateTargetSubArea = "all";
           state.translateInput = preset.text;
-          state.translateCopied = false;
-          state.translateResult = translateDialectText(
-            preset.text,
-            preset.source,
-            preset.target,
-            state.translateIntensity
-          );
-          renderTranslate();
+          state.translateDetectedInfo = null;
+          runTranslate();
         }
         return;
       }
@@ -4200,6 +4604,9 @@ function setupEvents() {
           state.checkerQuery = out;
           state.wiktLiveStatus = "idle";
           state.wiktLiveResults = [];
+          state.checkerAiLoading = false;
+          state.checkerAiResult = null;
+          state.checkerAiError = "";
           switchTab("checker");
         }
         return;
@@ -4281,6 +4688,9 @@ function setupEvents() {
       state.wiktLiveStatus = "idle";
       state.wiktLiveResults = [];
       state.wiktLiveError = "";
+      state.checkerAiLoading = false;
+      state.checkerAiResult = null;
+      state.checkerAiError = "";
       renderChecker();
 
       if (state.checkerQuery) {
@@ -4295,6 +4705,25 @@ function setupEvents() {
       }
     };
 
+    const runCheckerAiAnalysis = async () => {
+      if (!state.checkerQuery || typeof analyzeDialectWithAi !== "function") return;
+      state.checkerAiLoading = true;
+      state.checkerAiError = "";
+      renderChecker();
+      try {
+        state.checkerAiResult = await analyzeDialectWithAi({
+          text: state.checkerQuery,
+          serverConfigured: state.aiServerConfigured,
+          browserApiKey: state.aiBrowserKey,
+        });
+      } catch (err) {
+        state.checkerAiError = err?.message || "AI分析に失敗しました。";
+      } finally {
+        state.checkerAiLoading = false;
+        renderChecker();
+      }
+    };
+
     checkerContainer.addEventListener("submit", (e) => {
       if (e.target.id !== "checker-form") return;
       e.preventDefault();
@@ -4303,6 +4732,17 @@ function setupEvents() {
     });
 
     checkerContainer.addEventListener("click", (e) => {
+      if (e.target.closest("#checker-ai-btn")) {
+        runCheckerAiAnalysis();
+        return;
+      }
+
+      if (e.target.closest("#checker-open-ai-settings-btn")) {
+        state.aiSettingsOpen = true;
+        switchTab("translate");
+        return;
+      }
+
       if (e.target.closest("#refresh-samples-btn")) {
         state.checkerSamples = generateRandomCheckerSamples();
         renderChecker();
@@ -5010,6 +5450,16 @@ function initApp() {
 
   if (state.autoSync && state.syncUrl) {
     syncFromExternalUrl(true);
+  }
+
+  if (typeof checkServerAiStatus === "function") {
+    checkServerAiStatus().then((configured) => {
+      if (configured) {
+        state.aiServerConfigured = true;
+        if (state.activeTab === "translate") renderTranslate();
+        if (state.activeTab === "checker") renderChecker();
+      }
+    });
   }
 }
 
