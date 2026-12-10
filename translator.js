@@ -2188,9 +2188,24 @@ function autoDetectInputDialect(rawText) {
 
 const FREE_GEMINI_MODELS = [
   "gemini-3.5-flash-lite",
-  "gemini-2.5-flash-lite",
-  "gemini-2.5-flash",
+  "gemini-3.5-flash",
 ];
+
+function extractClientCandidateText(data) {
+  const parts = data?.candidates?.[0]?.content?.parts;
+  if (!Array.isArray(parts)) return "";
+  const primary = parts
+    .filter((p) => p && !p.thought && typeof p.text === "string")
+    .map((p) => p.text)
+    .join("")
+    .trim();
+  if (primary) return primary;
+  return parts
+    .filter((p) => p && typeof p.text === "string")
+    .map((p) => p.text)
+    .join("")
+    .trim();
+}
 
 function stripClientJsonFence(rawText) {
   let cleaned = String(rawText || "").trim();
@@ -2329,6 +2344,7 @@ async function callGeminiDirectFromBrowser(action, payload, apiKey) {
 
   const { systemInstruction, userPrompt } = buildBrowserAiPrompts(action, payload);
   let lastErrorMsg = "Gemini APIの呼び出しに失敗しました。";
+  const attemptErrors = [];
 
   for (const model of FREE_GEMINI_MODELS) {
     const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(
@@ -2354,19 +2370,24 @@ async function callGeminiDirectFromBrowser(action, payload, apiKey) {
         // ignore
       }
       lastErrorMsg = msg;
+      attemptErrors.push(`[${model}] ${msg}`);
       if ([404, 429, 503].includes(res.status)) continue;
       throw new Error(msg);
     }
 
     const data = await res.json();
-    const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text || "";
-    if (!rawText) continue;
+    const rawText = extractClientCandidateText(data);
+    if (!rawText) {
+      lastErrorMsg = "AIから有効なテキスト応答が得られませんでした。";
+      attemptErrors.push(`[${model}] ${lastErrorMsg}`);
+      continue;
+    }
 
     const parsed = parseClientJsonSafely(rawText);
     return { ...parsed, modelUsed: model, provider: "gemini-free-tier" };
   }
 
-  throw new Error(lastErrorMsg);
+  throw new Error(attemptErrors.join(" / ") || lastErrorMsg);
 }
 
 async function invokeAiBackend({ action, payload, serverConfigured, browserApiKey }) {

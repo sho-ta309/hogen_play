@@ -14,10 +14,25 @@ function getFreeModelCandidates() {
   const list = [
     process.env.GEMINI_MODEL,
     "gemini-3.5-flash-lite",
-    "gemini-2.5-flash-lite",
-    "gemini-2.5-flash",
+    "gemini-3.5-flash",
   ];
   return Array.from(new Set(list.map((m) => String(m || "").trim()).filter(Boolean)));
+}
+
+function extractCandidateText(data) {
+  const parts = data?.candidates?.[0]?.content?.parts;
+  if (!Array.isArray(parts)) return "";
+  const primary = parts
+    .filter((p) => p && !p.thought && typeof p.text === "string")
+    .map((p) => p.text)
+    .join("")
+    .trim();
+  if (primary) return primary;
+  return parts
+    .filter((p) => p && typeof p.text === "string")
+    .map((p) => p.text)
+    .join("")
+    .trim();
 }
 
 function stripJsonCodeFence(rawText) {
@@ -164,6 +179,7 @@ async function callGeminiWithFallback(apiKey, systemInstruction, userPrompt) {
   const models = getFreeModelCandidates();
   let lastStatus = 502;
   let lastMessage = "Gemini API の呼び出しに失敗しました。";
+  const attemptErrors = [];
 
   for (const model of models) {
     const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(
@@ -192,6 +208,7 @@ async function callGeminiWithFallback(apiKey, systemInstruction, userPrompt) {
         errDetail = await response.text().catch(() => "");
       }
       lastMessage = errDetail || `HTTP ${response.status}`;
+      attemptErrors.push(`[${model}] ${lastMessage}`);
 
       if ([404, 429, 503].includes(response.status)) {
         continue;
@@ -202,10 +219,11 @@ async function callGeminiWithFallback(apiKey, systemInstruction, userPrompt) {
     }
 
     const data = await response.json();
-    const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text || "";
+    const rawText = extractCandidateText(data);
     if (!rawText) {
       lastStatus = 502;
       lastMessage = "AIから有効なテキスト応答が得られませんでした。";
+      attemptErrors.push(`[${model}] ${lastMessage}`);
       continue;
     }
 
@@ -213,7 +231,7 @@ async function callGeminiWithFallback(apiKey, systemInstruction, userPrompt) {
     return { parsed, modelUsed: model };
   }
 
-  const fallbackErr = new Error(lastMessage);
+  const fallbackErr = new Error(attemptErrors.join(" / ") || lastMessage);
   fallbackErr.statusCode = lastStatus;
   throw fallbackErr;
 }
