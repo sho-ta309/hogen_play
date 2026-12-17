@@ -175,8 +175,8 @@ const DIALECT_REGIONS = [
     name: "琉球方言",
     shortName: "琉球・沖縄",
     macroGroup: "ryukyu",
-    color: "#BDDBD8",
-    activeColor: "#1D6F72",
+    color: "#5FB4C0",
+    activeColor: "#146B7A",
     accentType: "琉球諸語固有のアクセント体系",
     endingExamples: ["〜さー", "〜やさ", "〜びーん"],
     summary:

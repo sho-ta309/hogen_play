@@ -1106,9 +1106,9 @@ function renderMap() {
       isNational || state.selectedRegionId === "ryukyu" ? 1 : 0.28;
 
     let svgContent = `
-      <g class="okinawa-inset-frame" style="opacity:${insetOpacity}">
-        <rect class="okinawa-inset-rect" x="${inset.x}" y="${inset.y}" width="${inset.width}" height="${inset.height}" rx="10"
-          fill="var(--map-inset-bg)" fill-opacity="0.88" stroke="var(--map-inset-stroke)" stroke-width="${(1.4 * strokeScale).toFixed(2)}" stroke-dasharray="5 4" />
+      <g class="okinawa-inset-frame pref-shape-group" data-code="47" style="opacity:${insetOpacity}" role="button" tabindex="0" aria-label="沖縄県（琉球方言）">
+        <rect class="okinawa-inset-rect" x="${inset.x}" y="${inset.y}" width="${inset.width}" height="${inset.height}" rx="8"
+          fill="var(--map-inset-bg)" fill-opacity="0.92" stroke="var(--map-inset-stroke)" stroke-width="${(1.6 * strokeScale).toFixed(2)}" stroke-dasharray="5 4" />
         <text x="${inset.labelX}" y="${inset.labelY}" class="inset-label" font-size="${Math.max(5.5, 11 * strokeScale).toFixed(1)}">沖縄・南西諸島</text>
       </g>
     `;
@@ -1173,7 +1173,7 @@ function renderMap() {
 
       svgContent += `
         <g class="pref-shape-group ${isPrefSelected ? "is-pref-selected" : ""}" data-code="${pref.code}" style="opacity:${opacity}" role="button" tabindex="0" aria-label="${escapeHtml(pref.name)}（${escapeHtml(region.name)}）">
-          <path d="${geom.d}" fill="${fillColor}" stroke="${strokeColor}" stroke-width="${strokeWidth.toFixed(2)}" stroke-linejoin="round" class="pref-shape-path" />
+          <path d="${geom.d}" fill="${fillColor}" stroke="${strokeColor}" stroke-width="${(pref.code === "47" ? strokeWidth * 0.85 : strokeWidth).toFixed(2)}" stroke-linejoin="round" class="pref-shape-path" />
         </g>
       `;
     }
@@ -1913,6 +1913,93 @@ function buildQuizQuestions() {
   });
 }
 
+function containsSpoiler(text, forbiddenList) {
+  const normText = String(text || "").replace(/\s+/g, "").toLowerCase();
+  if (!normText) return false;
+  for (const term of forbiddenList) {
+    const cleanTerm = String(term || "").replace(/\s+/g, "").toLowerCase();
+    if (cleanTerm.length >= 2 && normText.includes(cleanTerm)) {
+      return true;
+    }
+  }
+  return false;
+}
+
+function buildQuizHintText(currentQ, mode) {
+  const item = currentQ.wordItem;
+  const region = currentQ.region || REGION_BY_ID[item.regionId];
+  const pref =
+    PREF_BY_NAME[item.prefecture] ||
+    PREFECTURES.find((p) => String(item.prefecture || "").includes(p.name));
+  const catName = CATEGORY_BY_ID[item.category]?.name || "方言";
+  const subArea = getWordSubArea(item);
+
+  const forbidden = [currentQ.correctAnswer];
+  if (mode === "prefecture" || mode === "region") {
+    forbidden.push(item.prefecture);
+    if (pref) {
+      forbidden.push(pref.name, pref.shortName);
+    }
+    if (!isWholePrefSubArea(subArea)) {
+      forbidden.push(subArea, subArea.replace(/地区$/, ""));
+    }
+    if (mode === "region" && region) {
+      forbidden.push(region.name, region.shortName);
+      for (const part of String(region.shortName || "").split(/[・／/\s]+/)) {
+        if (part.length >= 2) forbidden.push(part);
+      }
+      forbidden.push(String(region.name || "").replace(/方言$/, ""));
+    }
+  } else {
+    // meaning モード
+    forbidden.push(item.meaning, item.exampleMeaning);
+    for (const tok of String(item.meaning || "").split(/[・、。／/（）()\s「」『』]+/)) {
+      if (tok.length >= 2) forbidden.push(tok);
+    }
+  }
+
+  if (mode === "prefecture" || mode === "region") {
+    const parts = [];
+    if (item.meaning && !containsSpoiler(item.meaning, forbidden)) {
+      parts.push(`標準語の意味：「${item.meaning}」`);
+    }
+    parts.push(`カテゴリ：${catName}`);
+    if (hasRealExample(item) && !containsSpoiler(item.example, forbidden)) {
+      parts.push(`例文：「${item.example}」`);
+    } else if (
+      item.note &&
+      !/^出典：Wiktionary/.test(item.note) &&
+      !containsSpoiler(item.note, forbidden)
+    ) {
+      parts.push(`補足：${item.note}`);
+    }
+    if (parts.length <= 1) {
+      parts.push(`文字数：${String(item.word || "").length}文字`);
+    }
+    return `ヒント：${parts.join(" ／ ")}`;
+  }
+
+  // meaning モード
+  const parts = [];
+  if (hasRealExample(item) && !containsSpoiler(item.example, forbidden)) {
+    parts.push(`例文：「${item.example}」`);
+  }
+  if (
+    parts.length === 0 &&
+    item.note &&
+    !/^出典：Wiktionary/.test(item.note) &&
+    !containsSpoiler(item.note, forbidden)
+  ) {
+    parts.push(`補足：${item.note}`);
+  }
+  parts.push(`カテゴリ：${catName}`);
+  if (!isWholePrefSubArea(subArea) && !containsSpoiler(subArea, forbidden)) {
+    parts.push(`使用地域：${subArea}`);
+  }
+  parts.push(`答えの文字数：約${String(currentQ.correctAnswer || "").length}文字`);
+  return `ヒント：${parts.join(" ／ ")}`;
+}
+
 function getRankTitle(score, total) {
   const rate = total > 0 ? score / total : 0;
   if (rate === 1) return "全国方言マスター！";
@@ -2051,9 +2138,7 @@ function renderQuiz() {
               ? `<div class="quiz-hint-area">
                   ${
                     qState.showHint
-                      ? hasRealExample(currentQ.wordItem)
-                        ? `<p class="quiz-hint-text">例文ヒント：「${escapeHtml(currentQ.wordItem.example)}」</p>`
-                        : `<p class="quiz-hint-text">ヒント：${escapeHtml(currentQ.wordItem.prefecture)}の表現（${escapeHtml(CATEGORY_BY_ID[currentQ.wordItem.category]?.name || "方言")}）</p>`
+                      ? `<p class="quiz-hint-text">${escapeHtml(buildQuizHintText(currentQ, qState.mode))}</p>`
                       : `<button type="button" id="quiz-hint-btn" class="link-reset-btn">ヒントを見る</button>`
                   }
                 </div>`
@@ -2765,9 +2850,18 @@ function computeWordSimilarity(inputNorm, inputFuzzy, inputPhon, wordItem) {
       const ratio =
         Math.min(inputNorm.length, target.norm.length) /
         Math.max(inputNorm.length, target.norm.length);
-      const score = Math.round(80 + ratio * 14);
-      const reason =
-        inputNorm.length > target.norm.length ? "文中に含まれる方言" : "一部一致";
+      const isShortAccidentalSubstr =
+        target.norm.length <= 2 &&
+        inputNorm.length > target.norm.length &&
+        inputNorm.length < 7;
+      const score = isShortAccidentalSubstr
+        ? Math.round(52 + ratio * 22)
+        : Math.round(80 + ratio * 14);
+      const reason = isShortAccidentalSubstr
+        ? "一部の文字が共通"
+        : inputNorm.length > target.norm.length
+        ? "文中に含まれる方言"
+        : "一部一致";
       result = { score, reason };
     } else if (
       inputFuzzy.length >= 2 &&
@@ -2777,8 +2871,17 @@ function computeWordSimilarity(inputNorm, inputFuzzy, inputPhon, wordItem) {
       const ratio =
         Math.min(inputFuzzy.length, target.fuzzy.length) /
         Math.max(inputFuzzy.length, target.fuzzy.length);
-      const score = Math.round(76 + ratio * 14);
-      result = { score, reason: "発音の一部が一致" };
+      const isShortAccidentalFuzzy =
+        target.fuzzy.length <= 2 &&
+        inputFuzzy.length > target.fuzzy.length &&
+        inputFuzzy.length < 7;
+      const score = isShortAccidentalFuzzy
+        ? Math.round(48 + ratio * 20)
+        : Math.round(76 + ratio * 14);
+      const reason = isShortAccidentalFuzzy
+        ? "一部の音が共通"
+        : "発音の一部が一致";
+      result = { score, reason };
     } else {
       const maxNorm = Math.max(inputNorm.length, target.norm.length);
       const maxFuzzy = Math.max(inputFuzzy.length, target.fuzzy.length);
@@ -2892,22 +2995,43 @@ function analyzeDialectInput(rawText) {
         })
       : [];
 
-  // 4. 10個の方言区画ごとの総合スコアを集計
+  // 4. 10個の方言区画ごとの総合スコアを集計（完全一致を最重視＋同地域の重複ヒットは減衰）
   const regionScores = {};
   const regionReasons = {};
+  const regionHitCount = {};
   for (const r of DIALECT_REGIONS) {
     regionScores[r.id] = 0;
     regionReasons[r.id] = [];
+    regionHitCount[r.id] = 0;
   }
 
-  for (const sw of similarWords.slice(0, 12)) {
-    const boost = sw.score >= 90 ? 1.8 : sw.score >= 75 ? 1.25 : 0.7;
-    const pts = Math.max(5, (sw.score - 35) * boost);
-    regionScores[sw.item.regionId] += pts;
-    if (regionReasons[sw.item.regionId].length < 2) {
-      regionReasons[sw.item.regionId].push(
-        `「${sw.item.word}」(${sw.score}%)`
-      );
+  const exactRegions = new Set(
+    similarWords.filter((sw) => sw.score === 100).map((sw) => sw.item.regionId)
+  );
+  const decaySchedule = [1.0, 0.45, 0.2, 0.1];
+
+  for (const sw of similarWords.slice(0, 15)) {
+    const rid = sw.item.regionId;
+    if (exactRegions.size > 0 && !exactRegions.has(rid) && sw.score < 75) {
+      continue;
+    }
+
+    const hitIdx = regionHitCount[rid] || 0;
+    const baseDecay = decaySchedule[Math.min(hitIdx, decaySchedule.length - 1)];
+    const decay = sw.score === 100 ? Math.max(0.5, baseDecay) : baseDecay;
+
+    let basePts;
+    if (sw.score === 100) basePts = 320;
+    else if (sw.score >= 94) basePts = 210;
+    else if (sw.score >= 80) basePts = Math.max(10, (sw.score - 35) * 1.4);
+    else if (sw.score >= 70) basePts = Math.max(8, (sw.score - 35) * 1.0);
+    else basePts = Math.max(4, (sw.score - 35) * 0.55);
+
+    regionScores[rid] += basePts * decay;
+    regionHitCount[rid] = hitIdx + 1;
+
+    if (regionReasons[rid].length < 2) {
+      regionReasons[rid].push(`「${sw.item.word}」(${sw.score}%)`);
     }
   }
 
@@ -2924,7 +3048,14 @@ function analyzeDialectInput(rawText) {
     reasons: regionReasons[region.id],
   }))
     .filter((r) => r.rawScore > 0)
-    .sort((a, b) => b.rawScore - a.rawScore);
+    .sort((a, b) => {
+      if (exactRegions.size > 0) {
+        const aExact = exactRegions.has(a.region.id) ? 1 : 0;
+        const bExact = exactRegions.has(b.region.id) ? 1 : 0;
+        if (aExact !== bExact) return bExact - aExact;
+      }
+      return b.rawScore - a.rawScore;
+    });
 
   const totalRaw = rankedRegions.reduce((sum, r) => sum + r.rawScore, 0);
   const topRaw = rankedRegions[0]?.rawScore || 1;
@@ -3274,12 +3405,16 @@ function renderChecker() {
     `;
   } else {
     const top = analysis.topRegion;
+    const topRegionWordMatch = top
+      ? analysis.similarWords.find((sw) => sw.item.regionId === top.region.id) ||
+        analysis.bestWord
+      : analysis.bestWord;
     const bestPref =
-      analysis.bestWord && PREF_BY_NAME[analysis.bestWord.item.prefecture]
-        ? analysis.bestWord.item.prefecture
+      topRegionWordMatch && PREF_BY_NAME[topRegionWordMatch.item.prefecture]
+        ? topRegionWordMatch.item.prefecture
         : "";
-    const bestSubArea = analysis.bestWord
-      ? getWordSubArea(analysis.bestWord.item)
+    const bestSubArea = topRegionWordMatch
+      ? getWordSubArea(topRegionWordMatch.item)
       : "all";
 
     // 1. 総合判定カード（どこの方言か・地図で確認するボタン付き）
@@ -3292,14 +3427,14 @@ function renderChecker() {
               <h3 class="verdict-region-title">
                 「${escapeHtml(analysis.query)}」は
                 <span style="color:${top.region.activeColor}">${escapeHtml(top.region.name)}</span>
-                ${analysis.bestWord && analysis.bestWord.score >= 94 ? "の方言です" : "の特徴とよく似ています"}
+                ${topRegionWordMatch && topRegionWordMatch.score >= 94 ? "の方言です" : "の特徴とよく似ています"}
               </h3>
               <p class="verdict-reason">
                 ${
-                  analysis.bestWord && analysis.bestWord.score >= 76
-                    ? `もっとも近い方言：<strong>${escapeHtml(analysis.bestWord.item.word)}</strong>（${escapeHtml(analysis.bestWord.item.prefecture)}${
+                  topRegionWordMatch && topRegionWordMatch.score >= 76
+                    ? `もっとも近い方言：<strong>${escapeHtml(topRegionWordMatch.item.word)}</strong>（${escapeHtml(topRegionWordMatch.item.prefecture)}${
                         !isWholePrefSubArea(bestSubArea) ? `・${escapeHtml(bestSubArea)}` : ""
-                      }／意味：${escapeHtml(analysis.bestWord.item.meaning)}）`
+                      }／意味：${escapeHtml(topRegionWordMatch.item.meaning)}）`
                     : top.reasons.length > 0
                     ? `一致・類似の根拠：${escapeHtml(top.reasons.join("、"))}`
                     : "語感や文字の並びからこの地域が候補に挙がりました。"
@@ -3314,9 +3449,9 @@ function renderChecker() {
                 地図で確認する →
               </button>
               ${
-                analysis.bestWord
+                topRegionWordMatch
                   ? `<button type="button" class="btn-secondary" style="flex:0 0 auto;min-width:150px;"
-                      data-open-word-modal-btn="${escapeHtml(analysis.bestWord.item.id)}">
+                      data-open-word-modal-btn="${escapeHtml(topRegionWordMatch.item.id)}">
                       詳しい解説を開く
                     </button>`
                   : ""
