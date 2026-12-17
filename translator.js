@@ -1622,6 +1622,9 @@ function getTranslateProfile(locationKey) {
 }
 
 function resolveLocationLabel(locationKey) {
+  if (locationKey === "auto") {
+    return "自動判定";
+  }
   if (!locationKey || locationKey === "standard") {
     return "標準語（共通語）";
   }
@@ -1929,7 +1932,7 @@ function convertStandardToTarget(standardText, targetKey, intensity, changes) {
 /**
  * メイン変換関数：自分の地域の文章を、対象地域の方言に変換します。
  */
-function translateDialectText(rawText, sourceKey = "standard", targetKey = "福岡県", intensity = "natural") {
+function translateDialectText(rawText, sourceKey = "auto", targetKey = "福岡県", intensity = "natural") {
   const input = String(rawText || "").trim();
   const targetProfile = getTranslateProfile(targetKey);
   const matchedPref =
@@ -1943,6 +1946,9 @@ function translateDialectText(rawText, sourceKey = "standard", targetKey = "福�
       intermediateStandard: "",
       outputText: "",
       sourceKey,
+      effectiveSourceKey: sourceKey === "auto" ? "standard" : sourceKey,
+      effectiveSourceLabel: resolveLocationLabel(sourceKey === "auto" ? "standard" : sourceKey),
+      detectedSource: null,
       targetKey,
       sourceLabel: resolveLocationLabel(sourceKey),
       targetLabel: resolveLocationLabel(targetKey),
@@ -1952,10 +1958,23 @@ function translateDialectText(rawText, sourceKey = "standard", targetKey = "福�
     };
   }
 
+  let detectedSource = null;
+  let effectiveSourceKey = sourceKey;
+  if (sourceKey === "auto") {
+    detectedSource = autoDetectInputDialect(input);
+    effectiveSourceKey = detectedSource.detectedKey || "standard";
+  }
+
+  const effectiveSourceLabel = resolveLocationLabel(effectiveSourceKey);
+  const sourceLabel =
+    sourceKey === "auto"
+      ? `自動判定（${effectiveSourceLabel}）`
+      : resolveLocationLabel(sourceKey);
+
   const changes = [];
-  const intermediateStandard = normalizeSourceToStandard(input, sourceKey, changes);
+  const intermediateStandard = normalizeSourceToStandard(input, effectiveSourceKey, changes);
   const outputText =
-    sourceKey === targetKey
+    effectiveSourceKey === targetKey
       ? input
       : convertStandardToTarget(intermediateStandard, targetKey, intensity, changes);
 
@@ -1964,8 +1983,11 @@ function translateDialectText(rawText, sourceKey = "standard", targetKey = "福�
     intermediateStandard,
     outputText,
     sourceKey,
+    effectiveSourceKey,
+    effectiveSourceLabel,
+    detectedSource,
     targetKey,
-    sourceLabel: resolveLocationLabel(sourceKey),
+    sourceLabel,
     targetLabel: resolveLocationLabel(targetKey),
     targetRegionId: targetProfile.regionId,
     targetPrefecture: matchedPref ? matchedPref.name : targetProfile.prefecture,
@@ -2229,13 +2251,46 @@ function parseClientJsonSafely(rawText) {
   }
 }
 
+const MAX_TRANSLATE_CACHE = 60;
+const TRANSLATE_CACHE = new Map();
+
+function buildTranslateCacheKey({
+  input,
+  sourceKey,
+  targetKey,
+  targetSubArea,
+  intensity,
+  mode,
+}) {
+  return JSON.stringify([mode, sourceKey, targetKey, targetSubArea || "all", intensity, input]);
+}
+
+function getCachedTranslate(key) {
+  if (!TRANSLATE_CACHE.has(key)) return null;
+  const val = TRANSLATE_CACHE.get(key);
+  TRANSLATE_CACHE.delete(key);
+  TRANSLATE_CACHE.set(key, val);
+  return { ...val };
+}
+
+function setCachedTranslate(key, val) {
+  if (TRANSLATE_CACHE.has(key)) {
+    TRANSLATE_CACHE.delete(key);
+  }
+  TRANSLATE_CACHE.set(key, val);
+  if (TRANSLATE_CACHE.size > MAX_TRANSLATE_CACHE) {
+    const oldestKey = TRANSLATE_CACHE.keys().next().value;
+    TRANSLATE_CACHE.delete(oldestKey);
+  }
+}
+
 function collectTargetHints(targetKey, targetSubArea) {
   if (!targetKey || targetKey === "standard") return [];
   const hints = [];
   const prof = getTranslateProfile(targetKey);
   if (prof && Array.isArray(prof.sourceToStd)) {
-    for (const [d, s] of prof.sourceToStd.slice(0, 4)) {
-      hints.push(`${s} → ${d}`);
+    for (const [d, s] of prof.sourceToStd.slice(0, 3)) {
+      hints.push(`${s}→${d}`);
     }
   }
   if (typeof DEFAULT_DIALECT_WORDS !== "undefined") {
@@ -2247,8 +2302,8 @@ function collectTargetHints(targetKey, targetSubArea) {
             ...words.filter((w) => w.subArea !== targetSubArea),
           ]
         : words;
-    for (const w of prioritized.slice(0, 6)) {
-      hints.push(`${w.word}（意味：${w.meaning}）`);
+    for (const w of prioritized.slice(0, 4)) {
+      hints.push(`${w.word}(${w.meaning})`);
     }
   }
   if (
@@ -2262,39 +2317,60 @@ function collectTargetHints(targetKey, targetSubArea) {
       ? (PREFECTURE_SUBAREAS[prefObj.code] || []).find((s) => s.name === targetSubArea)
       : null;
     if (subObj) {
-      hints.push(`${subObj.name}の特徴：${subObj.note}`);
+      hints.push(`${subObj.name}: ${subObj.note}`);
     }
   }
-  return hints;
+  return hints.slice(0, 8);
 }
 
 function buildBrowserAiPrompts(action, payload) {
   const text = String(payload.text || "").trim();
   if (action === "translate") {
+    const isAutoSource =
+      Boolean(payload.sourceAuto) ||
+      String(payload.sourceLabel || "").includes("自動判定");
     const subAreaLine =
       payload.targetSubArea && payload.targetSubArea !== "all"
-        ? `特に県内地区「${payload.targetSubArea}」の口調・特徴を意識してください。`
+        ? `県内地区「${payload.targetSubArea}」の特徴を意識。`
         : "";
     const strengthLine =
       payload.intensity === "strong"
-        ? "対象地域らしさを濃いめに表現してください（意味が読める範囲で）。"
-        : "自然で会話として違和感のない範囲で変換してください。";
+        ? "語彙・語尾・音変化を濃いめに表現（意味が読める範囲）。"
+        : "会話として自然な範囲で変換。";
     const hintsLine =
       Array.isArray(payload.hints) && payload.hints.length > 0
-        ? `参考語彙ヒント：\n${payload.hints.map((h) => `- ${h}`).join("\n")}`
+        ? `語彙ヒント: ${payload.hints.slice(0, 8).join(" / ")}`
         : "";
+
+    if (isAutoSource) {
+      return {
+        systemInstruction:
+          "日本各地47都道府県・各地区の方言と標準語に精通した方言翻訳家。入力文の地域を自動判別しつつ指定地域へ自然に変換し、指定JSONのみを返すこと。",
+        userPrompt: [
+          `入力元: 自動判定（標準語またはいずれかの地域方言）`,
+          `変換先: ${payload.targetLabel || "標準語"}`,
+          subAreaLine,
+          strengthLine,
+          hintsLine,
+          `文章: ${text}`,
+          '出力JSON形式: {"outputText":"...","intermediateStandard":"...","detectedSourcePrefecture":"標準語または都道府県名","detectedSourceSubArea":"","detectedSourceRegionId":"hokkaido|tohoku|kanto|hokuriku|tokai_tosan|kansai|chugoku|shikoku|kyushu|ryukyu","detectedConfidence":"高|中|低","detectedReason":"1文の判定根拠","changes":[{"from":"...","to":"...","label":"..."}],"explanation":"1文の解説"}',
+        ]
+          .filter(Boolean)
+          .join("\n"),
+      };
+    }
 
     return {
       systemInstruction:
-        "あなたは日本各地47都道府県・各地区の方言に精通した専門家です。入力文の意味や敬語度を保ちつつ指定地域の方言に変換し、指定JSONのみを返してください。",
+        "日本各地47都道府県・各地区の方言に精通した専門家。入力文の意味や敬語度を保ち指定地域へ自然に変換し、指定JSONのみを返すこと。",
       userPrompt: [
-        `入力元想定: ${payload.sourceLabel || "不明"}`,
+        `入力元: ${payload.sourceLabel || "不明"}`,
         `変換先: ${payload.targetLabel || "標準語"}`,
         subAreaLine,
         strengthLine,
         hintsLine,
-        `変換する文章: ${text}`,
-        '出力JSON形式: {"outputText":"...","intermediateStandard":"...","changes":[{"from":"...","to":"...","label":"..."}],"explanation":"..."}',
+        `文章: ${text}`,
+        '出力JSON形式: {"outputText":"...","intermediateStandard":"...","changes":[{"from":"...","to":"...","label":"..."}],"explanation":"1文の解説"}',
       ]
         .filter(Boolean)
         .join("\n"),
@@ -2338,7 +2414,7 @@ async function checkServerAiStatus() {
   }
 }
 
-async function callGeminiDirectFromBrowser(action, payload, apiKey) {
+async function callGeminiDirectFromBrowser(action, payload, apiKey, signal = null) {
   const key = String(apiKey || "").trim();
   if (!key) throw new Error("Gemini APIキーが設定されていません。");
 
@@ -2351,15 +2427,26 @@ async function callGeminiDirectFromBrowser(action, payload, apiKey) {
       model
     )}:generateContent?key=${encodeURIComponent(key)}`;
 
-    const res = await fetch(url, {
+    const generationConfig = {
+      responseMimeType: "application/json",
+      maxOutputTokens: 450,
+    };
+    if (model.startsWith("gemini-3")) {
+      generationConfig.thinkingConfig = { thinkingLevel: "MINIMAL" };
+    }
+
+    const fetchOpts = {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         systemInstruction: { parts: [{ text: systemInstruction }] },
         contents: [{ role: "user", parts: [{ text: userPrompt }] }],
-        generationConfig: { responseMimeType: "application/json" },
+        generationConfig,
       }),
-    });
+    };
+    if (signal) fetchOpts.signal = signal;
+
+    const res = await fetch(url, fetchOpts);
 
     if (!res.ok) {
       let msg = `HTTP ${res.status}`;
@@ -2390,13 +2477,21 @@ async function callGeminiDirectFromBrowser(action, payload, apiKey) {
   throw new Error(attemptErrors.join(" / ") || lastErrorMsg);
 }
 
-async function invokeAiBackend({ action, payload, serverConfigured, browserApiKey }) {
+async function invokeAiBackend({
+  action,
+  payload,
+  serverConfigured,
+  browserApiKey,
+  signal = null,
+}) {
   if (serverConfigured) {
-    const res = await fetch("/api/dialect-ai", {
+    const fetchOpts = {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ action, ...payload }),
-    });
+    };
+    if (signal) fetchOpts.signal = signal;
+    const res = await fetch("/api/dialect-ai", fetchOpts);
     const json = await res.json().catch(() => ({}));
     if (!res.ok) {
       throw new Error(json?.error || `HTTP ${res.status}`);
@@ -2405,17 +2500,70 @@ async function invokeAiBackend({ action, payload, serverConfigured, browserApiKe
   }
 
   if (browserApiKey && String(browserApiKey).trim()) {
-    const json = await callGeminiDirectFromBrowser(action, payload, browserApiKey);
+    const json = await callGeminiDirectFromBrowser(
+      action,
+      payload,
+      browserApiKey,
+      signal
+    );
     return { data: json, engine: "ai-browser" };
   }
 
   return null;
 }
 
+function buildAiDetectedSourceInfo(d, fallbackDetected) {
+  if (!d) return fallbackDetected || null;
+  const rawPref = String(d.detectedSourcePrefecture || "").trim();
+  if (!rawPref && !d.detectedSourceRegionId) {
+    return fallbackDetected || null;
+  }
+  const isStandard =
+    rawPref === "標準語" || rawPref === "共通語" || rawPref === "standard";
+  let matchedPrefName = "";
+  if (!isStandard && typeof PREFECTURES !== "undefined" && rawPref) {
+    const found = PREFECTURES.find(
+      (p) =>
+        p.name === rawPref ||
+        p.shortName === rawPref ||
+        rawPref.includes(p.shortName)
+    );
+    if (found) matchedPrefName = found.name;
+  }
+  const detectedKey = isStandard
+    ? "standard"
+    : matchedPrefName || fallbackDetected?.detectedKey || "standard";
+  const prefObj =
+    typeof PREFECTURES !== "undefined"
+      ? PREFECTURES.find((p) => p.name === detectedKey)
+      : null;
+
+  return {
+    isStandard: detectedKey === "standard",
+    detectedKey,
+    detectedPrefecture: detectedKey === "standard" ? "標準語" : detectedKey,
+    detectedSubArea: String(d.detectedSourceSubArea || "").trim(),
+    regionId:
+      (prefObj && prefObj.regionId) ||
+      d.detectedSourceRegionId ||
+      fallbackDetected?.regionId ||
+      "kanto",
+    confidence: d.detectedConfidence || "高",
+    reason: d.detectedReason || fallbackDetected?.reason || "",
+    clues: fallbackDetected?.clues || [],
+    engine: "ai",
+  };
+}
+
 /**
  * ハイブリッド自動判定：AIが有効なら文脈から判定し、未設定・失敗時は内蔵エンジンへフォールバックします。
  */
-async function detectDialectHybrid({ text, serverConfigured, browserApiKey }) {
+async function detectDialectHybrid({
+  text,
+  serverConfigured,
+  browserApiKey,
+  signal = null,
+}) {
   const input = String(text || "").trim();
   const localResult = autoDetectInputDialect(input);
   if (!input) return localResult;
@@ -2430,6 +2578,7 @@ async function detectDialectHybrid({ text, serverConfigured, browserApiKey }) {
       payload: { text: input },
       serverConfigured,
       browserApiKey,
+      signal,
     });
     if (!aiResp || !aiResp.data) return localResult;
 
@@ -2469,6 +2618,7 @@ async function detectDialectHybrid({ text, serverConfigured, browserApiKey }) {
       modelUsed: d.modelUsed || "",
     };
   } catch (err) {
+    if (err?.name === "AbortError") throw err;
     return {
       ...localResult,
       aiNotice: `AI自動判定に失敗したため内蔵判定を使用しました（${err.message}）`,
@@ -2477,16 +2627,18 @@ async function detectDialectHybrid({ text, serverConfigured, browserApiKey }) {
 }
 
 /**
- * ハイブリッド方言変換：AIが有効ならGemini無料枠で自然に変換し、未設定・失敗時は内蔵エンジンへフォールバックします。
+ * ハイブリッド方言変換：AIが有効ならGemini無料枠で高速変換（自動判定＋変換を1回で実行）し、
+ * キャッシュ・最適化パラメータ・内蔵フォールバックで滞りなく応答します。
  */
 async function translateDialectHybrid({
   text,
-  sourceKey,
+  sourceKey = "auto",
   targetKey,
   targetSubArea = "all",
   intensity = "natural",
   serverConfigured = false,
   browserApiKey = "",
+  signal = null,
 }) {
   const input = String(text || "").trim();
   const localResult = translateDialectText(input, sourceKey, targetKey, intensity);
@@ -2494,12 +2646,30 @@ async function translateDialectHybrid({
     return { ...localResult, engine: "local", targetSubArea };
   }
 
-  if (sourceKey === targetKey && (!targetSubArea || targetSubArea === "all")) {
+  if (
+    sourceKey !== "auto" &&
+    sourceKey === targetKey &&
+    (!targetSubArea || targetSubArea === "all")
+  ) {
     return { ...localResult, engine: "local", targetSubArea };
   }
 
-  if (!serverConfigured && !String(browserApiKey || "").trim()) {
+  const hasAi = serverConfigured || Boolean(String(browserApiKey || "").trim());
+  if (!hasAi) {
     return { ...localResult, engine: "local", targetSubArea };
+  }
+
+  const cacheKey = buildTranslateCacheKey({
+    input,
+    sourceKey,
+    targetKey,
+    targetSubArea,
+    intensity,
+    mode: serverConfigured ? "srv" : "brw",
+  });
+  const cached = getCachedTranslate(cacheKey);
+  if (cached) {
+    return cached;
   }
 
   try {
@@ -2508,7 +2678,11 @@ async function translateDialectHybrid({
       action: "translate",
       payload: {
         text: input,
-        sourceLabel: resolveLocationLabel(sourceKey),
+        sourceAuto: sourceKey === "auto",
+        sourceLabel:
+          sourceKey === "auto"
+            ? "自動判定"
+            : resolveLocationLabel(sourceKey),
         targetLabel: resolveLocationLabel(targetKey),
         targetSubArea,
         intensity,
@@ -2516,6 +2690,7 @@ async function translateDialectHybrid({
       },
       serverConfigured,
       browserApiKey,
+      signal,
     });
 
     if (!aiResp || !aiResp.data || !aiResp.data.outputText) {
@@ -2523,8 +2698,27 @@ async function translateDialectHybrid({
     }
 
     const d = aiResp.data;
-    return {
+    let detectedSource = localResult.detectedSource;
+    let effectiveSourceKey = localResult.effectiveSourceKey;
+    let effectiveSourceLabel = localResult.effectiveSourceLabel;
+    let sourceLabel = localResult.sourceLabel;
+
+    if (sourceKey === "auto") {
+      detectedSource = buildAiDetectedSourceInfo(d, localResult.detectedSource);
+      if (detectedSource) {
+        effectiveSourceKey = detectedSource.detectedKey || effectiveSourceKey;
+        effectiveSourceLabel = resolveLocationLabel(effectiveSourceKey);
+        sourceLabel = `自動判定（${effectiveSourceLabel}）`;
+        detectedSource.engine = aiResp.engine;
+      }
+    }
+
+    const finalResult = {
       ...localResult,
+      sourceLabel,
+      effectiveSourceKey,
+      effectiveSourceLabel,
+      detectedSource,
       outputText: String(d.outputText).trim(),
       intermediateStandard: String(
         d.intermediateStandard || localResult.intermediateStandard || ""
@@ -2535,7 +2729,11 @@ async function translateDialectHybrid({
       engine: aiResp.engine,
       modelUsed: d.modelUsed || "",
     };
+
+    setCachedTranslate(cacheKey, finalResult);
+    return { ...finalResult };
   } catch (err) {
+    if (err?.name === "AbortError") throw err;
     return {
       ...localResult,
       targetSubArea,

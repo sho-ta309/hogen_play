@@ -1,33 +1,50 @@
 <!doctype html>
-<html lang="ja" data-theme="modern">
+<html lang="ja" data-theme="kinari">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>にほん方言変換｜47都道府県・方言翻訳・判定・地図</title>
+    <title>方言手帖｜にほん方言変換・判定・日本地図</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;800&family=Shippori+Mincho:wght@600;700;800&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="./style.css?v=20261210-2" />
+    <link rel="stylesheet" href="./style.css?v=20261217-1" />
     <!-- マスターデータ・47都道府県SVGパス・変換エンジンを読み込み、次にアプリ本体（script.js）を読み込みます -->
-    <script src="./data.js?v=20261210-2" defer></script>
-    <script src="./japan-map-paths.js?v=20261210-2" defer></script>
-    <script src="./wiktionary-data.js?v=20261210-2" defer></script>
-    <script src="./translator.js?v=20261210-2" defer></script>
-    <script src="./script.js?v=20261210-2" defer></script>
+    <script src="./data.js?v=20261217-1" defer></script>
+    <script src="./japan-map-paths.js?v=20261217-1" defer></script>
+    <script src="./wiktionary-data.js?v=20261217-1" defer></script>
+    <script src="./translator.js?v=20261217-1" defer></script>
+    <script src="./script.js?v=20261217-1" defer></script>
   </head>
   <body>
     <div class="app-shell">
-      <!-- ==================== 共通ヘッダー ==================== -->
+      <!-- ==================== 活版手帖マストヘッド ==================== -->
       <header class="app-header">
-        <div class="header-inner">
+        <div class="masthead-colophon">
+          <span class="colophon-meta">四十七都道府県・一三四地区 ことば組版</span>
+          <div
+            id="theme-switcher"
+            class="edition-switcher"
+            role="group"
+            aria-label="紙面の色調を切り替え"
+          >
+            <span class="edition-label">紙面：</span>
+            <button type="button" class="theme-btn edition-btn is-active" data-theme-choice="kinari">生成り</button>
+            <button type="button" class="theme-btn edition-btn" data-theme-choice="aizuri">藍摺</button>
+            <button type="button" class="theme-btn edition-btn" data-theme-choice="coffee">珈琲</button>
+            <button type="button" class="theme-btn edition-btn" data-theme-choice="sumi">墨夜</button>
+          </div>
+        </div>
+
+        <div class="masthead-main">
           <button type="button" id="brand-btn" class="brand-button">
-            <span class="brand-seal" aria-hidden="true">訳</span>
+            <span class="brand-seal" aria-hidden="true">言</span>
             <span class="brand-text-group">
-              <span class="brand-title">にほん方言変換</span>
-              <span class="brand-subtitle">47都道府県・134地区の方言スタジオ</span>
+              <span class="brand-title">方言手帖</span>
+              <span class="brand-rule" aria-hidden="true"></span>
+              <span class="brand-subtitle">にほん方言変換</span>
             </span>
           </button>
 
@@ -35,58 +52,33 @@
             <button type="button" class="nav-tab is-primary-tab is-active" data-tab="translate">
               <span>方言変換</span>
             </button>
-            <span class="nav-divider" aria-hidden="true"></span>
             <button type="button" class="nav-tab" data-tab="checker">
               <span>方言判定</span>
             </button>
             <button type="button" class="nav-tab" data-tab="map">
-              <span>方言マップ</span>
+              <span>日本地図</span>
             </button>
             <button type="button" class="nav-tab" data-tab="dictionary">
-              <span>方言図鑑</span>
+              <span>言葉図鑑</span>
               <span id="header-checked-badge" class="nav-badge">0/730</span>
             </button>
             <button type="button" class="nav-tab" data-tab="quiz">
-              <span>クイズ</span>
+              <span>四択問答</span>
             </button>
             <button type="button" class="nav-tab" data-tab="manage">
-              <span>データ</span>
+              <span>語彙追加</span>
             </button>
           </nav>
-
-          <div
-            id="theme-switcher"
-            class="theme-switcher"
-            role="group"
-            aria-label="デザインの雰囲気を切り替え"
-          >
-            <button type="button" class="theme-btn is-active" data-theme-choice="modern">
-              <span class="theme-swatch" style="background-color:#0f5c6e;" aria-hidden="true"></span>
-              <span>モダン</span>
-            </button>
-            <button type="button" class="theme-btn" data-theme-choice="washi">
-              <span class="theme-swatch" style="background-color:#1f4060;" aria-hidden="true"></span>
-              <span>和紙</span>
-            </button>
-            <button type="button" class="theme-btn" data-theme-choice="kissaten">
-              <span class="theme-swatch" style="background-color:#8c3424;" aria-hidden="true"></span>
-              <span>喫茶</span>
-            </button>
-            <button type="button" class="theme-btn" data-theme-choice="midnight">
-              <span class="theme-swatch" style="background-color:#151c27;" aria-hidden="true"></span>
-              <span>ダーク</span>
-            </button>
-          </div>
         </div>
       </header>
 
       <main class="main-container">
-        <!-- ==================== メイン画面：方言変換 ==================== -->
+        <!-- ==================== 主画面：方言変換 ==================== -->
         <section id="tab-translate" class="page-section translate-page-wrap" aria-label="方言変換画面">
           <div id="translate-container"></div>
         </section>
 
-        <!-- ==================== サブ画面1：方言判定・類似検索 ==================== -->
+        <!-- ==================== 副画面1：方言判定・類似検索 ==================== -->
         <section
           id="tab-checker"
           class="page-section checker-page-wrap"
@@ -103,27 +95,27 @@
           <div id="checker-container"></div>
         </section>
 
-        <!-- ==================== サブ画面2：方言マップ ==================== -->
+        <!-- ==================== 副画面2：日本地図（方言マップ） ==================== -->
         <section id="tab-map" class="page-section" aria-label="方言マップ画面" hidden>
           <div class="page-topbar">
             <button type="button" class="back-home-btn" data-go-home>
               ← 方言変換へ戻る
             </button>
-            <span class="page-topbar-title">方言マップ</span>
+            <span class="page-topbar-title">日本地図</span>
           </div>
 
           <div id="map-workspace" class="map-workspace">
             <div class="card map-card">
               <div class="map-card-header">
                 <div class="map-header-title-row">
-                  <h2 class="section-title">日本の方言区画マップ</h2>
+                  <h2 class="section-title">日本の方言区画図</h2>
                   <details class="ui-disclosure is-inline map-help-disclosure">
                     <summary class="ui-disclosure-summary">
                       <span class="disclosure-when-closed">使い方</span>
                       <span class="disclosure-when-open">閉じる</span>
                     </summary>
                     <div class="ui-disclosure-body">
-                      全国地図から地方をクリックして拡大し、続けて都道府県を選ぶと「〇〇地区」ごとの方言や特徴を確認できます。
+                      地方をクリックして拡大し、続けて都道府県を選ぶと「〇〇地区」ごとの方言や特徴を確認できます。
                     </div>
                   </details>
                 </div>
@@ -152,15 +144,15 @@
                 hidden
               ></div>
 
-              <!-- 2段階ズーム操作バー（戻る・現在地・前後の地方/県へ移動） -->
+              <!-- 2段階ズーム操作バー -->
               <div id="map-zoom-nav" class="map-zoom-nav" hidden></div>
 
               <!-- ホバー案内バー -->
               <div id="map-status-bar" class="map-status-bar">
-                気になる地方をクリックすると拡大します
+                地方をクリックすると拡大します
               </div>
 
-              <!-- SVG日本地図（ズーム中の左右矢印ナビ付き） -->
+              <!-- SVG日本地図 -->
               <div class="svg-map-wrapper">
                 <button
                   type="button"
@@ -190,12 +182,12 @@
 
               <!-- 10区画の凡例 -->
               <div class="legend-area">
-                <div class="legend-title">方言区画（10分類）から選ぶ</div>
+                <div class="legend-title">方言区画（十分類）から選ぶ</div>
                 <div id="legend-grid" class="legend-grid"></div>
               </div>
             </div>
 
-            <!-- 右側：詳細パネル（地方・都道府県・〇〇地区の絞り込み付き） -->
+            <!-- 右側：詳細パネル -->
             <aside
               id="region-detail"
               class="card detail-card"
@@ -204,7 +196,7 @@
           </div>
         </section>
 
-        <!-- ==================== サブ画面3：方言図鑑 ==================== -->
+        <!-- ==================== 副画面3：言葉図鑑（方言図鑑） ==================== -->
         <section
           id="tab-dictionary"
           class="page-section dictionary-page"
@@ -215,7 +207,7 @@
             <button type="button" class="back-home-btn" data-go-home>
               ← 方言変換へ戻る
             </button>
-            <span class="page-topbar-title">方言図鑑</span>
+            <span class="page-topbar-title">言葉図鑑</span>
           </div>
 
           <div class="card dictionary-hero">
@@ -328,7 +320,7 @@
           <div id="dict-pagination" class="pagination-bar"></div>
         </section>
 
-        <!-- ==================== サブ画面4：4択クイズ ==================== -->
+        <!-- ==================== 副画面4：四択問答（4択クイズ） ==================== -->
         <section
           id="tab-quiz"
           class="page-section quiz-page-wrap"
@@ -339,7 +331,7 @@
             <button type="button" class="back-home-btn" data-go-home>
               ← 方言変換へ戻る
             </button>
-            <span class="page-topbar-title">4択クイズ</span>
+            <span class="page-topbar-title">四択問答</span>
           </div>
 
           <div class="quiz-page">
@@ -347,7 +339,7 @@
           </div>
         </section>
 
-        <!-- ==================== サブ画面5：データ追加・外部連携 ==================== -->
+        <!-- ==================== 副画面5：語彙追加・外部連携 ==================== -->
         <section
           id="tab-manage"
           class="page-section manage-page-wrap"
@@ -358,17 +350,17 @@
             <button type="button" class="back-home-btn" data-go-home>
               ← 方言変換へ戻る
             </button>
-            <span class="page-topbar-title">データ追加・連携</span>
+            <span class="page-topbar-title">語彙追加・外部連携</span>
           </div>
 
           <div id="manage-container"></div>
         </section>
       </main>
 
-      <!-- ==================== フッター（出典・ライセンス表記） ==================== -->
+      <!-- ==================== 奥付（出典・ライセンス表記） ==================== -->
       <footer class="app-footer">
         <div class="footer-inner">
-          <span>にほん方言変換｜47都道府県・県内地区別 方言スタジオ</span>
+          <span>方言手帖｜全国四十七都道府県・県内地区別 ことば変換・図鑑</span>
           <span>
             語彙の一部：
             <a href="https://ja.wiktionary.org/" target="_blank" rel="noopener noreferrer">Wiktionary 日本語版</a>

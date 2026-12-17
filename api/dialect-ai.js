@@ -63,46 +63,69 @@ function buildPrompts(action, payload) {
   const targetLabel = String(payload.targetLabel || "標準語（共通語）").trim();
   const targetSubArea = String(payload.targetSubArea || "").trim();
   const intensity = payload.intensity === "strong" ? "strong" : "natural";
-  const hints = Array.isArray(payload.hints) ? payload.hints.slice(0, 14) : [];
+  const hints = Array.isArray(payload.hints) ? payload.hints.slice(0, 8) : [];
 
   if (action === "translate") {
+    const isAutoSource =
+      Boolean(payload.sourceAuto) || sourceLabel.includes("自動判定");
     const strengthNote =
       intensity === "strong"
-        ? "対象地域らしさをしっかり出し、地域の語彙・語尾・音変化を濃いめに表現してください（意味が全く読めなくならない範囲で）。"
-        : "自然で会話として違和感のない範囲で、対象地域の語彙・活用・語尾へ変換してください。";
+        ? "語彙・語尾・音変化を濃いめに表現（意味が読める範囲）。"
+        : "会話として自然な範囲で対象地域の語彙・語尾へ変換。";
 
     const subAreaLine =
       targetSubArea && targetSubArea !== "all"
-        ? `特に県内地区「${targetSubArea}」の口調・特徴を意識してください。`
+        ? `県内地区「${targetSubArea}」の特徴を意識。`
         : "";
 
     const hintsLine =
-      hints.length > 0
-        ? `参考語彙ヒント：\n${hints.map((h) => `- ${h}`).join("\n")}`
-        : "";
+      hints.length > 0 ? `語彙ヒント: ${hints.join(" / ")}` : "";
+
+    if (isAutoSource) {
+      return {
+        systemInstruction:
+          "日本各地の方言（47都道府県・県内地区・琉球諸語）と標準語に精通した方言翻訳家。入力文の地域を自動判別しつつ指定地域へ自然に変換し、指定JSONのみを返すこと。",
+        userPrompt: [
+          `入力元: 自動判定（標準語またはいずれかの地域方言）`,
+          `変換先: ${targetLabel}`,
+          subAreaLine,
+          strengthNote,
+          hintsLine,
+          `文章: ${text}`,
+          "JSONのみ出力:",
+          "{",
+          '  "outputText": "変換後の自然な文章",',
+          '  "intermediateStandard": "標準語での意味",',
+          '  "detectedSourcePrefecture": "標準語 または 都道府県名",',
+          '  "detectedSourceSubArea": "特定できる場合のみ地区名、なければ空文字",',
+          '  "detectedSourceRegionId": "hokkaido|tohoku|kanto|hokuriku|tokai_tosan|kansai|chugoku|shikoku|kyushu|ryukyu",',
+          '  "detectedConfidence": "高|中|低",',
+          '  "detectedReason": "判定根拠（1文）",',
+          '  "changes": [{"from":"元の表現","to":"変換後","label":"説明"}],',
+          '  "explanation": "1文の短い解説"',
+          "}",
+        ]
+          .filter(Boolean)
+          .join("\n"),
+      };
+    }
 
     return {
-      systemInstruction: [
-        "あなたは日本各地の方言（47都道府県・県内各地区・琉球諸語）に精通した日本語方言学者兼翻訳家です。",
-        "入力文の元の意味・敬語度合い・感嘆・句読点を保ったまま、指定された地域（または標準語）の自然な口語文に変換してください。",
-        "余計な前置きや注釈は出力文に入れず、必ず指定されたJSON形式のみを返してください。",
-      ].join("\n"),
+      systemInstruction:
+        "日本各地の方言（47都道府県・県内地区・琉球諸語）に精通した方言翻訳家。意味・敬語度・句読点を保ち指定地域へ自然に変換し、指定JSONのみを返すこと。",
       userPrompt: [
-        `入力元の地域想定: ${sourceLabel}`,
-        `変換先の地域: ${targetLabel}`,
+        `入力元: ${sourceLabel}`,
+        `変換先: ${targetLabel}`,
         subAreaLine,
         strengthNote,
         hintsLine,
-        `変換する文章: ${text}`,
-        "",
-        "次のJSONオブジェクトのみを返してください:",
+        `文章: ${text}`,
+        "JSONのみ出力:",
         "{",
-        '  "outputText": "変換後の自然な文章（日本語）",',
-        '  "intermediateStandard": "入力文の意味を標準語で表した文章",',
-        '  "changes": [',
-        '    { "from": "元の表現", "to": "変換後の表現", "label": "言い換え・語尾などの簡単な説明" }',
-        "  ],",
-        '  "explanation": "変換のポイントや対象地域らしさの短い解説（1〜2文）"',
+        '  "outputText": "変換後の自然な文章",',
+        '  "intermediateStandard": "標準語での意味",',
+        '  "changes": [{"from":"元の表現","to":"変換後","label":"説明"}],',
+        '  "explanation": "1文の短い解説"',
         "}",
       ]
         .filter(Boolean)
@@ -186,15 +209,21 @@ async function callGeminiWithFallback(apiKey, systemInstruction, userPrompt) {
       model
     )}:generateContent?key=${encodeURIComponent(apiKey)}`;
 
+    const generationConfig = {
+      responseMimeType: "application/json",
+      maxOutputTokens: 450,
+    };
+    if (model.startsWith("gemini-3")) {
+      generationConfig.thinkingConfig = { thinkingLevel: "MINIMAL" };
+    }
+
     const response = await fetch(endpoint, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         systemInstruction: { parts: [{ text: systemInstruction }] },
         contents: [{ role: "user", parts: [{ text: userPrompt }] }],
-        generationConfig: {
-          responseMimeType: "application/json",
-        },
+        generationConfig,
       }),
     });
 
