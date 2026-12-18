@@ -168,6 +168,7 @@ const state = {
   detailScopeMode: "pref",    // "pref" | "region"
   detailVisibleLimit: 15,     // 1度に表示する方言数（「もっと見る」で拡張）
   hoveredPrefCode: null,
+  hoveredSubArea: null,
   macroFilter: "all",
   showBoundary: true,
 
@@ -405,7 +406,7 @@ const HOME_ATLAS_CALLOUTS = [
     place: "沖縄・本島",
     regionId: "ryukyu",
     prefecture: "沖縄県",
-    subArea: "沖縄本島地区",
+    subArea: "首里・那覇（本島南部）地区",
     posStyle: "top:24%;left:4%;",
   },
   {
@@ -486,7 +487,13 @@ function buildHomeAtlasSvgMarkup() {
 function renderHeader() {
   const allWords = getAllWords();
   const badge = document.getElementById("header-checked-badge");
-  badge.textContent = `${state.checkedWordIds.length}/${allWords.length}`;
+  if (badge) {
+    badge.textContent = `${state.checkedWordIds.length}/${allWords.length}`;
+  }
+  const colophon = document.getElementById("colophon-meta-text");
+  if (colophon) {
+    colophon.textContent = `47都道府県・${getTotalSubAreaCount()}地区 ことば組版`;
+  }
 
   document.querySelectorAll(".nav-tab").forEach((btn) => {
     btn.classList.toggle("is-active", btn.dataset.tab === state.activeTab);
@@ -632,7 +639,7 @@ function renderHome() {
   container.innerHTML = `
     <div class="home-index-shell">
       <header class="card home-intro">
-        <div class="home-intro-kicker">四十七都道府県・一三四地区 ことば目録</div>
+        <div class="home-intro-kicker">47都道府県・${totalSubAreas}地区 ことば目録</div>
         <h1 class="home-intro-title">方言手帖</h1>
         <p class="home-intro-sub">使う機能を選んで開始してください</p>
         <div class="home-intro-meta">
@@ -672,6 +679,7 @@ function zoomToNational() {
   state.selectedPrefecture = null;
   state.selectedSubArea = "all";
   state.hoveredPrefCode = null;
+  state.hoveredSubArea = null;
   mapHoverLockedUntilMove = false;
   mapHoverLockPos = null;
   renderMap();
@@ -684,6 +692,7 @@ function zoomToRegion(regionId, openPanel = true) {
   state.detailVisibleLimit = 15;
   state.isMapPanelOpen = openPanel;
   state.hoveredPrefCode = null;
+  state.hoveredSubArea = null;
   mapHoverLockedUntilMove = true;
   mapHoverLockPos = null;
 
@@ -714,6 +723,7 @@ function zoomToPrefecture(prefName, subArea = "all") {
   state.detailVisibleLimit = 15;
   state.isMapPanelOpen = true;
   state.hoveredPrefCode = null;
+  state.hoveredSubArea = null;
   mapHoverLockedUntilMove = true;
   mapHoverLockPos = null;
 
@@ -874,6 +884,12 @@ function animateMapViewBox(svg, targetVb) {
 function updateMapStatusBar() {
   const bar = document.getElementById("map-status-bar");
   if (!bar) return;
+
+  if (state.mapZoomLevel === "prefecture" && state.hoveredSubArea) {
+    bar.innerHTML = `<strong>${escapeHtml(state.hoveredSubArea)}</strong> ― クリックでこの地区の方言を表示`;
+    return;
+  }
+
   const hoveredPref = PREFECTURES.find((p) => p.code === state.hoveredPrefCode);
   if (hoveredPref) {
     const region = REGION_BY_ID[hoveredPref.regionId];
@@ -897,9 +913,10 @@ function updateMapStatusBar() {
   } else if (state.mapZoomLevel === "region") {
     const reg = REGION_BY_ID[state.selectedRegionId];
     bar.innerHTML = `<strong>${escapeHtml(reg.name)}</strong>（地方全体を表示中）― 県をクリックでさらに絞り込み`;
+  } else if (state.selectedSubArea && state.selectedSubArea !== "all") {
+    bar.innerHTML = `<strong>${escapeHtml(state.selectedPrefecture)}・${escapeHtml(state.selectedSubArea)}</strong> を表示中 ― 地図の地区バッジをクリックで切替`;
   } else {
-    const reg = REGION_BY_ID[state.selectedRegionId];
-    bar.innerHTML = `<strong>${escapeHtml(state.selectedPrefecture)}</strong>（${escapeHtml(reg.shortName)}）`;
+    bar.innerHTML = `<strong>${escapeHtml(state.selectedPrefecture)}</strong> ― 地図上の地区バッジをクリックして絞り込み`;
   }
 }
 
@@ -922,24 +939,37 @@ function renderMapZoomNav() {
   const region = REGION_BY_ID[state.selectedRegionId] || DIALECT_REGIONS[0];
   const singlePref = isSinglePrefRegion(region.id);
   const isPrefZoom = state.mapZoomLevel === "prefecture";
+  const hasSubFilter = isPrefZoom && state.selectedSubArea && state.selectedSubArea !== "all";
 
-  const backButtonsHtml =
-    isPrefZoom && !singlePref
-      ? `
-        <button type="button" class="zoom-nav-btn is-back" data-map-back="region">
-          ← ${escapeHtml(region.shortName)}へ戻る
-        </button>
-        <button type="button" class="zoom-nav-btn" data-map-back="national">
-          全国へ
-        </button>
-      `
-      : `
-        <button type="button" class="zoom-nav-btn is-back" data-map-back="national">
-          ← 全国へ戻る
-        </button>
-      `;
+  const backParts = [];
+  if (hasSubFilter) {
+    backParts.push(`
+      <button type="button" class="zoom-nav-btn is-back" data-map-back="pref-all">
+        ← ${escapeHtml(state.selectedPrefecture)}全体へ
+      </button>
+    `);
+  }
+  if (isPrefZoom && !singlePref) {
+    backParts.push(`
+      <button type="button" class="zoom-nav-btn ${hasSubFilter ? "" : "is-back"}" data-map-back="region">
+        ← ${escapeHtml(region.shortName)}へ戻る
+      </button>
+      <button type="button" class="zoom-nav-btn" data-map-back="national">
+        全国へ
+      </button>
+    `);
+  } else {
+    backParts.push(`
+      <button type="button" class="zoom-nav-btn ${hasSubFilter ? "" : "is-back"}" data-map-back="national">
+        ← 全国へ戻る
+      </button>
+    `);
+  }
+  const backButtonsHtml = backParts.join("");
 
-  const breadcrumbHtml = isPrefZoom
+  const breadcrumbHtml = hasSubFilter
+    ? `日本全国 <span class="crumb-sep">›</span> ${escapeHtml(region.shortName)} <span class="crumb-sep">›</span> ${escapeHtml(state.selectedPrefecture)} <span class="crumb-sep">›</span> <strong>${escapeHtml(state.selectedSubArea)}</strong>`
+    : isPrefZoom
     ? `日本全国 <span class="crumb-sep">›</span> ${escapeHtml(region.shortName)} <span class="crumb-sep">›</span> <strong>${escapeHtml(state.selectedPrefecture)}</strong>`
     : `日本全国 <span class="crumb-sep">›</span> <strong>${escapeHtml(region.name)}</strong>`;
 
@@ -1171,7 +1201,7 @@ function renderMap() {
       `;
     }
 
-    // ラベル描画（全国時は10区画名、拡大時はアクティブ地方の都道府県名）
+    // ラベル描画（全国時は10区画名、拡大時はアクティブ地方の都道府県名・県ズーム時は県内地区バッジ）
     if (isNational) {
       const regionLabelsHtml = DIALECT_REGIONS.map((reg) => {
         const pos = JAPAN_MAP_SVG.regionLabelPos[reg.id];
@@ -1184,6 +1214,122 @@ function renderMap() {
         `;
       }).join("");
       svgContent += `<g class="map-labels-layer">${regionLabelsHtml}</g>`;
+    } else if (state.mapZoomLevel === "prefecture" && state.selectedPrefecture) {
+      const labelFontSize = Math.max(4.4, Math.min(11, targetW / 44));
+      const siblingPrefsHtml = PREFECTURES.filter(
+        (p) =>
+          p.regionId === state.selectedRegionId &&
+          p.name !== state.selectedPrefecture
+      )
+        .map((pref) => {
+          const geom = JAPAN_MAP_SVG.prefectures[pref.code];
+          if (!geom) return "";
+          return `
+            <text x="${geom.cx}" y="${geom.cy}" text-anchor="middle" dominant-baseline="central"
+              class="pref-map-label" style="opacity:0.7"
+              font-size="${(labelFontSize * 0.88).toFixed(1)}">${escapeHtml(pref.shortName)}</text>
+          `;
+        })
+        .join("");
+
+      const selectedPrefObj = PREF_BY_NAME[state.selectedPrefecture];
+      const selectedGeom = selectedPrefObj
+        ? JAPAN_MAP_SVG.prefectures[selectedPrefObj.code]
+        : null;
+      const subAreas = getPrefectureSubAreas(state.selectedPrefecture);
+      const prefWords = getAllWords().filter((w) =>
+        w.prefecture.includes(state.selectedPrefecture)
+      );
+
+      let subPinsHtml = "";
+      if (selectedGeom && subAreas.length > 0) {
+        const pinFontSize = Math.max(3.6, Math.min(9.5, targetW / 44));
+        const pinH = pinFontSize * 1.95;
+        const padX = Math.max(1.8, 3.2 * strokeScale);
+        const padY = Math.max(1.5, 2.4 * strokeScale);
+        const vbX = targetVb[0];
+        const vbY = targetVb[1];
+        const vbW = targetVb[2];
+        const vbH = targetVb[3];
+
+        const pins = subAreas.map((sub, idx) => {
+          const label = sub.shortName || sub.name.replace(/地区$/, "");
+          const pinW = Math.max(
+            pinFontSize * 3.2,
+            (label.length + 1.2) * pinFontSize * 1.05
+          );
+          return {
+            sub,
+            label,
+            idx,
+            w: pinW,
+            h: pinH,
+            x: selectedGeom.bbox.x + selectedGeom.bbox.w * (sub.rx ?? 0.5),
+            y: selectedGeom.bbox.y + selectedGeom.bbox.h * (sub.ry ?? 0.5),
+            cnt: prefWords.filter((w) => getWordSubArea(w) === sub.name).length,
+          };
+        });
+
+        // 狭い県でもラベル同士が重ならないようペア反発で調整
+        const clampPin = (p) => {
+          p.x = Math.max(
+            vbX + p.w / 2 + 3,
+            Math.min(vbX + vbW - p.w / 2 - 3, p.x)
+          );
+          p.y = Math.max(
+            vbY + p.h / 2 + 3,
+            Math.min(vbY + vbH - p.h / 2 - 3, p.y)
+          );
+        };
+        for (let iter = 0; iter < 16; iter++) {
+          let moved = false;
+          for (let i = 0; i < pins.length; i++) {
+            for (let j = i + 1; j < pins.length; j++) {
+              const a = pins[i];
+              const b = pins[j];
+              const reqX = (a.w + b.w) / 2 + padX;
+              const reqY = (a.h + b.h) / 2 + padY;
+              let dx = b.x - a.x;
+              let dy = b.y - a.y;
+              if (Math.abs(dx) < reqX && Math.abs(dy) < reqY) {
+                moved = true;
+                if (Math.abs(dx) < 0.1 && Math.abs(dy) < 0.1) {
+                  dy = (j - i) * 0.5;
+                }
+                const penX = reqX - Math.abs(dx);
+                const penY = reqY - Math.abs(dy);
+                if (penY <= penX) {
+                  const sgn = dy >= 0 ? 1 : -1;
+                  a.y -= sgn * (penY / 2 + 0.3);
+                  b.y += sgn * (penY / 2 + 0.3);
+                } else {
+                  const sgn = dx >= 0 ? 1 : -1;
+                  a.x -= sgn * (penX / 2 + 0.3);
+                  b.x += sgn * (penX / 2 + 0.3);
+                }
+              }
+            }
+          }
+          pins.forEach(clampPin);
+          if (!moved) break;
+        }
+
+        subPinsHtml = pins
+          .map((p) => {
+            const isActive = state.selectedSubArea === p.sub.name;
+            const rxAttr = (p.h * 0.25).toFixed(2);
+            const sw = Math.max(0.45, 0.95 * strokeScale).toFixed(2);
+            return `
+              <g class="subarea-map-pin ${isActive ? "is-active" : ""}" data-map-subarea="${escapeHtml(p.sub.name)}" data-x="${p.x.toFixed(1)}" data-y="${p.y.toFixed(1)}" data-w="${p.w.toFixed(1)}" data-h="${p.h.toFixed(1)}" role="button" tabindex="0" aria-label="${escapeHtml(p.sub.name)}（${p.cnt}語）">
+                <rect class="subarea-pin-bg" x="${(p.x - p.w / 2).toFixed(1)}" y="${(p.y - p.h / 2).toFixed(1)}" width="${p.w.toFixed(1)}" height="${p.h.toFixed(1)}" rx="${rxAttr}" stroke-width="${sw}" />
+                <text class="subarea-pin-text" x="${p.x.toFixed(1)}" y="${p.y.toFixed(1)}" text-anchor="middle" dominant-baseline="central" font-size="${pinFontSize.toFixed(1)}">${escapeHtml(p.label)}</text>
+              </g>
+            `;
+          })
+          .join("");
+      }
+
+      svgContent += `<g class="map-labels-layer">${siblingPrefsHtml}${subPinsHtml}</g>`;
     } else {
       const labelFontSize = Math.max(4.6, Math.min(11.5, targetW / 44));
       const prefLabelsHtml = PREFECTURES.filter(
@@ -5877,7 +6023,13 @@ function setupEvents() {
     zoomNav.addEventListener("click", (e) => {
       const backBtn = e.target.closest("[data-map-back]");
       if (backBtn) {
-        if (backBtn.dataset.mapBack === "region") {
+        if (backBtn.dataset.mapBack === "pref-all") {
+          state.selectedSubArea = "all";
+          state.detailScopeMode = "pref";
+          state.detailVisibleLimit = 15;
+          renderMap();
+          renderRegionDetail();
+        } else if (backBtn.dataset.mapBack === "region") {
           zoomToRegion(state.selectedRegionId, true);
         } else {
           zoomToNational();
@@ -5905,7 +6057,7 @@ function setupEvents() {
     nextArrowBtn.addEventListener("click", () => stepPrefecture(1));
   }
 
-  // マップ画面：SVG都道府県シルエット（地方クローズアップ → 県クローズアップの2段階）
+  // マップ画面：SVG都道府県シルエット（地方クローズアップ → 県クローズアップ → 県内地区）
   const handleMapPrefActivate = (code) => {
     const pref = PREF_BY_CODE[code];
     if (!pref) return;
@@ -5919,8 +6071,25 @@ function setupEvents() {
     }
   };
 
+  const handleMapSubAreaActivate = (subAreaName) => {
+    if (!subAreaName) return;
+    state.selectedSubArea =
+      state.selectedSubArea === subAreaName ? "all" : subAreaName;
+    state.detailScopeMode = "pref";
+    state.detailSubTab = "words";
+    state.detailVisibleLimit = 15;
+    state.isMapPanelOpen = true;
+    renderMap();
+    renderRegionDetail();
+  };
+
   const svgMap = document.getElementById("japan-map");
   svgMap.addEventListener("click", (e) => {
+    const subPin = e.target.closest(".subarea-map-pin");
+    if (subPin) {
+      handleMapSubAreaActivate(subPin.dataset.mapSubarea);
+      return;
+    }
     const group = e.target.closest(".pref-shape-group");
     if (!group) return;
     handleMapPrefActivate(group.dataset.code);
@@ -5940,9 +6109,12 @@ function setupEvents() {
       mapHoverLockedUntilMove = false;
       mapHoverLockPos = null;
     }
-    const group = e.target.closest(".pref-shape-group");
+    const subPin = e.target.closest(".subarea-map-pin");
+    const nextSub = subPin ? subPin.dataset.mapSubarea : null;
+    const group = subPin ? null : e.target.closest(".pref-shape-group");
     const nextCode = group ? group.dataset.code : null;
-    if (nextCode !== state.hoveredPrefCode) {
+    if (nextSub !== state.hoveredSubArea || nextCode !== state.hoveredPrefCode) {
+      state.hoveredSubArea = nextSub;
       state.hoveredPrefCode = nextCode;
       applyMapHoverClasses();
       updateMapStatusBar();
@@ -5951,9 +6123,12 @@ function setupEvents() {
 
   svgMap.addEventListener("mouseover", (e) => {
     if (mapHoverLockedUntilMove) return;
-    const group = e.target.closest(".pref-shape-group");
+    const subPin = e.target.closest(".subarea-map-pin");
+    const nextSub = subPin ? subPin.dataset.mapSubarea : null;
+    const group = subPin ? null : e.target.closest(".pref-shape-group");
     const nextCode = group ? group.dataset.code : null;
-    if (nextCode !== state.hoveredPrefCode) {
+    if (nextSub !== state.hoveredSubArea || nextCode !== state.hoveredPrefCode) {
+      state.hoveredSubArea = nextSub;
       state.hoveredPrefCode = nextCode;
       applyMapHoverClasses();
       updateMapStatusBar();
@@ -5963,8 +6138,9 @@ function setupEvents() {
   svgMap.addEventListener("mouseleave", () => {
     mapHoverLockedUntilMove = false;
     mapHoverLockPos = null;
-    if (state.hoveredPrefCode !== null) {
+    if (state.hoveredPrefCode !== null || state.hoveredSubArea !== null) {
       state.hoveredPrefCode = null;
+      state.hoveredSubArea = null;
       applyMapHoverClasses();
       updateMapStatusBar();
     }
@@ -5972,6 +6148,12 @@ function setupEvents() {
 
   svgMap.addEventListener("keydown", (e) => {
     if (e.key !== "Enter" && e.key !== " ") return;
+    const subPin = e.target.closest(".subarea-map-pin");
+    if (subPin) {
+      e.preventDefault();
+      handleMapSubAreaActivate(subPin.dataset.mapSubarea);
+      return;
+    }
     const group = e.target.closest(".pref-shape-group");
     if (!group) return;
     e.preventDefault();
@@ -6040,6 +6222,7 @@ function setupEvents() {
     if (subAreaBtn) {
       state.selectedSubArea = subAreaBtn.dataset.subareaName;
       state.detailVisibleLimit = 15;
+      renderMap();
       renderRegionDetail();
       return;
     }
@@ -6050,6 +6233,7 @@ function setupEvents() {
       state.detailScopeMode = "pref";
       state.selectedSubArea = jumpSubAreaBtn.dataset.jumpSubarea;
       state.detailVisibleLimit = 15;
+      renderMap();
       renderRegionDetail();
       return;
     }

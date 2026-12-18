@@ -24,7 +24,7 @@ const WIKTIONARY_DIALECT_WORDS = [
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
     "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%96%E3%81%84%E3%81%94%E3%82%82%E3%82%93",
-    "subArea": "県内全域・その他"
+    "subArea": "下越・新潟地区"
   },
   {
     "id": "wk-0002",
@@ -54,7 +54,7 @@ const WIKTIONARY_DIALECT_WORDS = [
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
     "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%8B%E3%81%A6%E3%82%8B",
-    "subArea": "県内全域・その他"
+    "subArea": "中毛（前橋・伊勢崎）地区"
   },
   {
     "id": "wk-0004",
@@ -84,7 +84,7 @@ const WIKTIONARY_DIALECT_WORDS = [
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
     "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%84%E3%81%BC",
-    "subArea": "県内全域・その他"
+    "subArea": "県央・湘南（相模原・藤沢）地区"
   },
   {
     "id": "wk-0006",
@@ -99,7 +99,7 @@ const WIKTIONARY_DIALECT_WORDS = [
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
     "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%82%E3%81%8A%E3%81%8D",
-    "subArea": "県内全域・その他"
+    "subArea": "村山（山形・天童）地区"
   },
   {
     "id": "wk-0007",
@@ -144,7 +144,7 @@ const WIKTIONARY_DIALECT_WORDS = [
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
     "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%82%E3%82%93%E3%81%93",
-    "subArea": "伊豆・東部地区"
+    "subArea": "伊豆半島地区"
   },
   {
     "id": "wk-0010",
@@ -219,7 +219,7 @@ const WIKTIONARY_DIALECT_WORDS = [
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
     "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%B2%E3%81%99%E3%81%B0%E3%82%8B",
-    "subArea": "県内全域・その他"
+    "subArea": "県央（水戸・笠間）地区"
   },
   {
     "id": "wk-0015",
@@ -234,7 +234,7 @@ const WIKTIONARY_DIALECT_WORDS = [
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
     "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%A1%E3%82%83",
-    "subArea": "県内全域・その他"
+    "subArea": "下越・新潟地区"
   },
   {
     "id": "wk-0016",
@@ -264,7 +264,7 @@ const WIKTIONARY_DIALECT_WORDS = [
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
     "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%98%E3%82%85%E3%82%8B%E3%81%9F%E3%82%93%E3%81%BC",
-    "subArea": "県内全域・その他"
+    "subArea": "中予（松山）地区"
   },
   {
     "id": "wk-0018",
@@ -294,7 +294,7 @@ const WIKTIONARY_DIALECT_WORDS = [
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
     "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%9B%E3%82%93%E3%81%B2%E3%81%8D",
-    "subArea": "県内全域・その他"
+    "subArea": "国中（甲府盆地）地区"
   },
   {
     "id": "wk-0020",
@@ -399,7 +399,7 @@ const WIKTIONARY_DIALECT_WORDS = [
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
     "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E7%90%89%E7%90%83%E8%AA%9E",
-    "subArea": "県内全域・その他"
+    "subArea": "首里・那覇（本島南部）地区"
   },
   {
     "id": "wk-0027",
@@ -444,7 +444,7 @@ const WIKTIONARY_DIALECT_WORDS = [
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
     "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%82%E3%81%93%E3%83%BC%E3%81%8F%E3%82%8D%E3%83%BC",
-    "subArea": "県内全域・その他"
+    "subArea": "首里・那覇（本島南部）地区"
   },
   {
     "id": "wk-0030",
@@ -489,7 +489,7 @@ const WIKTIONARY_DIALECT_WORDS = [
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
     "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%82%E3%82%93%E3%81%A0%E3%83%BC%E3%81%8E%E3%83%BC",
-    "subArea": "県内全域・その他"
+    "subArea": "首里・那覇（本島南部）地区"
   },
   {
     "id": "wk-0033",
@@ -504,7 +504,7 @@ const WIKTIONARY_DIALECT_WORDS = [
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
     "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%82%E3%81%8E%E3%83%BC",
-    "subArea": "県内全域・その他"
+    "subArea": "首里・那覇（本島南部）地区"
   },
   {
     "id": "wk-0034",
@@ -519,7 +519,7 @@ const WIKTIONARY_DIALECT_WORDS = [
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
     "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%82%E3%82%93%E3%82%89%E3%81%8E%E3%83%BC",
-    "subArea": "県内全域・その他"
+    "subArea": "首里・那覇（本島南部）地区"
   },
   {
     "id": "wk-0035",
@@ -564,7 +564,7 @@ const WIKTIONARY_DIALECT_WORDS = [
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
     "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%82%E3%81%B0%E3%81%95%E3%83%BC",
-    "subArea": "県内全域・その他"
+    "subArea": "首里・那覇（本島南部）地区"
   },
   {
     "id": "wk-0038",
@@ -654,7 +654,7 @@ const WIKTIONARY_DIALECT_WORDS = [
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
     "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E6%B2%96%E7%B8%84%E8%AA%9E",
-    "subArea": "県内全域・その他"
+    "subArea": "首里・那覇（本島南部）地区"
   },
   {
     "id": "wk-0044",
@@ -669,7 +669,7 @@ const WIKTIONARY_DIALECT_WORDS = [
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
     "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%82%E3%82%84%E3%83%BC",
-    "subArea": "県内全域・その他"
+    "subArea": "首里・那覇（本島南部）地区"
   },
   {
     "id": "wk-0045",
@@ -699,7 +699,7 @@ const WIKTIONARY_DIALECT_WORDS = [
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
     "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%82%E3%81%8B%E3%81%99%E3%82%93",
-    "subArea": "県内全域・その他"
+    "subArea": "首里・那覇（本島南部）地区"
   },
   {
     "id": "wk-0047",
@@ -714,7 +714,7 @@ const WIKTIONARY_DIALECT_WORDS = [
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
     "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%82%E3%81%8B%E3%82%80%E3%82%93",
-    "subArea": "県内全域・その他"
+    "subArea": "首里・那覇（本島南部）地区"
   },
   {
     "id": "wk-0048",
@@ -759,7 +759,7 @@ const WIKTIONARY_DIALECT_WORDS = [
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
     "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%82%E3%83%BC",
-    "subArea": "県内全域・その他"
+    "subArea": "首里・那覇（本島南部）地区"
   },
   {
     "id": "wk-0051",
@@ -811,15 +811,15 @@ const WIKTIONARY_DIALECT_WORDS = [
     "word": "いる",
     "reading": "いる",
     "meaning": "主に京都で、東西方向の移動を表す方言。単独では用いられず、「東入る」（東方向への移動）「西入る」（西方向への移動）の形で、若しくは「る」をカタカナにした「東入ル」「…",
-    "regionId": "kyushu",
-    "prefecture": "鹿児島県",
+    "regionId": "kansai",
+    "prefecture": "京都府",
     "category": "action",
     "example": "",
     "exampleMeaning": "",
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
     "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%84%E3%82%8B",
-    "subArea": "県内全域・その他"
+    "subArea": "京都市内（洛中）地区"
   },
   {
     "id": "wk-0055",
@@ -909,7 +909,7 @@ const WIKTIONARY_DIALECT_WORDS = [
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
     "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%84%E3%81%95%E3%81%A8%E3%81%85%E3%83%BC",
-    "subArea": "県内全域・その他"
+    "subArea": "首里・那覇（本島南部）地区"
   },
   {
     "id": "wk-0061",
@@ -999,7 +999,7 @@ const WIKTIONARY_DIALECT_WORDS = [
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
     "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%84%E3%81%A1%E3%82%86%E3%82%93",
-    "subArea": "県内全域・その他"
+    "subArea": "首里・那覇（本島南部）地区"
   },
   {
     "id": "wk-0067",
@@ -1029,7 +1029,7 @@ const WIKTIONARY_DIALECT_WORDS = [
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
     "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%84%E3%82%89%E3%81%B6%E3%83%BC",
-    "subArea": "県内全域・その他"
+    "subArea": "首里・那覇（本島南部）地区"
   },
   {
     "id": "wk-0069",
@@ -1044,7 +1044,7 @@ const WIKTIONARY_DIALECT_WORDS = [
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
     "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%84%E3%81%A3%E3%81%A1%E3%82%87%E3%83%BC",
-    "subArea": "県内全域・その他"
+    "subArea": "首里・那覇（本島南部）地区"
   },
   {
     "id": "wk-0070",
@@ -1059,7 +1059,7 @@ const WIKTIONARY_DIALECT_WORDS = [
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
     "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%84%E3%81%97%E3%82%83%E3%81%A8%E3%81%85%E3%83%BC",
-    "subArea": "県内全域・その他"
+    "subArea": "首里・那覇（本島南部）地区"
   },
   {
     "id": "wk-0071",
@@ -1104,7 +1104,7 @@ const WIKTIONARY_DIALECT_WORDS = [
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
     "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%84%E3%81%B3",
-    "subArea": "沖縄本島地区"
+    "subArea": "首里・那覇（本島南部）地区"
   },
   {
     "id": "wk-0074",
@@ -1119,7 +1119,7 @@ const WIKTIONARY_DIALECT_WORDS = [
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
     "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%84%E3%81%9D%E3%83%BC",
-    "subArea": "県内全域・その他"
+    "subArea": "首里・那覇（本島南部）地区"
   },
   {
     "id": "wk-0075",
@@ -1224,7 +1224,7 @@ const WIKTIONARY_DIALECT_WORDS = [
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
     "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%86%E3%81%BF%E3%82%93%E3%81%A1%E3%82%85",
-    "subArea": "県内全域・その他"
+    "subArea": "首里・那覇（本島南部）地区"
   },
   {
     "id": "wk-0082",
@@ -1254,7 +1254,7 @@ const WIKTIONARY_DIALECT_WORDS = [
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
     "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%86%E3%81%97%E3%81%AC%E3%81%A1%E3%83%BC",
-    "subArea": "県内全域・その他"
+    "subArea": "首里・那覇（本島南部）地区"
   },
   {
     "id": "wk-0084",
@@ -1269,7 +1269,7 @@ const WIKTIONARY_DIALECT_WORDS = [
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
     "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%86%E3%81%97%E3%81%AA%E3%83%BC",
-    "subArea": "県内全域・その他"
+    "subArea": "首里・那覇（本島南部）地区"
   },
   {
     "id": "wk-0085",
@@ -1299,7 +1299,7 @@ const WIKTIONARY_DIALECT_WORDS = [
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
     "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%86%E3%81%97%E3%81%95%E3%82%93",
-    "subArea": "県内全域・その他"
+    "subArea": "首里・那覇（本島南部）地区"
   },
   {
     "id": "wk-0087",
@@ -1314,7 +1314,7 @@ const WIKTIONARY_DIALECT_WORDS = [
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
     "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%86%E3%81%98%E3%82%89%E3%83%BC%E3%81%95%E3%82%93",
-    "subArea": "県内全域・その他"
+    "subArea": "首里・那覇（本島南部）地区"
   },
   {
     "id": "wk-0088",
@@ -1329,7 +1329,7 @@ const WIKTIONARY_DIALECT_WORDS = [
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
     "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%86%E3%81%99%E3%81%8C%E3%81%AA%E3%81%97%E3%83%BC%E3%82%81%E3%83%BC",
-    "subArea": "県内全域・その他"
+    "subArea": "首里・那覇（本島南部）地区"
   },
   {
     "id": "wk-0089",
@@ -1359,7 +1359,7 @@ const WIKTIONARY_DIALECT_WORDS = [
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
     "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%86%E3%81%B5%E3%82%84%E3%81%BE%E3%81%A8%E3%81%85%E3%82%93%E3%81%A1%E3%82%85",
-    "subArea": "県内全域・その他"
+    "subArea": "首里・那覇（本島南部）地区"
   },
   {
     "id": "wk-0091",
@@ -1389,7 +1389,7 @@ const WIKTIONARY_DIALECT_WORDS = [
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
     "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%86%E3%81%97%E3%83%BC%E3%81%BF%E3%83%BC",
-    "subArea": "県内全域・その他"
+    "subArea": "首里・那覇（本島南部）地区"
   },
   {
     "id": "wk-0093",
@@ -1434,7 +1434,7 @@ const WIKTIONARY_DIALECT_WORDS = [
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
     "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%86%E3%81%A1%E3%81%AA%E3%83%BC",
-    "subArea": "沖縄本島地区"
+    "subArea": "首里・那覇（本島南部）地区"
   },
   {
     "id": "wk-0096",
@@ -1449,7 +1449,7 @@ const WIKTIONARY_DIALECT_WORDS = [
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
     "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%86%E3%81%A1%E3%81%AA%E3%83%BC%E3%81%90%E3%81%A1",
-    "subArea": "沖縄本島地区"
+    "subArea": "首里・那覇（本島南部）地区"
   },
   {
     "id": "wk-0097",
@@ -1464,7 +1464,7 @@ const WIKTIONARY_DIALECT_WORDS = [
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
     "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%86%E3%81%A1%E3%81%AA%E3%83%BC%E3%82%93%E3%81%A1%E3%82%85",
-    "subArea": "沖縄本島地区"
+    "subArea": "首里・那覇（本島南部）地区"
   },
   {
     "id": "wk-0098",
@@ -1494,7 +1494,7 @@ const WIKTIONARY_DIALECT_WORDS = [
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
     "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%86%E3%81%A8%E3%81%85%E3%81%AA",
-    "subArea": "沖縄本島地区"
+    "subArea": "首里・那覇（本島南部）地区"
   },
   {
     "id": "wk-0100",
@@ -1509,7 +1509,7 @@ const WIKTIONARY_DIALECT_WORDS = [
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
     "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%86%E3%81%8D%E3%82%86%E3%82%93",
-    "subArea": "県内全域・その他"
+    "subArea": "首里・那覇（本島南部）地区"
   },
   {
     "id": "wk-0101",
@@ -1539,7 +1539,7 @@ const WIKTIONARY_DIALECT_WORDS = [
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
     "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%86%E3%82%86%E3%82%93",
-    "subArea": "県内全域・その他"
+    "subArea": "首里・那覇（本島南部）地区"
   },
   {
     "id": "wk-0103",
@@ -1599,7 +1599,7 @@ const WIKTIONARY_DIALECT_WORDS = [
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
     "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%8B%E3%81%9C",
-    "subArea": "県内全域・その他"
+    "subArea": "薩摩地区"
   },
   {
     "id": "wk-0107",
@@ -1674,7 +1674,7 @@ const WIKTIONARY_DIALECT_WORDS = [
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
     "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%8B%E3%82%8A%E3%83%BC",
-    "subArea": "県内全域・その他"
+    "subArea": "首里・那覇（本島南部）地区"
   },
   {
     "id": "wk-0112",
@@ -1689,7 +1689,7 @@ const WIKTIONARY_DIALECT_WORDS = [
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
     "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%8A%E3%83%BC%E3%81%88%E3%83%BC",
-    "subArea": "県内全域・その他"
+    "subArea": "首里・那覇（本島南部）地区"
   },
   {
     "id": "wk-0113",
@@ -1719,7 +1719,7 @@ const WIKTIONARY_DIALECT_WORDS = [
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
     "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%86%E3%82%89",
-    "subArea": "県内全域・その他"
+    "subArea": "嶺北（福井・越前）地区"
   },
   {
     "id": "wk-0115",
@@ -1749,7 +1749,7 @@ const WIKTIONARY_DIALECT_WORDS = [
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
     "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%8C%E3%82%89%E3%81%95%E3%83%BC",
-    "subArea": "県内全域・その他"
+    "subArea": "首里・那覇（本島南部）地区"
   },
   {
     "id": "wk-0117",
@@ -1779,7 +1779,7 @@ const WIKTIONARY_DIALECT_WORDS = [
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
     "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%8B%E3%81%97%E3%83%BC",
-    "subArea": "県内全域・その他"
+    "subArea": "首里・那覇（本島南部）地区"
   },
   {
     "id": "wk-0119",
@@ -1824,7 +1824,7 @@ const WIKTIONARY_DIALECT_WORDS = [
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
     "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%8B%E3%81%BE%E3%81%9C%E3%83%BC",
-    "subArea": "県内全域・その他"
+    "subArea": "首里・那覇（本島南部）地区"
   },
   {
     "id": "wk-0122",
@@ -1869,7 +1869,7 @@ const WIKTIONARY_DIALECT_WORDS = [
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
     "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%8D%E3%81%98%E3%82%80%E3%81%AA%E3%83%BC",
-    "subArea": "県内全域・その他"
+    "subArea": "首里・那覇（本島南部）地区"
   },
   {
     "id": "wk-0125",
@@ -1884,7 +1884,7 @@ const WIKTIONARY_DIALECT_WORDS = [
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
     "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%8D%E3%81%98%E3%82%80%E3%82%93",
-    "subArea": "県内全域・その他"
+    "subArea": "首里・那覇（本島南部）地区"
   },
   {
     "id": "wk-0126",
@@ -1899,7 +1899,7 @@ const WIKTIONARY_DIALECT_WORDS = [
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
     "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%8B%E3%81%AA%E3%81%95%E3%82%93",
-    "subArea": "県内全域・その他"
+    "subArea": "首里・那覇（本島南部）地区"
   },
   {
     "id": "wk-0127",
@@ -1914,7 +1914,7 @@ const WIKTIONARY_DIALECT_WORDS = [
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
     "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%8B%E3%81%A6%E3%81%83",
-    "subArea": "県内全域・その他"
+    "subArea": "沖縄本島北部（やんばる・今帰仁）地区"
   },
   {
     "id": "wk-0128",
@@ -1944,7 +1944,7 @@ const WIKTIONARY_DIALECT_WORDS = [
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
     "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%8A%E3%83%BC",
-    "subArea": "県内全域・その他"
+    "subArea": "大隅地区"
   },
   {
     "id": "wk-0130",
@@ -2004,7 +2004,7 @@ const WIKTIONARY_DIALECT_WORDS = [
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
     "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%8F%E3%81%95",
-    "subArea": "県内全域・その他"
+    "subArea": "薩摩地区"
   },
   {
     "id": "wk-0134",
@@ -2019,7 +2019,7 @@ const WIKTIONARY_DIALECT_WORDS = [
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
     "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%8F%E3%81%B3%E3%81%A1%E3%82%8A%E3%81%A9%E3%81%85%E3%81%97",
-    "subArea": "県内全域・その他"
+    "subArea": "首里・那覇（本島南部）地区"
   },
   {
     "id": "wk-0135",
@@ -2109,7 +2109,7 @@ const WIKTIONARY_DIALECT_WORDS = [
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
     "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%8F%E3%81%83%E3%83%BC",
-    "subArea": "県内全域・その他"
+    "subArea": "首里・那覇（本島南部）地区"
   },
   {
     "id": "wk-0141",
@@ -2139,7 +2139,7 @@ const WIKTIONARY_DIALECT_WORDS = [
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
     "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%8F%E3%82%8B%E3%81%BE%E3%82%93%E3%81%BC%E3%83%BC",
-    "subArea": "県内全域・その他"
+    "subArea": "首里・那覇（本島南部）地区"
   },
   {
     "id": "wk-0143",
@@ -2169,7 +2169,7 @@ const WIKTIONARY_DIALECT_WORDS = [
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
     "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%95%E3%83%BC%E3%81%9F%E3%83%BC",
-    "subArea": "県内全域・その他"
+    "subArea": "首里・那覇（本島南部）地区"
   },
   {
     "id": "wk-0145",
@@ -2199,7 +2199,7 @@ const WIKTIONARY_DIALECT_WORDS = [
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
     "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%8F%E3%83%BC%E3%81%B0%E3%83%BC",
-    "subArea": "県内全域・その他"
+    "subArea": "首里・那覇（本島南部）地区"
   },
   {
     "id": "wk-0147",
@@ -2214,7 +2214,7 @@ const WIKTIONARY_DIALECT_WORDS = [
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
     "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%90%E3%81%99%E3%83%BC%E3%81%BE%E3%82%84%E3%81%90%E3%82%8E",
-    "subArea": "県内全域・その他"
+    "subArea": "首里・那覇（本島南部）地区"
   },
   {
     "id": "wk-0148",
@@ -2229,7 +2229,7 @@ const WIKTIONARY_DIALECT_WORDS = [
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
     "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%8D%E3%83%BC",
-    "subArea": "県内全域・その他"
+    "subArea": "首里・那覇（本島南部）地区"
   },
   {
     "id": "wk-0149",
@@ -2259,7 +2259,7 @@ const WIKTIONARY_DIALECT_WORDS = [
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
     "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%8F%E3%81%B0%E3%82%86%E3%82%93",
-    "subArea": "県内全域・その他"
+    "subArea": "首里・那覇（本島南部）地区"
   },
   {
     "id": "wk-0151",
@@ -2274,7 +2274,7 @@ const WIKTIONARY_DIALECT_WORDS = [
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
     "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%8F%E3%81%B3%E3%82%8A%E3%82%86%E3%82%93",
-    "subArea": "県内全域・その他"
+    "subArea": "首里・那覇（本島南部）地区"
   },
   {
     "id": "wk-0152",
@@ -2319,7 +2319,7 @@ const WIKTIONARY_DIALECT_WORDS = [
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
     "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%8D%E3%82%86%E3%82%93",
-    "subArea": "県内全域・その他"
+    "subArea": "首里・那覇（本島南部）地区"
   },
   {
     "id": "wk-0155",
@@ -2379,7 +2379,7 @@ const WIKTIONARY_DIALECT_WORDS = [
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
     "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%8F%E3%81%A8%E3%81%85%E3%83%BC",
-    "subArea": "県内全域・その他"
+    "subArea": "首里・那覇（本島南部）地区"
   },
   {
     "id": "wk-0159",
@@ -2394,7 +2394,7 @@ const WIKTIONARY_DIALECT_WORDS = [
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
     "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%8F%E3%82%8B%E3%83%BC",
-    "subArea": "県内全域・その他"
+    "subArea": "薩摩地区"
   },
   {
     "id": "wk-0160",
@@ -2409,7 +2409,7 @@ const WIKTIONARY_DIALECT_WORDS = [
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
     "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%8F%E3%81%95%E3%83%BC",
-    "subArea": "県内全域・その他"
+    "subArea": "首里・那覇（本島南部）地区"
   },
   {
     "id": "wk-0161",
@@ -2424,7 +2424,7 @@ const WIKTIONARY_DIALECT_WORDS = [
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
     "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%8F%E3%83%BC%E3%81%A1%E3%82%87%E3%83%BC",
-    "subArea": "県内全域・その他"
+    "subArea": "首里・那覇（本島南部）地区"
   },
   {
     "id": "wk-0162",
@@ -2439,7 +2439,7 @@ const WIKTIONARY_DIALECT_WORDS = [
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
     "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%8F%E3%82%8B%E3%81%BE%E3%82%84%E3%83%BC",
-    "subArea": "県内全域・その他"
+    "subArea": "首里・那覇（本島南部）地区"
   },
   {
     "id": "wk-0163",
@@ -2664,7 +2664,7 @@ const WIKTIONARY_DIALECT_WORDS = [
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
     "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%97%E3%81%BE%E3%82%93%E3%81%A1%E3%82%85",
-    "subArea": "県内全域・その他"
+    "subArea": "首里・那覇（本島南部）地区"
   },
   {
     "id": "wk-0178",
@@ -2709,7 +2709,7 @@ const WIKTIONARY_DIALECT_WORDS = [
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
     "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%97%E3%81%91%E3%83%BC",
-    "subArea": "県内全域・その他"
+    "subArea": "首里・那覇（本島南部）地区"
   },
   {
     "id": "wk-0181",
@@ -2754,7 +2754,7 @@ const WIKTIONARY_DIALECT_WORDS = [
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
     "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%97%E3%83%BC%E3%81%BF%E3%83%BC",
-    "subArea": "県内全域・その他"
+    "subArea": "首里・那覇（本島南部）地区"
   },
   {
     "id": "wk-0184",
@@ -2799,7 +2799,7 @@ const WIKTIONARY_DIALECT_WORDS = [
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
     "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%95%E3%83%BC%E3%81%9F%E3%83%BC%E3%81%82%E3%82%93%E3%81%A0%E3%83%BC%E3%81%8E%E3%83%BC",
-    "subArea": "県内全域・その他"
+    "subArea": "首里・那覇（本島南部）地区"
   },
   {
     "id": "wk-0187",
@@ -2814,7 +2814,7 @@ const WIKTIONARY_DIALECT_WORDS = [
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
     "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%95%E3%83%BC%E3%81%9F%E3%83%BC%E3%81%82%E3%82%93%E3%82%89%E3%81%8E%E3%83%BC",
-    "subArea": "県内全域・その他"
+    "subArea": "首里・那覇（本島南部）地区"
   },
   {
     "id": "wk-0188",
@@ -2829,7 +2829,7 @@ const WIKTIONARY_DIALECT_WORDS = [
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
     "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%97%E3%83%BC%E3%81%8F%E3%82%8E%E3%83%BC%E3%81%95%E3%83%BC",
-    "subArea": "県内全域・その他"
+    "subArea": "首里・那覇（本島南部）地区"
   },
   {
     "id": "wk-0189",
@@ -2859,7 +2859,7 @@ const WIKTIONARY_DIALECT_WORDS = [
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
     "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%97%E3%83%BC%E3%81%95%E3%83%BC",
-    "subArea": "県内全域・その他"
+    "subArea": "首里・那覇（本島南部）地区"
   },
   {
     "id": "wk-0191",
@@ -2919,7 +2919,7 @@ const WIKTIONARY_DIALECT_WORDS = [
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
     "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%97%E3%81%A1%E3%82%85%E3%82%93",
-    "subArea": "県内全域・その他"
+    "subArea": "首里・那覇（本島南部）地区"
   },
   {
     "id": "wk-0195",
@@ -2949,7 +2949,7 @@ const WIKTIONARY_DIALECT_WORDS = [
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
     "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%97%E3%82%86%E3%82%93",
-    "subArea": "県内全域・その他"
+    "subArea": "首里・那覇（本島南部）地区"
   },
   {
     "id": "wk-0197",
@@ -2994,7 +2994,7 @@ const WIKTIONARY_DIALECT_WORDS = [
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
     "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%82%B5%E3%83%AF%E3%83%BC",
-    "subArea": "県内全域・その他"
+    "subArea": "首里・那覇（本島南部）地区"
   },
   {
     "id": "wk-0200",
@@ -3159,7 +3159,7 @@ const WIKTIONARY_DIALECT_WORDS = [
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
     "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%9F%E3%81%9F%E3%81%8B%E3%82%86%E3%82%93",
-    "subArea": "県内全域・その他"
+    "subArea": "首里・那覇（本島南部）地区"
   },
   {
     "id": "wk-0211",
@@ -3189,7 +3189,7 @@ const WIKTIONARY_DIALECT_WORDS = [
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
     "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%99%E3%82%8B%E3%81%A1%E3%82%93",
-    "subArea": "県内全域・その他"
+    "subArea": "首里・那覇（本島南部）地区"
   },
   {
     "id": "wk-0213",
@@ -3204,7 +3204,7 @@ const WIKTIONARY_DIALECT_WORDS = [
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
     "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%99%E3%82%8B%E3%81%98%E3%82%93",
-    "subArea": "県内全域・その他"
+    "subArea": "首里・那覇（本島南部）地区"
   },
   {
     "id": "wk-0214",
@@ -3219,7 +3219,7 @@ const WIKTIONARY_DIALECT_WORDS = [
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
     "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%99%E3%82%8B%E3%81%86%E3%81%A1%E3%82%93",
-    "subArea": "県内全域・その他"
+    "subArea": "首里・那覇（本島南部）地区"
   },
   {
     "id": "wk-0215",
@@ -3264,7 +3264,7 @@ const WIKTIONARY_DIALECT_WORDS = [
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
     "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%9F%E3%81%86%E3%81%A1%E3%83%BC",
-    "subArea": "県内全域・その他"
+    "subArea": "首里・那覇（本島南部）地区"
   },
   {
     "id": "wk-0218",
@@ -3294,7 +3294,7 @@ const WIKTIONARY_DIALECT_WORDS = [
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
     "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%9D%E3%83%BC%E3%81%BF%E3%81%AA%E3%83%BC",
-    "subArea": "県内全域・その他"
+    "subArea": "首里・那覇（本島南部）地区"
   },
   {
     "id": "wk-0220",
@@ -3309,7 +3309,7 @@ const WIKTIONARY_DIALECT_WORDS = [
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
     "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%9B%E3%83%BC",
-    "subArea": "県内全域・その他"
+    "subArea": "首里・那覇（本島南部）地区"
   },
   {
     "id": "wk-0221",
@@ -3339,7 +3339,7 @@ const WIKTIONARY_DIALECT_WORDS = [
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
     "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%9F%E3%81%AA%E3%81%8C%E3%83%BC",
-    "subArea": "県内全域・その他"
+    "subArea": "首里・那覇（本島南部）地区"
   },
   {
     "id": "wk-0223",
@@ -3399,7 +3399,7 @@ const WIKTIONARY_DIALECT_WORDS = [
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
     "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%99%E3%82%80%E3%81%A1%E3%82%85%E3%82%93",
-    "subArea": "県内全域・その他"
+    "subArea": "首里・那覇（本島南部）地区"
   },
   {
     "id": "wk-0227",
@@ -3429,7 +3429,7 @@ const WIKTIONARY_DIALECT_WORDS = [
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
     "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%9F%E3%81%8B%E3%81%95%E3%82%93",
-    "subArea": "県内全域・その他"
+    "subArea": "首里・那覇（本島南部）地区"
   },
   {
     "id": "wk-0229",
@@ -3459,7 +3459,7 @@ const WIKTIONARY_DIALECT_WORDS = [
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
     "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%99%E3%82%86%E3%82%93",
-    "subArea": "県内全域・その他"
+    "subArea": "首里・那覇（本島南部）地区"
   },
   {
     "id": "wk-0231",
@@ -3474,7 +3474,7 @@ const WIKTIONARY_DIALECT_WORDS = [
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
     "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%9F%E3%83%BC",
-    "subArea": "県内全域・その他"
+    "subArea": "薩摩地区"
   },
   {
     "id": "wk-0232",
@@ -3504,7 +3504,7 @@ const WIKTIONARY_DIALECT_WORDS = [
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
     "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%97%E3%82%8B%E3%81%BE%E3%82%84%E3%83%BC",
-    "subArea": "県内全域・その他"
+    "subArea": "首里・那覇（本島南部）地区"
   },
   {
     "id": "wk-0234",
@@ -3609,7 +3609,7 @@ const WIKTIONARY_DIALECT_WORDS = [
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
     "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%A1%E3%82%85%E3%83%BC%E3%81%86%E3%81%8C%E3%81%AA%E3%81%B3%E3%82%89",
-    "subArea": "県内全域・その他"
+    "subArea": "首里・那覇（本島南部）地区"
   },
   {
     "id": "wk-0241",
@@ -3624,7 +3624,7 @@ const WIKTIONARY_DIALECT_WORDS = [
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
     "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%A6%E3%81%83%E3%82%93%E3%81%95%E3%81%90",
-    "subArea": "県内全域・その他"
+    "subArea": "首里・那覇（本島南部）地区"
   },
   {
     "id": "wk-0242",
@@ -3639,7 +3639,7 @@ const WIKTIONARY_DIALECT_WORDS = [
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
     "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%A6%E3%81%83%E3%83%BC%E3%81%A0",
-    "subArea": "県内全域・その他"
+    "subArea": "首里・那覇（本島南部）地区"
   },
   {
     "id": "wk-0243",
@@ -3654,7 +3654,7 @@ const WIKTIONARY_DIALECT_WORDS = [
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
     "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%A1%E3%82%85%E3%82%89%E3%81%95%E3%82%93",
-    "subArea": "県内全域・その他"
+    "subArea": "首里・那覇（本島南部）地区"
   },
   {
     "id": "wk-0244",
@@ -3669,7 +3669,7 @@ const WIKTIONARY_DIALECT_WORDS = [
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
     "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%A1%E3%82%85%E3%82%89%E3%81%8C%E3%81%95",
-    "subArea": "県内全域・その他"
+    "subArea": "首里・那覇（本島南部）地区"
   },
   {
     "id": "wk-0245",
@@ -3699,7 +3699,7 @@ const WIKTIONARY_DIALECT_WORDS = [
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
     "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%A6%E3%81%83%E3%83%BC%E3%81%A1",
-    "subArea": "県内全域・その他"
+    "subArea": "首里・那覇（本島南部）地区"
   },
   {
     "id": "wk-0247",
@@ -3714,7 +3714,7 @@ const WIKTIONARY_DIALECT_WORDS = [
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
     "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%A6%E3%83%BC%E3%81%92%E3%83%BC",
-    "subArea": "県内全域・その他"
+    "subArea": "首里・那覇（本島南部）地区"
   },
   {
     "id": "wk-0248",
@@ -3759,7 +3759,7 @@ const WIKTIONARY_DIALECT_WORDS = [
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
     "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%A6%E3%81%83%E3%82%93%E3%81%B9%E3%83%BC",
-    "subArea": "県内全域・その他"
+    "subArea": "首里・那覇（本島南部）地区"
   },
   {
     "id": "wk-0251",
@@ -3789,7 +3789,7 @@ const WIKTIONARY_DIALECT_WORDS = [
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
     "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%A1%E3%82%85%E3%81%84%E3%81%A0%E3%81%A1",
-    "subArea": "県内全域・その他"
+    "subArea": "首里・那覇（本島南部）地区"
   },
   {
     "id": "wk-0253",
@@ -3819,7 +3819,7 @@ const WIKTIONARY_DIALECT_WORDS = [
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
     "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%A1%E3%82%85%E3%81%8F%E3%82%86%E3%82%93",
-    "subArea": "県内全域・その他"
+    "subArea": "首里・那覇（本島南部）地区"
   },
   {
     "id": "wk-0255",
@@ -3834,7 +3834,7 @@ const WIKTIONARY_DIALECT_WORDS = [
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
     "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%A3%E3%82%93%E3%81%BE%E3%82%8A%E3%81%B3%E3%83%BC",
-    "subArea": "県内全域・その他"
+    "subArea": "首里・那覇（本島南部）地区"
   },
   {
     "id": "wk-0256",
@@ -3849,7 +3849,7 @@ const WIKTIONARY_DIALECT_WORDS = [
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
     "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%A1%E3%82%85%E3%83%BC%E3%81%95%E3%82%93",
-    "subArea": "県内全域・その他"
+    "subArea": "首里・那覇（本島南部）地区"
   },
   {
     "id": "wk-0257",
@@ -3864,7 +3864,7 @@ const WIKTIONARY_DIALECT_WORDS = [
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
     "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%A6%E3%81%83%E3%83%BC",
-    "subArea": "県内全域・その他"
+    "subArea": "首里・那覇（本島南部）地区"
   },
   {
     "id": "wk-0258",
@@ -3909,7 +3909,7 @@ const WIKTIONARY_DIALECT_WORDS = [
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
     "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%A1%E3%82%86%E3%82%93",
-    "subArea": "県内全域・その他"
+    "subArea": "首里・那覇（本島南部）地区"
   },
   {
     "id": "wk-0261",
@@ -3924,7 +3924,7 @@ const WIKTIONARY_DIALECT_WORDS = [
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
     "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%A3%E3%81%A1%E3%82%85%E3%81%8C%E3%82%8F%E3%81%84%E3%83%BC%E3%82%80%E3%82%93",
-    "subArea": "県内全域・その他"
+    "subArea": "首里・那覇（本島南部）地区"
   },
   {
     "id": "wk-0262",
@@ -3939,7 +3939,7 @@ const WIKTIONARY_DIALECT_WORDS = [
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
     "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%A8%E3%81%84%E3%81%B5%E3%81%81%E3%83%BC",
-    "subArea": "県内全域・その他"
+    "subArea": "首里・那覇（本島南部）地区"
   },
   {
     "id": "wk-0263",
@@ -3969,7 +3969,7 @@ const WIKTIONARY_DIALECT_WORDS = [
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
     "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%A6%E3%81%A3%E3%81%A1%E3%82%85%E3%83%BC",
-    "subArea": "県内全域・その他"
+    "subArea": "首里・那覇（本島南部）地区"
   },
   {
     "id": "wk-0265",
@@ -4029,7 +4029,7 @@ const WIKTIONARY_DIALECT_WORDS = [
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
     "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%AA%E3%81%AA",
-    "subArea": "県内全域・その他"
+    "subArea": "薩摩地区"
   },
   {
     "id": "wk-0269",
@@ -4044,7 +4044,7 @@ const WIKTIONARY_DIALECT_WORDS = [
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
     "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%AA%E3%83%BC%E3%81%B9%E3%83%BC%E3%82%89%E3%83%BC",
-    "subArea": "県内全域・その他"
+    "subArea": "首里・那覇（本島南部）地区"
   },
   {
     "id": "wk-0270",
@@ -4059,7 +4059,7 @@ const WIKTIONARY_DIALECT_WORDS = [
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
     "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%A8%E3%83%BC%E3%81%B3%E3%83%BC%E3%82%89%E3%83%BC",
-    "subArea": "県内全域・その他"
+    "subArea": "首里・那覇（本島南部）地区"
   },
   {
     "id": "wk-0271",
@@ -4119,7 +4119,7 @@ const WIKTIONARY_DIALECT_WORDS = [
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
     "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%A8%E3%83%BC%E3%81%A1%E3%82%87%E3%83%BC",
-    "subArea": "県内全域・その他"
+    "subArea": "首里・那覇（本島南部）地区"
   },
   {
     "id": "wk-0275",
@@ -4149,7 +4149,7 @@ const WIKTIONARY_DIALECT_WORDS = [
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
     "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%AA%E3%83%BC%E3%81%A7%E3%81%83%E3%83%BC",
-    "subArea": "県内全域・その他"
+    "subArea": "首里・那覇（本島南部）地区"
   },
   {
     "id": "wk-0277",
@@ -4164,7 +4164,7 @@ const WIKTIONARY_DIALECT_WORDS = [
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
     "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%AB%E3%81%B5%E3%81%87%E3%83%BC",
-    "subArea": "県内全域・その他"
+    "subArea": "首里・那覇（本島南部）地区"
   },
   {
     "id": "wk-0278",
@@ -4179,7 +4179,7 @@ const WIKTIONARY_DIALECT_WORDS = [
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
     "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%AA%E3%81%BF%E3%82%80%E3%81%95%E3%83%BC",
-    "subArea": "県内全域・その他"
+    "subArea": "首里・那覇（本島南部）地区"
   },
   {
     "id": "wk-0279",
@@ -4194,7 +4194,7 @@ const WIKTIONARY_DIALECT_WORDS = [
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
     "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%A8%E3%81%85%E3%82%89%E3%83%BC",
-    "subArea": "県内全域・その他"
+    "subArea": "首里・那覇（本島南部）地区"
   },
   {
     "id": "wk-0280",
@@ -4209,7 +4209,7 @@ const WIKTIONARY_DIALECT_WORDS = [
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
     "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%A8%E3%82%93%E3%81%B5%E3%81%81%E3%83%BC",
-    "subArea": "県内全域・その他"
+    "subArea": "首里・那覇（本島南部）地区"
   },
   {
     "id": "wk-0281",
@@ -4239,7 +4239,7 @@ const WIKTIONARY_DIALECT_WORDS = [
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
     "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%AA%E3%82%93%E3%81%A9%E3%81%85%E3%82%8B%E3%83%BC%E3%82%80%E3%81%97",
-    "subArea": "県内全域・その他"
+    "subArea": "首里・那覇（本島南部）地区"
   },
   {
     "id": "wk-0283",
@@ -4284,7 +4284,7 @@ const WIKTIONARY_DIALECT_WORDS = [
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
     "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%AB%E3%83%BC",
-    "subArea": "県内全域・その他"
+    "subArea": "首里・那覇（本島南部）地区"
   },
   {
     "id": "wk-0286",
@@ -4299,7 +4299,7 @@ const WIKTIONARY_DIALECT_WORDS = [
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
     "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%AA%E3%82%81%E3%83%BC",
-    "subArea": "県内全域・その他"
+    "subArea": "首里・那覇（本島南部）地区"
   },
   {
     "id": "wk-0287",
@@ -4329,7 +4329,7 @@ const WIKTIONARY_DIALECT_WORDS = [
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
     "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%AA%E3%82%8C%E3%83%BC",
-    "subArea": "県内全域・その他"
+    "subArea": "首里・那覇（本島南部）地区"
   },
   {
     "id": "wk-0289",
@@ -4389,7 +4389,7 @@ const WIKTIONARY_DIALECT_WORDS = [
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
     "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%AF%E3%81%97%E3%82%8B",
-    "subArea": "県内全域・その他"
+    "subArea": "備前（岡山市・南部）地区"
   },
   {
     "id": "wk-0293",
@@ -4464,7 +4464,7 @@ const WIKTIONARY_DIALECT_WORDS = [
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
     "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%B5%E3%81%87%E3%83%BC",
-    "subArea": "県内全域・その他"
+    "subArea": "首里・那覇（本島南部）地区"
   },
   {
     "id": "wk-0298",
@@ -4494,7 +4494,7 @@ const WIKTIONARY_DIALECT_WORDS = [
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
     "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%AF%E3%81%9F",
-    "subArea": "県内全域・その他"
+    "subArea": "長崎市・西彼杵地区"
   },
   {
     "id": "wk-0300",
@@ -4509,7 +4509,7 @@ const WIKTIONARY_DIALECT_WORDS = [
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
     "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%B0%E3%81%A3%E3%81%BA%E3%83%BC",
-    "subArea": "県内全域・その他"
+    "subArea": "首里・那覇（本島南部）地区"
   },
   {
     "id": "wk-0301",
@@ -4524,7 +4524,7 @@ const WIKTIONARY_DIALECT_WORDS = [
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
     "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%AF%E3%82%8B%E3%81%95%E3%83%BC",
-    "subArea": "県内全域・その他"
+    "subArea": "首里・那覇（本島南部）地区"
   },
   {
     "id": "wk-0302",
@@ -4539,7 +4539,7 @@ const WIKTIONARY_DIALECT_WORDS = [
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
     "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%AC%E3%82%93%E3%81%A6%E3%81%83",
-    "subArea": "県内全域・その他"
+    "subArea": "首里・那覇（本島南部）地区"
   },
   {
     "id": "wk-0303",
@@ -4554,7 +4554,7 @@ const WIKTIONARY_DIALECT_WORDS = [
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
     "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%B5%E3%81%83%E3%83%BC%E3%81%B0%E3%83%BC",
-    "subArea": "県内全域・その他"
+    "subArea": "首里・那覇（本島南部）地区"
   },
   {
     "id": "wk-0304",
@@ -4569,7 +4569,7 @@ const WIKTIONARY_DIALECT_WORDS = [
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
     "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%B2%E3%83%BC%E3%82%89%E3%83%BC",
-    "subArea": "県内全域・その他"
+    "subArea": "首里・那覇（本島南部）地区"
   },
   {
     "id": "wk-0305",
@@ -4599,7 +4599,7 @@ const WIKTIONARY_DIALECT_WORDS = [
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
     "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%AF%E3%81%95%E3%82%93",
-    "subArea": "県内全域・その他"
+    "subArea": "首里・那覇（本島南部）地区"
   },
   {
     "id": "wk-0307",
@@ -4614,7 +4614,7 @@ const WIKTIONARY_DIALECT_WORDS = [
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
     "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%AF%E3%81%95%E3%81%BE%E3%83%BC",
-    "subArea": "県内全域・その他"
+    "subArea": "首里・那覇（本島南部）地区"
   },
   {
     "id": "wk-0308",
@@ -4644,7 +4644,7 @@ const WIKTIONARY_DIALECT_WORDS = [
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
     "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%AF%E3%81%9F%E3%82%89%E3%81%A1%E3%82%85%E3%82%93",
-    "subArea": "県内全域・その他"
+    "subArea": "首里・那覇（本島南部）地区"
   },
   {
     "id": "wk-0310",
@@ -4689,7 +4689,7 @@ const WIKTIONARY_DIALECT_WORDS = [
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
     "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%B5%E3%81%83%E3%83%BC",
-    "subArea": "県内全域・その他"
+    "subArea": "首里・那覇（本島南部）地区"
   },
   {
     "id": "wk-0313",
@@ -4704,7 +4704,7 @@ const WIKTIONARY_DIALECT_WORDS = [
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
     "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%AF%E3%81%A2%E3%83%BC",
-    "subArea": "県内全域・その他"
+    "subArea": "首里・那覇（本島南部）地区"
   },
   {
     "id": "wk-0314",
@@ -4719,7 +4719,7 @@ const WIKTIONARY_DIALECT_WORDS = [
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
     "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%B5%E3%81%83%E3%81%98",
-    "subArea": "県内全域・その他"
+    "subArea": "首里・那覇（本島南部）地区"
   },
   {
     "id": "wk-0315",
@@ -4914,7 +4914,7 @@ const WIKTIONARY_DIALECT_WORDS = [
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
     "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%B5%E3%81%8F",
-    "subArea": "県内全域・その他"
+    "subArea": "周防中部（山口・防府・周南）地区"
   },
   {
     "id": "wk-0328",
@@ -4944,7 +4944,7 @@ const WIKTIONARY_DIALECT_WORDS = [
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
     "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%BE%E3%83%BC%E3%81%84%E3%81%95%E3%83%BC%E3%81%99%E3%82%8B%E3%81%98%E3%81%AA",
-    "subArea": "県内全域・その他"
+    "subArea": "首里・那覇（本島南部）地区"
   },
   {
     "id": "wk-0330",
@@ -4959,7 +4959,7 @@ const WIKTIONARY_DIALECT_WORDS = [
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
     "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%82%80%E3%83%BC%E3%81%92%E3%83%BC",
-    "subArea": "県内全域・その他"
+    "subArea": "首里・那覇（本島南部）地区"
   },
   {
     "id": "wk-0331",
@@ -4974,7 +4974,7 @@ const WIKTIONARY_DIALECT_WORDS = [
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
     "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%BE%E3%81%98%E3%82%80%E3%82%93",
-    "subArea": "県内全域・その他"
+    "subArea": "首里・那覇（本島南部）地区"
   },
   {
     "id": "wk-0332",
@@ -4989,7 +4989,7 @@ const WIKTIONARY_DIALECT_WORDS = [
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
     "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%B5%E3%81%8F%E3%81%8C%E3%83%BC%E3%81%A9%E3%81%85%E3%81%84",
-    "subArea": "県内全域・その他"
+    "subArea": "首里・那覇（本島南部）地区"
   },
   {
     "id": "wk-0333",
@@ -5004,7 +5004,7 @@ const WIKTIONARY_DIALECT_WORDS = [
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
     "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%B8%E3%83%BC",
-    "subArea": "県内全域・その他"
+    "subArea": "首里・那覇（本島南部）地区"
   },
   {
     "id": "wk-0334",
@@ -5124,7 +5124,7 @@ const WIKTIONARY_DIALECT_WORDS = [
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
     "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%BF%E3%83%BC",
-    "subArea": "県内全域・その他"
+    "subArea": "大隅地区"
   },
   {
     "id": "wk-0342",
@@ -5184,7 +5184,7 @@ const WIKTIONARY_DIALECT_WORDS = [
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
     "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%82%84%E3%83%BC%E3%81%A9%E3%81%85%E3%83%BC",
-    "subArea": "県内全域・その他"
+    "subArea": "首里・那覇（本島南部）地区"
   },
   {
     "id": "wk-0346",
@@ -5244,7 +5244,7 @@ const WIKTIONARY_DIALECT_WORDS = [
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
     "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%82%84%E3%81%BE%E3%81%A8%E3%81%85%E3%82%93%E3%81%A1%E3%82%85",
-    "subArea": "県内全域・その他"
+    "subArea": "首里・那覇（本島南部）地区"
   },
   {
     "id": "wk-0350",
@@ -5394,7 +5394,7 @@ const WIKTIONARY_DIALECT_WORDS = [
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
     "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%82%84%E3%81%AA%E3%82%80%E3%82%93",
-    "subArea": "県内全域・その他"
+    "subArea": "首里・那覇（本島南部）地区"
   },
   {
     "id": "wk-0360",
@@ -5409,7 +5409,7 @@ const WIKTIONARY_DIALECT_WORDS = [
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
     "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%82%84%E3%82%93%E3%81%B0%E3%82%8B%E3%81%8F%E3%81%BF%E3%82%89%E3%83%BC",
-    "subArea": "沖縄本島地区"
+    "subArea": "沖縄本島北部（やんばる・今帰仁）地区"
   },
   {
     "id": "wk-0361",
@@ -5439,7 +5439,7 @@ const WIKTIONARY_DIALECT_WORDS = [
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
     "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%82%80%E3%82%93",
-    "subArea": "県内全域・その他"
+    "subArea": "首里・那覇（本島南部）地区"
   },
   {
     "id": "wk-0363",
@@ -5499,7 +5499,7 @@ const WIKTIONARY_DIALECT_WORDS = [
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
     "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%82%80%E3%81%A6%E3%81%83",
-    "subArea": "県内全域・その他"
+    "subArea": "首里・那覇（本島南部）地区"
   },
   {
     "id": "wk-0367",
@@ -5514,7 +5514,7 @@ const WIKTIONARY_DIALECT_WORDS = [
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
     "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%82%84%E3%83%BC%E3%81%AA%E3%82%8C%E3%83%BC",
-    "subArea": "県内全域・その他"
+    "subArea": "首里・那覇（本島南部）地区"
   },
   {
     "id": "wk-0368",
@@ -5529,7 +5529,7 @@ const WIKTIONARY_DIALECT_WORDS = [
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
     "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%82%80%E3%81%99%E3%81%B6%E3%82%93",
-    "subArea": "県内全域・その他"
+    "subArea": "首里・那覇（本島南部）地区"
   },
   {
     "id": "wk-0369",
@@ -5544,7 +5544,7 @@ const WIKTIONARY_DIALECT_WORDS = [
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
     "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%82%84%E3%81%AA%E3%83%BC",
-    "subArea": "県内全域・その他"
+    "subArea": "首里・那覇（本島南部）地区"
   },
   {
     "id": "wk-0370",
@@ -5559,7 +5559,7 @@ const WIKTIONARY_DIALECT_WORDS = [
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
     "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%82%8F%E3%81%9F",
-    "subArea": "県内全域・その他"
+    "subArea": "薩摩地区"
   },
   {
     "id": "wk-0371",
@@ -5754,7 +5754,7 @@ const WIKTIONARY_DIALECT_WORDS = [
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
     "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%82%86%E3%83%BC%E3%82%8A%E3%83%BC",
-    "subArea": "県内全域・その他"
+    "subArea": "首里・那覇（本島南部）地区"
   },
   {
     "id": "wk-0384",
@@ -5799,7 +5799,7 @@ const WIKTIONARY_DIALECT_WORDS = [
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
     "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%82%8F%E3%81%8B%E3%81%95%E3%82%93",
-    "subArea": "県内全域・その他"
+    "subArea": "首里・那覇（本島南部）地区"
   },
   {
     "id": "wk-0387",
@@ -5814,7 +5814,7 @@ const WIKTIONARY_DIALECT_WORDS = [
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
     "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%82%92%E3%81%85%E3%83%BC%E3%82%93",
-    "subArea": "県内全域・その他"
+    "subArea": "首里・那覇（本島南部）地区"
   },
   {
     "id": "wk-0388",
@@ -5994,7 +5994,7 @@ const WIKTIONARY_DIALECT_WORDS = [
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
     "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%82%93%E3%81%AA%E3%81%97%E3%82%8B%E3%83%BC",
-    "subArea": "県内全域・その他"
+    "subArea": "首里・那覇（本島南部）地区"
   },
   {
     "id": "wk-0400",
@@ -6024,7 +6024,7 @@ const WIKTIONARY_DIALECT_WORDS = [
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
     "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%82%93%E3%81%B6%E3%81%97%E3%83%BC",
-    "subArea": "県内全域・その他"
+    "subArea": "首里・那覇（本島南部）地区"
   },
   {
     "id": "wk-0402",
@@ -6054,7 +6054,7 @@ const WIKTIONARY_DIALECT_WORDS = [
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
     "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%82%93%E3%83%BC%E3%81%A1%E3%81%83%E3%81%B0%E3%83%BC",
-    "subArea": "県内全域・その他"
+    "subArea": "首里・那覇（本島南部）地区"
   },
   {
     "id": "wk-0404",
@@ -6174,7 +6174,7 @@ const WIKTIONARY_DIALECT_WORDS = [
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
     "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%82%93%E3%81%98%E3%82%83%E3%82%8A%E3%82%80%E3%82%93",
-    "subArea": "県内全域・その他"
+    "subArea": "首里・那覇（本島南部）地区"
   },
   {
     "id": "wk-0412",
@@ -6204,7 +6204,7 @@ const WIKTIONARY_DIALECT_WORDS = [
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
     "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%82%A4%E3%83%B3%E3%83%81%E3%83%AA%E3%83%BC",
-    "subArea": "県内全域・その他"
+    "subArea": "首里・那覇（本島南部）地区"
   },
   {
     "id": "wk-0414",
@@ -6234,7 +6234,7 @@ const WIKTIONARY_DIALECT_WORDS = [
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
     "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E9%A6%96%E9%87%8C",
-    "subArea": "沖縄本島地区"
+    "subArea": "首里・那覇（本島南部）地区"
   },
   {
     "id": "wk-0416",
@@ -6264,7 +6264,7 @@ const WIKTIONARY_DIALECT_WORDS = [
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
     "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%82%B4%E3%83%BC%E3%83%A4%E3%83%BC",
-    "subArea": "県内全域・その他"
+    "subArea": "首里・那覇（本島南部）地区"
   },
   {
     "id": "wk-0418",
@@ -6294,7 +6294,7 @@ const WIKTIONARY_DIALECT_WORDS = [
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
     "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%8B%E3%82%8B",
-    "subArea": "県内全域・その他"
+    "subArea": "道央（札幌・石狩）地区"
   },
   {
     "id": "wk-0420",
@@ -6309,7 +6309,7 @@ const WIKTIONARY_DIALECT_WORDS = [
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
     "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%8A%E3%81%A8%E3%81%A4%E3%81%84",
-    "subArea": "県内全域・その他"
+    "subArea": "山の手（23区西部）地区"
   },
   {
     "id": "wk-0421",
@@ -6414,7 +6414,7 @@ const WIKTIONARY_DIALECT_WORDS = [
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
     "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%AA%E3%82%93%E3%81%BC",
-    "subArea": "県内全域・その他"
+    "subArea": "道央（札幌・石狩）地区"
   },
   {
     "id": "wk-0428",
@@ -6459,7 +6459,7 @@ const WIKTIONARY_DIALECT_WORDS = [
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
     "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%BB%E3%81%92%E3%82%8B",
-    "subArea": "県内全域・その他"
+    "subArea": "中越・長岡地区"
   },
   {
     "id": "wk-0431",
@@ -6564,7 +6564,7 @@ const WIKTIONARY_DIALECT_WORDS = [
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
     "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E9%9B%A2%E5%90%88",
-    "subArea": "県内全域・その他"
+    "subArea": "安芸（広島市・西部）地区"
   },
   {
     "id": "wk-0438",
@@ -6639,7 +6639,7 @@ const WIKTIONARY_DIALECT_WORDS = [
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
     "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%8B%E3%81%86",
-    "subArea": "県内全域・その他"
+    "subArea": "道央（札幌・石狩）地区"
   },
   {
     "id": "wk-0443",
@@ -6654,7 +6654,7 @@ const WIKTIONARY_DIALECT_WORDS = [
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
     "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%BE%E3%81%84",
-    "subArea": "県内全域・その他"
+    "subArea": "美濃・岐阜（西濃含む）地区"
   },
   {
     "id": "wk-0444",
@@ -6669,7 +6669,7 @@ const WIKTIONARY_DIALECT_WORDS = [
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
     "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%88%E3%82%89%E3%81%84",
-    "subArea": "県内全域・その他"
+    "subArea": "国中（甲府盆地）地区"
   },
   {
     "id": "wk-0445",
@@ -6684,7 +6684,7 @@ const WIKTIONARY_DIALECT_WORDS = [
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
     "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%84%E3%81%8D%E3%82%8B",
-    "subArea": "県内全域・その他"
+    "subArea": "美濃・岐阜（西濃含む）地区"
   },
   {
     "id": "wk-0446",
@@ -6699,7 +6699,7 @@ const WIKTIONARY_DIALECT_WORDS = [
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
     "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%93%E3%82%8F%E3%81%84",
-    "subArea": "県内全域・その他"
+    "subArea": "道央（札幌・石狩）地区"
   },
   {
     "id": "wk-0447",
@@ -6714,7 +6714,7 @@ const WIKTIONARY_DIALECT_WORDS = [
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
     "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%82%88%E3%81%86%E3%81%8B%E3%81%84",
-    "subArea": "県内全域・その他"
+    "subArea": "薩摩地区"
   },
   {
     "id": "wk-0448",
@@ -8154,7 +8154,7 @@ const WIKTIONARY_DIALECT_WORDS = [
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
     "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%86%E3%82%8B%E3%82%81",
-    "subArea": "県内全域・その他"
+    "subArea": "下越・新潟地区"
   },
   {
     "id": "wk-0544",
@@ -8424,7 +8424,7 @@ const WIKTIONARY_DIALECT_WORDS = [
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
     "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%98%E3%82%87%E3%81%A3%E3%81%B4%E3%82%93",
-    "subArea": "県内全域・その他"
+    "subArea": "道東（十勝・釧路・根室）地区"
   },
   {
     "id": "wk-0562",

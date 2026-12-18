@@ -1709,6 +1709,45 @@ textarea {
   font-weight: 800;
 }
 
+.subarea-map-pin {
+  cursor: pointer;
+}
+
+.subarea-map-pin:focus {
+  outline: none;
+}
+
+.subarea-pin-bg {
+  fill: var(--bg-card);
+  fill-opacity: 0.94;
+  stroke: var(--ink-rule);
+  transition: fill 0.14s ease, stroke 0.14s ease;
+}
+
+.subarea-pin-text {
+  font-family: var(--font-heading);
+  font-weight: 800;
+  fill: var(--text-main);
+  pointer-events: none;
+  user-select: none;
+}
+
+.subarea-map-pin:hover .subarea-pin-bg,
+.subarea-map-pin:focus-visible .subarea-pin-bg {
+  fill: var(--bg-soft);
+  stroke: var(--accent);
+}
+
+.subarea-map-pin.is-active .subarea-pin-bg {
+  fill: var(--accent);
+  fill-opacity: 0.98;
+  stroke: var(--on-primary);
+}
+
+.subarea-map-pin.is-active .subarea-pin-text {
+  fill: var(--on-primary);
+}
+
 .inset-label {
   font-weight: 700;
   fill: var(--text-muted);

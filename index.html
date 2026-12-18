@@ -10,20 +10,20 @@
       href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;800&family=Shippori+Mincho:wght@600;700;800&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="./style.css?v=20261218-2" />
+    <link rel="stylesheet" href="./style.css?v=20261218-3" />
     <!-- マスターデータ・47都道府県SVGパス・変換エンジンを読み込み、次にアプリ本体（script.js）を読み込みます -->
-    <script src="./data.js?v=20261218-2" defer></script>
-    <script src="./japan-map-paths.js?v=20261218-2" defer></script>
-    <script src="./wiktionary-data.js?v=20261218-2" defer></script>
-    <script src="./translator.js?v=20261218-2" defer></script>
-    <script src="./script.js?v=20261218-2" defer></script>
+    <script src="./data.js?v=20261218-3" defer></script>
+    <script src="./japan-map-paths.js?v=20261218-3" defer></script>
+    <script src="./wiktionary-data.js?v=20261218-3" defer></script>
+    <script src="./translator.js?v=20261218-3" defer></script>
+    <script src="./script.js?v=20261218-3" defer></script>
   </head>
   <body>
     <div class="app-shell">
       <!-- ==================== 活版手帖マストヘッド ==================== -->
       <header class="app-header">
         <div class="masthead-colophon">
-          <span class="colophon-meta">四十七都道府県・一三四地区 ことば組版</span>
+          <span id="colophon-meta-text" class="colophon-meta">47都道府県・178地区 ことば組版</span>
           <div
             id="theme-switcher"
             class="edition-switcher"
@@ -63,7 +63,7 @@
             </button>
             <button type="button" class="nav-tab" data-tab="dictionary">
               <span>言葉図鑑</span>
-              <span id="header-checked-badge" class="nav-badge">0/730</span>
+              <span id="header-checked-badge" class="nav-badge">0/959</span>
             </button>
             <button type="button" class="nav-tab" data-tab="quiz">
               <span>四択問答</span>
@@ -233,7 +233,7 @@
               </div>
               <div class="progress-summary">
                 <span id="dict-progress-count" class="progress-count">
-                  0 / 730 語チェック済み
+                  0 / 959 語チェック済み
                 </span>
                 <span id="dict-progress-percent" class="progress-percent">0%</span>
               </div>
@@ -320,7 +320,7 @@
 
           <div class="result-count-bar">
             <span>
-              該当件数：<strong id="result-count-num">730</strong> 語
+              該当件数：<strong id="result-count-num">959</strong> 語
             </span>
             <button
               type="button"
