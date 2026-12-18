@@ -10,13 +10,13 @@
       href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;800&family=Shippori+Mincho:wght@600;700;800&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="./style.css?v=20261218-1" />
+    <link rel="stylesheet" href="./style.css?v=20261218-2" />
     <!-- マスターデータ・47都道府県SVGパス・変換エンジンを読み込み、次にアプリ本体（script.js）を読み込みます -->
-    <script src="./data.js?v=20261218-1" defer></script>
-    <script src="./japan-map-paths.js?v=20261218-1" defer></script>
-    <script src="./wiktionary-data.js?v=20261218-1" defer></script>
-    <script src="./translator.js?v=20261218-1" defer></script>
-    <script src="./script.js?v=20261218-1" defer></script>
+    <script src="./data.js?v=20261218-2" defer></script>
+    <script src="./japan-map-paths.js?v=20261218-2" defer></script>
+    <script src="./wiktionary-data.js?v=20261218-2" defer></script>
+    <script src="./translator.js?v=20261218-2" defer></script>
+    <script src="./script.js?v=20261218-2" defer></script>
   </head>
   <body>
     <div class="app-shell">
@@ -49,7 +49,10 @@
           </button>
 
           <nav class="nav-tabs" aria-label="メインメニュー">
-            <button type="button" class="nav-tab is-primary-tab is-active" data-tab="translate">
+            <button type="button" class="nav-tab is-active" data-tab="home">
+              <span>ホーム</span>
+            </button>
+            <button type="button" class="nav-tab is-primary-tab" data-tab="translate">
               <span>方言変換</span>
             </button>
             <button type="button" class="nav-tab" data-tab="checker">
@@ -73,8 +76,18 @@
       </header>
 
       <main class="main-container">
+        <!-- ==================== ホーム画面 ==================== -->
+        <section id="tab-home" class="page-section home-page" aria-label="ホーム画面"></section>
+
         <!-- ==================== 主画面：方言変換 ==================== -->
-        <section id="tab-translate" class="page-section translate-page-wrap" aria-label="方言変換画面">
+        <section id="tab-translate" class="page-section translate-page-wrap" aria-label="方言変換画面" hidden>
+          <div class="page-topbar">
+            <button type="button" class="back-home-btn" data-go-home>
+              ← ホームへ戻る
+            </button>
+            <span class="page-topbar-title">方言変換</span>
+          </div>
+
           <div id="translate-container"></div>
         </section>
 
@@ -87,7 +100,7 @@
         >
           <div class="page-topbar">
             <button type="button" class="back-home-btn" data-go-home>
-              ← 方言変換へ戻る
+              ← ホームへ戻る
             </button>
             <span class="page-topbar-title">方言判定</span>
           </div>
@@ -99,7 +112,7 @@
         <section id="tab-map" class="page-section" aria-label="方言マップ画面" hidden>
           <div class="page-topbar">
             <button type="button" class="back-home-btn" data-go-home>
-              ← 方言変換へ戻る
+              ← ホームへ戻る
             </button>
             <button type="button" id="map-return-quiz-btn" class="back-quiz-btn" hidden>
               ← クイズ結果へ戻る
@@ -208,7 +221,7 @@
         >
           <div class="page-topbar">
             <button type="button" class="back-home-btn" data-go-home>
-              ← 方言変換へ戻る
+              ← ホームへ戻る
             </button>
             <span class="page-topbar-title">言葉図鑑</span>
           </div>
@@ -332,7 +345,7 @@
         >
           <div class="page-topbar">
             <button type="button" class="back-home-btn" data-go-home>
-              ← 方言変換へ戻る
+              ← ホームへ戻る
             </button>
             <span class="page-topbar-title">四択問答</span>
           </div>
@@ -351,7 +364,7 @@
         >
           <div class="page-topbar">
             <button type="button" class="back-home-btn" data-go-home>
-              ← 方言変換へ戻る
+              ← ホームへ戻る
             </button>
             <span class="page-topbar-title">語彙追加・外部連携</span>
           </div>

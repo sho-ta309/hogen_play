@@ -118,7 +118,7 @@ function saveStringStorage(key, value) {
    2. アプリ全体の状態（State）
    ============================================================ */
 
-const VALID_TABS = ["translate", "checker", "map", "dictionary", "quiz", "manage"];
+const VALID_TABS = ["home", "translate", "checker", "map", "dictionary", "quiz", "manage"];
 const DICT_PAGE_SIZE = 24;
 
 function normalizeThemeName(themeName) {
@@ -127,7 +127,7 @@ function normalizeThemeName(themeName) {
 }
 
 const state = {
-  activeTab: "translate",
+  activeTab: "home",
   theme: normalizeThemeName(loadStringStorage(STORAGE_KEYS.theme, "kinari")),
   pickupWordId: DEFAULT_DIALECT_WORDS[0].id,
   activeModalWordId: null,
@@ -336,6 +336,7 @@ function toggleWordChecked(wordId) {
   }
   saveJsonStorage(STORAGE_KEYS.checked, state.checkedWordIds);
   renderHeader();
+  if (state.activeTab === "home") renderHome();
   if (state.activeTab === "translate") renderTranslate();
   if (state.activeTab === "map") renderRegionDetail();
   if (state.activeTab === "checker") renderChecker();
@@ -355,27 +356,26 @@ function pickRandomPickupWord() {
 }
 
 /**
- * 画面タブを切り替えます。URLのハッシュ（#translate, #map など）も更新するため、
+ * 画面タブを切り替えます。URLのハッシュ（#home, #translate, #map など）も更新するため、
  * ブラウザの「戻る」「進む」ボタンでも移動できます。
  */
 function switchTab(tabName, updateHash = true) {
-  const normalized = tabName === "home" ? "translate" : tabName;
-  const targetTab = VALID_TABS.includes(normalized) ? normalized : "translate";
+  const targetTab = VALID_TABS.includes(tabName) ? tabName : "home";
   state.activeTab = targetTab;
 
   for (const id of VALID_TABS) {
     const el = document.getElementById(`tab-${id}`);
     if (el) el.hidden = id !== targetTab;
   }
-  const legacyHome = document.getElementById("tab-home");
-  if (legacyHome) legacyHome.hidden = true;
 
   if (updateHash && window.location.hash !== `#${targetTab}`) {
     window.location.hash = targetTab;
   }
 
   renderHeader();
-  if (targetTab === "translate") {
+  if (targetTab === "home") {
+    renderHome();
+  } else if (targetTab === "translate") {
     renderTranslate();
   } else if (targetTab === "map") {
     renderMap();
@@ -501,6 +501,7 @@ function renderHome() {
   const checkedCount = state.checkedWordIds.filter((id) =>
     allWords.some((w) => w.id === id)
   ).length;
+  const quizSummary = getActiveQuizResultSummary();
 
   let pickup = allWords.find((w) => w.id === state.pickupWordId);
   if (!pickup && allWords.length > 0) {
@@ -510,232 +511,144 @@ function renderHome() {
   const pickupRegion = pickup ? REGION_BY_ID[pickup.regionId] : null;
   const pickupCat = pickup ? CATEGORY_BY_ID[pickup.category] : null;
   const pickupSubArea = pickup ? getWordSubArea(pickup) : "";
-  const canSpeak = isSpeechSupported();
 
-  const calloutsHtml = HOME_ATLAS_CALLOUTS.map(
-    (c) => `
-      <button
-        type="button"
-        class="home-atlas-callout"
-        style="${c.posStyle}"
-        data-atlas-pref="${escapeHtml(c.prefecture)}"
-        data-atlas-subarea="${escapeHtml(c.subArea)}"
-      >
-        <span class="atlas-callout-word">${escapeHtml(c.word)}</span>
-        <span class="atlas-callout-place">${escapeHtml(c.place)}</span>
+  const menuItems = [
+    {
+      tab: "translate",
+      num: "一",
+      title: "方言変換",
+      desc: "自分の文章を好きな地域の方言に変換（自動判定・音声入力対応）",
+      badge: "",
+    },
+    {
+      tab: "checker",
+      num: "二",
+      title: "方言判定",
+      desc: "聞いた言葉から使われている地域や似た表現を検索",
+      badge: "",
+    },
+    {
+      tab: "map",
+      num: "三",
+      title: "日本地図",
+      desc: "地方から都道府県・地区へと拡大して方言を一覧",
+      badge: "47都道府県",
+    },
+    {
+      tab: "dictionary",
+      num: "四",
+      title: "言葉図鑑",
+      desc: "地域・地区・カテゴリ・キーワードで方言を検索",
+      badge: `${checkedCount}/${allWords.length}`,
+    },
+    {
+      tab: "quiz",
+      num: "五",
+      title: "四択問答",
+      desc: "意味・都道府県・方言区画を4択クイズで出題",
+      badge: quizSummary ? `前回 ${quizSummary.score}/${quizSummary.total}` : "",
+    },
+    {
+      tab: "manage",
+      num: "六",
+      title: "語彙追加",
+      desc: "地元の方言の登録やCSV・外部URL連携",
+      badge: "",
+    },
+  ];
+
+  const menuHtml = menuItems
+    .map(
+      (item) => `
+      <button type="button" class="home-menu-row-btn" data-nav="${item.tab}">
+        <span class="home-menu-row-num" aria-hidden="true">${item.num}</span>
+        <span class="home-menu-row-body">
+          <span class="home-menu-row-title">${escapeHtml(item.title)}</span>
+          <span class="home-menu-row-desc">${escapeHtml(item.desc)}</span>
+        </span>
+        <span class="home-menu-row-right">
+          ${
+            item.badge
+              ? `<span class="home-menu-row-badge">${escapeHtml(item.badge)}</span>`
+              : ""
+          }
+          <span class="home-menu-row-arrow" aria-hidden="true">→</span>
+        </span>
       </button>
     `
-  ).join("");
+    )
+    .join("");
+
+  const pickupHtml = pickup
+    ? `
+      <details class="ui-disclosure home-pickup-disclosure">
+        <summary class="ui-disclosure-summary">
+          <span class="disclosure-when-closed">今日のことば抄：${escapeHtml(pickup.word)}（${escapeHtml(pickup.prefecture)}）</span>
+          <span class="disclosure-when-open">今日のことば抄を閉じる</span>
+        </summary>
+        <div class="ui-disclosure-body" style="margin-top:10px;">
+          <div class="pickup-word-box is-tappable-card" data-open-word-modal="${escapeHtml(pickup.id)}">
+            <div class="pickup-header">
+              <div class="pickup-top-tags" style="margin-bottom:0;">
+                ${
+                  pickupRegion
+                    ? `<span class="dict-region-tag" style="background-color:${pickupRegion.color};border-color:${pickupRegion.activeColor}">${escapeHtml(pickupRegion.shortName)}</span>`
+                    : ""
+                }
+                <span class="category-tag">${escapeHtml(pickup.prefecture)}</span>
+                ${
+                  !isWholePrefSubArea(pickupSubArea)
+                    ? `<span class="category-tag is-subarea">${escapeHtml(pickupSubArea)}</span>`
+                    : ""
+                }
+                ${
+                  pickupCat
+                    ? `<span class="category-tag">${escapeHtml(pickupCat.name)}</span>`
+                    : ""
+                }
+              </div>
+              <button type="button" id="pickup-shuffle-btn" class="icon-action-btn">
+                別の方言
+              </button>
+            </div>
+            <div class="pickup-word-row" style="margin-top:8px;">
+              <div class="pickup-word">${escapeHtml(pickup.word)}</div>
+              <div class="pickup-meaning" style="margin-top:0;">意味：${escapeHtml(pickup.meaning)}</div>
+            </div>
+            ${
+              hasRealExample(pickup)
+                ? `<div class="pickup-example">例：「${escapeHtml(pickup.example)}」</div>`
+                : pickup.note
+                ? `<div class="pickup-example">${escapeHtml(pickup.note)}</div>`
+                : ""
+            }
+            <div class="card-tap-hint">タップで詳しい解説を開く</div>
+          </div>
+        </div>
+      </details>
+    `
+    : "";
 
   container.innerHTML = `
-    <!-- ヒーロー：左に辞典見出し・統計、右に日本列島ことば図ビジュアル -->
-    <section class="card home-hero">
-      <div class="home-hero-copy">
-        <div class="home-seal-row">
-          <span class="home-seal-tag">全国ことば地図帳</span>
-          <span class="home-kicker">四十七都道府県・${totalSubAreas}地区対応</span>
+    <div class="home-index-shell">
+      <header class="card home-intro">
+        <div class="home-intro-kicker">四十七都道府県・一三四地区 ことば目録</div>
+        <h1 class="home-intro-title">方言手帖</h1>
+        <p class="home-intro-sub">使う機能を選んで開始してください</p>
+        <div class="home-intro-meta">
+          <span>収録語彙 <strong>${allWords.length}</strong> 語</span>
+          <span aria-hidden="true">／</span>
+          <span>対応地域 <strong>47</strong> 都道府県・<strong>${totalSubAreas}</strong> 地区</span>
+          <span aria-hidden="true">／</span>
+          <span>習得済み <strong>${checkedCount}</strong> 語</span>
         </div>
-        <h1 class="home-hero-title">列島のことばを、<br />地図と辞典でたどる。</h1>
-        <p class="home-hero-desc">
-          北の「なまら」から南の「ちゅら」まで、風土と暮らしに根ざした日本の方言をまとめました。
-          地方・県・地区へと段階的に拡大できる実寸地図のほか、発音の近さから地域を調べる判定機能、図鑑、4択クイズを備えています。
-        </p>
+      </header>
 
-        <div class="home-hero-actions">
-          <button type="button" class="btn-primary home-cta-btn" data-nav="map">
-            地図からことばを探す →
-          </button>
-          <button type="button" class="btn-secondary home-cta-btn" data-nav="checker">
-            言葉から地域を判定する
-          </button>
-        </div>
+      <nav class="home-vertical-menu" aria-label="機能一覧">
+        ${menuHtml}
+      </nav>
 
-        <dl class="home-metrics-strip">
-          <div class="home-metric-item">
-            <dt>収録方言</dt>
-            <dd><strong>${allWords.length}</strong> 語</dd>
-          </div>
-          <div class="home-metric-item">
-            <dt>対応地域</dt>
-            <dd><strong>47</strong> 都道府県</dd>
-          </div>
-          <div class="home-metric-item">
-            <dt>県内地区分類</dt>
-            <dd><strong>${totalSubAreas}</strong> 地区</dd>
-          </div>
-          <div class="home-metric-item">
-            <dt>習得済み</dt>
-            <dd><strong>${checkedCount}</strong> 語</dd>
-          </div>
-        </dl>
-      </div>
-
-      <div class="home-atlas-panel">
-        <div class="home-atlas-header">
-          <span class="home-atlas-caption">列島ことば図 ― 気になる札をクリックして拡大表示</span>
-        </div>
-        <div class="home-atlas-visual">
-          ${buildHomeAtlasSvgMarkup()}
-          ${calloutsHtml}
-        </div>
-      </div>
-    </section>
-
-    <!-- 6つのメイン機能（辞典索引スタイル） -->
-    <div class="home-menu-grid">
-      <article class="card home-menu-card">
-        <div class="home-menu-index-row">
-          <span class="home-menu-num">01</span>
-          <span class="home-menu-kicker">実寸シルエット地図</span>
-        </div>
-        <h2 class="home-menu-title">方言マップ</h2>
-        <p class="home-menu-desc">
-          全国地図から10方言区画へ拡大し、さらに県を選んで「〇〇地区」ごとの細かな言葉まで見比べられます。
-        </p>
-        <button type="button" class="btn-primary home-menu-btn" data-nav="map">
-          マップを開く →
-        </button>
-      </article>
-
-      <article class="card home-menu-card">
-        <div class="home-menu-index-row">
-          <span class="home-menu-num">02</span>
-          <span class="home-menu-kicker">音韻・語尾・類似検索</span>
-        </div>
-        <h2 class="home-menu-title">方言判定・類似検索</h2>
-        <p class="home-menu-desc">
-          聞いた言葉や短いフレーズから「どこの方言か」「どこの表現と音が似ているか」を分析し、地図で場所を確認できます。
-        </p>
-        <button type="button" class="btn-primary home-menu-btn" data-nav="checker">
-          言葉を調べる →
-        </button>
-      </article>
-
-      <article class="card home-menu-card">
-        <div class="home-menu-index-row">
-          <span class="home-menu-num">03</span>
-          <span class="home-menu-kicker">双方向の方言変換</span>
-        </div>
-        <h2 class="home-menu-title">方言変換</h2>
-        <p class="home-menu-desc">
-          自分の地域の文章を打ち込み、変換したい都道府県を選ぶことで、その土地の語彙や語尾に合わせた文章へ変換します。
-        </p>
-        <button type="button" class="btn-primary home-menu-btn" data-nav="translate">
-          言葉を変換する →
-        </button>
-      </article>
-
-      <article class="card home-menu-card">
-        <div class="home-menu-index-row">
-          <span class="home-menu-num">04</span>
-          <span class="home-menu-kicker">都道府県・地区・カテゴリ別</span>
-        </div>
-        <h2 class="home-menu-title">方言図鑑</h2>
-        <p class="home-menu-desc">
-          都道府県だけでなく「津軽地区」「播州地区」など細かな地区名やキーワードから方言を引ける辞典です。
-        </p>
-        <button type="button" class="btn-primary home-menu-btn" data-nav="dictionary">
-          図鑑を見る →
-        </button>
-      </article>
-
-      <article class="card home-menu-card">
-        <div class="home-menu-index-row">
-          <span class="home-menu-num">05</span>
-          <span class="home-menu-kicker">意味当て・区画当て・県当て</span>
-        </div>
-        <h2 class="home-menu-title">4択クイズ</h2>
-        <p class="home-menu-desc">
-          意味や使用地域を4択で出題。収録されている方言データからランダムに問題を作成します。
-        </p>
-        <button type="button" class="btn-primary home-menu-btn" data-nav="quiz">
-          クイズに挑戦 →
-        </button>
-      </article>
-
-      <article class="card home-menu-card">
-        <div class="home-menu-index-row">
-          <span class="home-menu-num">06</span>
-          <span class="home-menu-kicker">語彙登録・CSV・外部連携</span>
-        </div>
-        <h2 class="home-menu-title">データ追加・連携</h2>
-        <p class="home-menu-desc">
-          地元の方言を手動で登録したり、CSV・JSON・スプレッドシートと連携して自分だけの方言辞典を育てられます。
-        </p>
-        <button type="button" class="btn-primary home-menu-btn" data-nav="manage">
-          追加・連携を開く →
-        </button>
-      </article>
-    </div>
-
-    <!-- 下段：今日のおすすめ方言 + データ追加・連携案内 -->
-    <div class="home-bottom-grid">
-      <article class="card home-pickup-card">
-        <div class="pickup-header">
-          <div>
-            <h2 class="section-title">今日のことば抄</h2>
-            <p class="section-subtitle">収録語彙からランダムに1語を取り上げます</p>
-          </div>
-          <button type="button" id="pickup-shuffle-btn" class="btn-secondary" style="flex:0 0 auto;min-width:auto;">
-            別の方言を見る
-          </button>
-        </div>
-
-        ${
-          pickup
-            ? `<div class="pickup-word-box is-tappable-card" data-open-word-modal="${escapeHtml(pickup.id)}">
-                <div class="pickup-top-tags">
-                  ${
-                    pickupRegion
-                      ? `<span class="dict-region-tag" style="background-color:${pickupRegion.color};border-color:${pickupRegion.activeColor}">${escapeHtml(pickupRegion.name)}</span>`
-                      : ""
-                  }
-                  <span class="category-tag">${escapeHtml(pickup.prefecture)}</span>
-                  ${
-                    !isWholePrefSubArea(pickupSubArea)
-                      ? `<span class="category-tag is-subarea">${escapeHtml(pickupSubArea)}</span>`
-                      : ""
-                  }
-                  ${
-                    pickupCat
-                      ? `<span class="category-tag">${escapeHtml(pickupCat.name)}</span>`
-                      : ""
-                  }
-                </div>
-                <div class="pickup-word-row">
-                  <div class="pickup-word">${escapeHtml(pickup.word)}</div>
-                  ${
-                    canSpeak
-                      ? `<button type="button" class="icon-action-btn" data-speak="${escapeHtml(hasRealExample(pickup) ? pickup.example : pickup.word)}">音声で聞く</button>`
-                      : ""
-                  }
-                </div>
-                <div class="pickup-meaning">意味：${escapeHtml(pickup.meaning)}</div>
-                ${
-                  hasRealExample(pickup)
-                    ? `<div class="pickup-example">例：「${escapeHtml(pickup.example)}」</div>`
-                    : `<div class="pickup-example">${escapeHtml(pickup.note || `${pickup.prefecture}で使われる言葉です。`)}</div>`
-                }
-                <div class="card-tap-hint">タップで詳しい解説を開く</div>
-              </div>`
-            : ""
-        }
-      </article>
-
-      <article class="card home-manage-card">
-        <div>
-          <h2 class="section-title">語彙の追加・外部連携</h2>
-          <p class="section-subtitle">地域や地区ごとの言葉を自分で追記できます</p>
-        </div>
-        <ul class="manage-banner-list">
-          <li><strong>1語ずつ登録</strong>：都道府県と地区（〇〇地区）を指定して記録</li>
-          <li><strong>CSV / JSON 取込</strong>：Excel等で作った語彙表をまとめて反映</li>
-          <li><strong>スプレッドシート / GitHub 連携</strong>：公開URLから自動読込</li>
-        </ul>
-        <button type="button" class="btn-secondary" data-nav="manage">
-          データ追加・連携画面へ →
-        </button>
-      </article>
+      ${pickupHtml}
     </div>
   `;
 }
@@ -746,6 +659,8 @@ function renderHome() {
 
 let currentMapViewBox = null;
 let mapZoomAnimFrame = null;
+let mapHoverLockedUntilMove = false;
+let mapHoverLockPos = null;
 
 function isSinglePrefRegion(regionId) {
   return PREFECTURES.filter((p) => p.regionId === regionId).length <= 1;
@@ -756,6 +671,9 @@ function zoomToNational() {
   state.isMapPanelOpen = false;
   state.selectedPrefecture = null;
   state.selectedSubArea = "all";
+  state.hoveredPrefCode = null;
+  mapHoverLockedUntilMove = false;
+  mapHoverLockPos = null;
   renderMap();
 }
 
@@ -765,6 +683,9 @@ function zoomToRegion(regionId, openPanel = true) {
   state.selectedSubArea = "all";
   state.detailVisibleLimit = 15;
   state.isMapPanelOpen = openPanel;
+  state.hoveredPrefCode = null;
+  mapHoverLockedUntilMove = true;
+  mapHoverLockPos = null;
 
   const regionPrefs = PREFECTURES.filter((p) => p.regionId === targetRegion.id);
   if (regionPrefs.length === 1) {
@@ -792,6 +713,9 @@ function zoomToPrefecture(prefName, subArea = "all") {
   state.detailSubTab = "words";
   state.detailVisibleLimit = 15;
   state.isMapPanelOpen = true;
+  state.hoveredPrefCode = null;
+  mapHoverLockedUntilMove = true;
+  mapHoverLockPos = null;
 
   renderMap();
   renderRegionDetail();
@@ -954,7 +878,7 @@ function updateMapStatusBar() {
   if (hoveredPref) {
     const region = REGION_BY_ID[hoveredPref.regionId];
     if (state.mapZoomLevel === "national") {
-      bar.innerHTML = `<strong>${escapeHtml(hoveredPref.name)}</strong>（${escapeHtml(region.name)}）― クリックで地方を拡大`;
+      bar.innerHTML = `<strong>${escapeHtml(region.name)}</strong>（${escapeHtml(hoveredPref.name)}付近）― クリックで地方全体を表示`;
     } else if (
       state.mapZoomLevel === "region" &&
       hoveredPref.regionId === state.selectedRegionId
@@ -972,7 +896,7 @@ function updateMapStatusBar() {
     bar.textContent = "地方をクリックすると拡大します";
   } else if (state.mapZoomLevel === "region") {
     const reg = REGION_BY_ID[state.selectedRegionId];
-    bar.innerHTML = `<strong>${escapeHtml(reg.name)}</strong> ― 県をクリックでさらに拡大`;
+    bar.innerHTML = `<strong>${escapeHtml(reg.name)}</strong>（地方全体を表示中）― 県をクリックでさらに絞り込み`;
   } else {
     const reg = REGION_BY_ID[state.selectedRegionId];
     bar.innerHTML = `<strong>${escapeHtml(state.selectedPrefecture)}</strong>（${escapeHtml(reg.shortName)}）`;
@@ -1057,6 +981,31 @@ function renderMapZoomNav() {
   `;
 }
 
+function applyMapHoverClasses() {
+  const svg = document.getElementById("japan-map");
+  if (!svg) return;
+  svg.querySelectorAll(".pref-shape-group").forEach((el) => {
+    el.classList.remove("is-hovered-region", "is-hovered-pref");
+  });
+
+  if (!state.hoveredPrefCode) return;
+  const hoveredPref = PREF_BY_CODE[state.hoveredPrefCode];
+  if (!hoveredPref) return;
+
+  if (
+    state.mapZoomLevel === "national" ||
+    hoveredPref.regionId !== state.selectedRegionId
+  ) {
+    svg
+      .querySelectorAll(`.pref-shape-group[data-region-id="${hoveredPref.regionId}"]`)
+      .forEach((el) => el.classList.add("is-hovered-region"));
+  } else {
+    svg
+      .querySelectorAll(`.pref-shape-group[data-code="${state.hoveredPrefCode}"]`)
+      .forEach((el) => el.classList.add("is-hovered-pref"));
+  }
+}
+
 function renderMap() {
   const workspace = document.getElementById("map-workspace");
   if (workspace) {
@@ -1110,8 +1059,10 @@ function renderMap() {
     const insetOpacity =
       isNational || state.selectedRegionId === "ryukyu" ? 1 : 0.28;
 
+    svg.dataset.zoom = state.mapZoomLevel;
+
     let svgContent = `
-      <g class="okinawa-inset-frame pref-shape-group" data-code="47" style="opacity:${insetOpacity}" role="button" tabindex="0" aria-label="沖縄県（琉球方言）">
+      <g class="okinawa-inset-frame pref-shape-group" data-code="47" data-region-id="ryukyu" style="opacity:${insetOpacity}" role="button" tabindex="0" aria-label="沖縄県（琉球方言）">
         <rect class="okinawa-inset-rect" x="${inset.x}" y="${inset.y}" width="${inset.width}" height="${inset.height}" rx="8"
           fill="var(--map-inset-bg)" fill-opacity="0.92" stroke="var(--map-inset-stroke)" stroke-width="${(1.6 * strokeScale).toFixed(2)}" stroke-dasharray="5 4" />
         <text x="${inset.labelX}" y="${inset.labelY}" class="inset-label" font-size="${Math.max(5.5, 11 * strokeScale).toFixed(1)}">沖縄・南西諸島</text>
@@ -1141,10 +1092,11 @@ function renderMap() {
       const region = REGION_BY_ID[pref.regionId];
 
       const isActiveRegion = pref.regionId === state.selectedRegionId;
+      const isRegionSelected =
+        state.mapZoomLevel === "region" && isActiveRegion;
       const isPrefSelected =
         state.mapZoomLevel === "prefecture" &&
         state.selectedPrefecture === pref.name;
-      const isHovered = state.hoveredPrefCode === pref.code;
       const matchesMacro =
         state.macroFilter === "all" || region.macroGroup === state.macroFilter;
 
@@ -1158,26 +1110,34 @@ function renderMap() {
           fillColor = "var(--map-inactive-fill)";
           strokeColor = "var(--map-inactive-stroke)";
           strokeWidth = 0.85 * strokeScale;
-          opacity = isHovered ? 0.92 : 0.72;
+          opacity = 0.68;
         } else if (isPrefSelected) {
           fillColor = region.activeColor;
           strokeColor = "var(--text-main)";
           strokeWidth = 2.4 * strokeScale;
           opacity = 1;
-        } else {
-          fillColor = isHovered ? region.activeColor : region.color;
-          strokeColor = isHovered ? "var(--primary)" : "var(--map-stroke)";
-          strokeWidth = (isHovered ? 1.8 : 1.15) * strokeScale;
+        } else if (isRegionSelected) {
+          // 地方表示中は地方内の全県を均一に選択表示する（特定の県だけ強調しない）
+          fillColor = region.color;
+          strokeColor = region.activeColor;
+          strokeWidth = 1.75 * strokeScale;
           opacity = 1;
+        } else {
+          fillColor = region.color;
+          strokeColor = "var(--map-stroke)";
+          strokeWidth = 1.15 * strokeScale;
+          opacity = 0.9;
         }
-      } else if (isHovered) {
-        fillColor = region.activeColor;
-        strokeColor = "var(--text-main)";
-        strokeWidth = 1.6 * strokeScale;
       }
 
+      const stateClass = isPrefSelected
+        ? "is-pref-selected"
+        : isRegionSelected
+        ? "is-region-selected"
+        : "";
+
       svgContent += `
-        <g class="pref-shape-group ${isPrefSelected ? "is-pref-selected" : ""}" data-code="${pref.code}" style="opacity:${opacity}" role="button" tabindex="0" aria-label="${escapeHtml(pref.name)}（${escapeHtml(region.name)}）">
+        <g class="pref-shape-group ${stateClass}" data-code="${pref.code}" data-region-id="${pref.regionId}" style="opacity:${opacity}" role="button" tabindex="0" aria-label="${escapeHtml(pref.name)}（${escapeHtml(region.name)}）">
           <path d="${geom.d}" fill="${fillColor}" stroke="${strokeColor}" stroke-width="${(pref.code === "47" ? strokeWidth * 0.85 : strokeWidth).toFixed(2)}" stroke-linejoin="round" class="pref-shape-path" />
         </g>
       `;
@@ -1246,6 +1206,7 @@ function renderMap() {
     }
 
     svg.innerHTML = svgContent;
+    applyMapHoverClasses();
     animateMapViewBox(svg, targetVb);
   }
 
@@ -1818,21 +1779,122 @@ function renderDictionary() {
    7. 4択クイズ（類義語重複ガード・3モード対応）
    ============================================================ */
 
+function formatQuizMeaningChoice(rawMeaning) {
+  let s = String(rawMeaning || "");
+  s = s.replace(/<math[^>]*>[\s\S]*?<\/math>/gi, "");
+  s = s.replace(/<[^>]+>/g, "");
+  s = s.replace(/^〔[^〕]*〕[。、・\s]*/, "");
+  s = s.replace(/^【[^】]*】[。、・\s]*/, "");
+  s = s.replace(/^（[^）]*）[。、・]+\s*/, "");
+  s = s.replace(/^\([^)]*\)[。、・\s]*/, "");
+  if (/^（[^）]*）/.test(s)) {
+    const rest = s.replace(/^（[^）]*）\s*/, "").trim();
+    if (rest.length >= 2 && !/^[のにがをはでと]/.test(rest)) {
+      s = rest;
+    }
+  }
+  s = s.replace(/。、|、。/g, "。");
+  s = s.replace(/、{2,}/g, "、");
+  s = s.replace(/。{2,}/g, "。");
+  s = s.replace(/・{2,}/g, "・");
+  s = s
+    .replace(/^[、。・,.;:：；\s]+/, "")
+    .replace(/[、。・,.;:：；\s]+$/, "");
+
+  const clauses = s
+    .split("。")
+    .map((c) => c.trim())
+    .filter(Boolean);
+  if (clauses.length >= 2) {
+    const two = `${clauses[0]}・${clauses[1]}`;
+    const twoPunctCount = (two.match(/[、。・,.;]/g) || []).length;
+    if (two.length <= 18 && twoPunctCount <= 2) {
+      s = two;
+    } else {
+      s = clauses[0];
+    }
+  } else if (clauses.length === 1) {
+    s = clauses[0];
+  }
+
+  const sepCount = (s.match(/[、・,]/g) || []).length;
+  if (sepCount >= 3 || s.length > 30) {
+    // 括弧外の読点で区切る
+    const parts = [];
+    let buf = "";
+    let depth = 0;
+    for (const ch of s) {
+      if (ch === "（" || ch === "(") depth += 1;
+      else if ((ch === "）" || ch === ")") && depth > 0) depth -= 1;
+      if ((ch === "、" || ch === ",") && depth === 0) {
+        if (buf.trim()) parts.push(buf.trim());
+        buf = "";
+      } else {
+        buf += ch;
+      }
+    }
+    if (buf.trim()) parts.push(buf.trim());
+
+    if (parts.length >= 2 && parts[0].length >= 2) {
+      const joined = `${parts[0]}・${parts[1]}`;
+      s = joined.length <= 26 ? joined : parts[0];
+    }
+  }
+
+  s = s
+    .replace(/^[、。・,.;:：；\s]+/, "")
+    .replace(/[、。・,.;:：；\s]+$/, "");
+  return s;
+}
+
+const VALID_QUIZ_PARTICLE_STARTS =
+  /^(?:できる|でかい|でっかい|でたらめ|でかける|でる|です|でも|のんびり|のはら|のむ|のる|のぼる|のぞく|にぎやか|にげる|にてる|にる|にわ|にがうり|がまん|がんばる|がっこう|がっかり|はずかしい|はいる|はしる|はなす|はやい|はら|はる|はく|はこぶ|はたらく|はれる|はえ|はさみ|とても|ともだち|とる|とまる|とぶ|とめる|とおい|とき|ところ|とんでもなく|へた|へや|へる|へん|へちま)/;
+
+function isValidQuizMeaningItem(item) {
+  const cleaned = formatQuizMeaningChoice(item?.meaning);
+  if (!cleaned || cleaned.length < 1 || cleaned.length > 42) return false;
+  if (/^[、。・,.;:：；\s]/.test(cleaned)) return false;
+  if (/[、。・]{2,}/.test(cleaned) || /[<>]/.test(cleaned) || cleaned.includes("…")) {
+    return false;
+  }
+  if (/^([（(][^）)]*[）)]|[【〔][^】〕]*[】〕])+$/.test(cleaned)) {
+    return false;
+  }
+  if (
+    /^(?:の|で|を|に|が|また[、。]|である$)/.test(cleaned) &&
+    !VALID_QUIZ_PARTICLE_STARTS.test(cleaned)
+  ) {
+    return false;
+  }
+  if (/のの|をて|がを|目がとき|植物をために|（草の生えた）な土地/.test(cleaned)) {
+    return false;
+  }
+  if ((cleaned.match(/[、。・,.;]/g) || []).length >= 3) {
+    return false;
+  }
+  return true;
+}
+
 function getQuizCandidates() {
   const allWords = getAllWords();
   const { mode, scope } = state.quiz;
+  let pool =
+    mode === "meaning"
+      ? allWords.filter((w) => isValidQuizMeaningItem(w))
+      : allWords;
+
   if (mode !== "meaning" || scope === "all") {
-    return allWords;
+    return pool;
   }
   if (scope.startsWith("region:")) {
     const regionId = scope.slice("region:".length);
-    return allWords.filter((w) => w.regionId === regionId);
+    return pool.filter((w) => w.regionId === regionId);
   }
   if (scope.startsWith("category:")) {
     const catId = scope.slice("category:".length);
-    return allWords.filter((w) => w.category === catId);
+    return pool.filter((w) => w.category === catId);
   }
-  return allWords;
+  return pool;
 }
 
 function buildQuizQuestions() {
@@ -1841,16 +1903,21 @@ function buildQuizQuestions() {
   const candidates = getQuizCandidates();
   const actualCount = Math.min(questionCount, candidates.length);
   const selectedWords = shuffleArray(candidates).slice(0, actualCount);
+  const validMeaningPool =
+    mode === "meaning"
+      ? allWords.filter((w) => isValidQuizMeaningItem(w))
+      : [];
 
   return selectedWords.map((wordItem) => {
     const region = REGION_BY_ID[wordItem.regionId] || DIALECT_REGIONS[0];
 
     if (mode === "meaning") {
-      const correctAnswer = wordItem.meaning;
+      const correctAnswer = formatQuizMeaningChoice(wordItem.meaning);
       // 同じ意味・同じsynonymGroupの単語は不正解の選択肢に混ぜない
       const pool = shuffleArray(
-        allWords.filter((other) => {
-          if (other.meaning === correctAnswer) return false;
+        validMeaningPool.filter((other) => {
+          const otherChoice = formatQuizMeaningChoice(other.meaning);
+          if (!otherChoice || otherChoice === correctAnswer) return false;
           if (
             wordItem.synonymGroup &&
             other.synonymGroup === wordItem.synonymGroup
@@ -1867,11 +1934,12 @@ function buildQuizQuestions() {
       );
 
       for (const candidate of pool) {
-        if (wrongChoices.includes(candidate.meaning)) continue;
+        const candidateChoice = formatQuizMeaningChoice(candidate.meaning);
+        if (!candidateChoice || wrongChoices.includes(candidateChoice)) continue;
         if (candidate.synonymGroup && usedGroups.has(candidate.synonymGroup)) {
           continue;
         }
-        wrongChoices.push(candidate.meaning);
+        wrongChoices.push(candidateChoice);
         if (candidate.synonymGroup) usedGroups.add(candidate.synonymGroup);
         if (wrongChoices.length === 3) break;
       }
@@ -1959,8 +2027,11 @@ function buildQuizHintText(currentQ, mode) {
     }
   } else {
     // meaning モード
-    forbidden.push(item.meaning, item.exampleMeaning);
-    for (const tok of String(item.meaning || "").split(/[・、。／/（）()\s「」『』]+/)) {
+    const formattedMeaning = formatQuizMeaningChoice(item.meaning);
+    forbidden.push(item.meaning, formattedMeaning, item.exampleMeaning);
+    for (const tok of `${item.meaning || ""} ${formattedMeaning}`.split(
+      /[・、。／/（）()\s「」『』]+/
+    )) {
       if (tok.length >= 2) forbidden.push(tok);
     }
   }
@@ -4198,7 +4269,7 @@ function ensureTranslateAndModalDom() {
     section.hidden = state.activeTab !== "translate";
     section.innerHTML = `
       <div class="page-topbar">
-        <button type="button" class="back-home-btn" data-go-home>← 方言変換へ戻る</button>
+        <button type="button" class="back-home-btn" data-go-home>← ホームへ戻る</button>
         <span class="page-topbar-title">方言変換</span>
       </div>
       <div id="translate-container"></div>
@@ -5040,7 +5111,7 @@ function setupEvents() {
   // ヘッダーナビゲーション & テーマ切り替え
   const brandBtn = document.getElementById("brand-btn");
   if (brandBtn) {
-    brandBtn.addEventListener("click", () => switchTab("translate"));
+    brandBtn.addEventListener("click", () => switchTab("home"));
   }
 
   const themeSwitcher = document.getElementById("theme-switcher");
@@ -5060,6 +5131,9 @@ function setupEvents() {
         state.isMapPanelOpen = false;
         state.selectedPrefecture = null;
         state.selectedSubArea = "all";
+        state.hoveredPrefCode = null;
+        mapHoverLockedUntilMove = false;
+        mapHoverLockPos = null;
       } else if (btn.dataset.tab === "checker") {
         state.checkerSamples = generateRandomCheckerSamples();
       }
@@ -5067,9 +5141,9 @@ function setupEvents() {
     });
   });
 
-  // 各ページの「← 方言変換へ戻る」ボタン
+  // 各ページの「← ホームへ戻る」ボタン
   document.querySelectorAll("[data-go-home]").forEach((btn) => {
-    btn.addEventListener("click", () => switchTab("translate"));
+    btn.addEventListener("click", () => switchTab("home"));
   });
 
   const mapReturnQuizBtn = document.getElementById("map-return-quiz-btn");
@@ -5095,7 +5169,7 @@ function setupEvents() {
     });
   }
 
-  // 旧ホーム画面互換イベント（DOMが存在する場合のみ）
+  // ホーム画面のイベント
   const homeEl = document.getElementById("tab-home");
   if (homeEl) {
     homeEl.addEventListener("click", (e) => {
@@ -5117,6 +5191,9 @@ function setupEvents() {
           state.isMapPanelOpen = false;
           state.selectedPrefecture = null;
           state.selectedSubArea = "all";
+          state.hoveredPrefCode = null;
+          mapHoverLockedUntilMove = false;
+          mapHoverLockPos = null;
         } else if (navBtn.dataset.nav === "checker") {
           state.checkerSamples = generateRandomCheckerSamples();
         }
@@ -5126,6 +5203,8 @@ function setupEvents() {
       if (e.target.closest("#pickup-shuffle-btn")) {
         pickRandomPickupWord();
         renderHome();
+        const pickupDetails = homeEl.querySelector(".home-pickup-disclosure");
+        if (pickupDetails) pickupDetails.open = true;
         return;
       }
       const speakBtn = e.target.closest("[data-speak]");
@@ -5847,18 +5926,46 @@ function setupEvents() {
     handleMapPrefActivate(group.dataset.code);
   });
 
-  svgMap.addEventListener("mouseover", (e) => {
+  svgMap.addEventListener("mousemove", (e) => {
+    if (mapHoverLockedUntilMove) {
+      if (!mapHoverLockPos) {
+        mapHoverLockPos = { x: e.clientX || 0, y: e.clientY || 0 };
+        return;
+      }
+      const dist = Math.hypot(
+        (e.clientX || 0) - mapHoverLockPos.x,
+        (e.clientY || 0) - mapHoverLockPos.y
+      );
+      if (dist < 6) return;
+      mapHoverLockedUntilMove = false;
+      mapHoverLockPos = null;
+    }
     const group = e.target.closest(".pref-shape-group");
     const nextCode = group ? group.dataset.code : null;
     if (nextCode !== state.hoveredPrefCode) {
       state.hoveredPrefCode = nextCode;
+      applyMapHoverClasses();
+      updateMapStatusBar();
+    }
+  });
+
+  svgMap.addEventListener("mouseover", (e) => {
+    if (mapHoverLockedUntilMove) return;
+    const group = e.target.closest(".pref-shape-group");
+    const nextCode = group ? group.dataset.code : null;
+    if (nextCode !== state.hoveredPrefCode) {
+      state.hoveredPrefCode = nextCode;
+      applyMapHoverClasses();
       updateMapStatusBar();
     }
   });
 
   svgMap.addEventListener("mouseleave", () => {
+    mapHoverLockedUntilMove = false;
+    mapHoverLockPos = null;
     if (state.hoveredPrefCode !== null) {
       state.hoveredPrefCode = null;
+      applyMapHoverClasses();
       updateMapStatusBar();
     }
   });
@@ -6455,8 +6562,7 @@ function setupEvents() {
 
   // ブラウザの戻る・進むボタン対応
   window.addEventListener("hashchange", () => {
-    const rawHash = window.location.hash.replace("#", "");
-    const hashTab = rawHash === "home" ? "translate" : rawHash;
+    const hashTab = window.location.hash.replace("#", "");
     if (VALID_TABS.includes(hashTab) && hashTab !== state.activeTab) {
       switchTab(hashTab, false);
     }
@@ -6470,9 +6576,8 @@ function initApp() {
   loadSavedQuizState();
   setupEvents();
 
-  const rawHash = window.location.hash.replace("#", "");
-  const initialHash = rawHash === "home" ? "translate" : rawHash;
-  switchTab(VALID_TABS.includes(initialHash) ? initialHash : "translate", false);
+  const initialHash = window.location.hash.replace("#", "");
+  switchTab(VALID_TABS.includes(initialHash) ? initialHash : "home", false);
 
   if (state.autoSync && state.syncUrl) {
     syncFromExternalUrl(true);

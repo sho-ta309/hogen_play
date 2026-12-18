@@ -638,6 +638,177 @@ textarea {
   color: var(--text-muted);
 }
 
+/* ---------------- ホーム画面（縦配置メニュー） ---------------- */
+
+.home-index-shell {
+  max-width: 680px;
+  width: 100%;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.home-intro {
+  padding: 20px 22px 18px;
+  border-top: 2px solid var(--ink-rule);
+  border-bottom: 1px solid var(--border-strong);
+}
+
+.home-intro-kicker {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--accent);
+}
+
+.home-intro-title {
+  margin-top: 4px;
+  font-family: var(--font-serif);
+  font-size: 1.65rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  line-height: 1.25;
+  color: var(--primary);
+}
+
+.home-intro-sub {
+  margin-top: 5px;
+  font-size: 0.86rem;
+  color: var(--text-muted);
+}
+
+.home-intro-meta {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 0.77rem;
+  color: var(--text-muted);
+}
+
+.home-intro-meta strong {
+  color: var(--text-main);
+  font-weight: 800;
+}
+
+.home-vertical-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+}
+
+.home-menu-row-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 15px 18px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-strong);
+  border-left: 3px solid var(--ink-rule);
+  background-color: var(--bg-card);
+  color: var(--text-main);
+  text-align: left;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+}
+
+.home-menu-row-btn:hover {
+  background-color: var(--bg-soft);
+  border-color: var(--ink-rule);
+  border-left-color: var(--accent);
+}
+
+.home-menu-row-btn:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.home-menu-row-num {
+  width: 30px;
+  height: 30px;
+  flex: 0 0 30px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-strong);
+  background-color: var(--bg-elevated);
+  font-family: var(--font-serif);
+  font-size: 0.96rem;
+  font-weight: 800;
+  color: var(--primary);
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.home-menu-row-btn:hover .home-menu-row-num {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-primary);
+}
+
+.home-menu-row-body {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.home-menu-row-title {
+  font-family: var(--font-heading);
+  font-size: 1.04rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  color: var(--primary);
+}
+
+.home-menu-row-desc {
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: var(--text-muted);
+}
+
+.home-menu-row-right {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.home-menu-row-badge {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-elevated);
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.home-menu-row-arrow {
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--text-light);
+  transition: transform 0.15s ease, color 0.15s ease;
+}
+
+.home-menu-row-btn:hover .home-menu-row-arrow {
+  transform: translateX(3px);
+  color: var(--accent);
+}
+
+.home-pickup-disclosure {
+  padding-top: 4px;
+}
+
 /* ---------------- 主画面：見開き方言変換（コンパクト活版組） ---------------- */
 
 #translate-container {
@@ -1488,7 +1659,23 @@ textarea {
 }
 
 .pref-shape-path {
-  transition: fill 0.16s ease, stroke 0.16s ease;
+  transition: fill 0.16s ease, stroke 0.16s ease, filter 0.16s ease;
+}
+
+.japan-svg-map .pref-shape-group.is-hovered-region .pref-shape-path {
+  filter: brightness(0.92) saturate(1.18);
+  stroke: var(--text-main);
+}
+
+.japan-svg-map .pref-shape-group.is-hovered-pref .pref-shape-path {
+  filter: brightness(0.91) saturate(1.16);
+  stroke: var(--text-main);
+}
+
+[data-theme="sumi"] .japan-svg-map .pref-shape-group.is-hovered-region .pref-shape-path,
+[data-theme="sumi"] .japan-svg-map .pref-shape-group.is-hovered-pref .pref-shape-path {
+  filter: brightness(1.08) saturate(1.05);
+  stroke: var(--text-main);
 }
 
 .region-map-label {
@@ -3451,6 +3638,19 @@ textarea {
 
   .nav-tabs {
     gap: 12px;
+  }
+
+  .home-intro {
+    padding: 16px 16px 14px;
+  }
+
+  .home-menu-row-btn {
+    padding: 13px 14px;
+    gap: 11px;
+  }
+
+  .home-menu-row-badge {
+    display: none;
   }
 
   .spread-route-selectors {
