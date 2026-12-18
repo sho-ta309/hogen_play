@@ -610,6 +610,26 @@ textarea {
   border-color: var(--ink-rule);
 }
 
+.back-quiz-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 12px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--accent);
+  background-color: var(--accent-bg);
+  color: var(--accent);
+  font-size: 0.81rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+
+.back-quiz-btn:hover {
+  background-color: var(--accent);
+  color: var(--on-primary);
+}
+
 .page-topbar-title {
   font-family: var(--font-heading);
   font-size: 0.96rem;
@@ -2361,6 +2381,22 @@ textarea {
   padding: 24px;
 }
 
+.quiz-saved-banner {
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-strong);
+  border-left: 3px solid var(--primary);
+  background-color: var(--bg-elevated);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+}
+
 .quiz-form-group {
   margin-top: 18px;
   display: flex;
@@ -2612,11 +2648,20 @@ textarea {
   margin-top: 16px;
   display: flex;
   flex-direction: column;
-  gap: 7px;
+  gap: 9px;
+}
+
+.result-review-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 2px;
 }
 
 .review-item {
-  padding: 9px 11px;
+  padding: 11px 13px;
   border-radius: var(--radius-md);
   border: 1px solid var(--border-color);
   font-size: 0.85rem;
@@ -2633,7 +2678,16 @@ textarea {
 .review-top {
   display: flex;
   justify-content: space-between;
+  align-items: center;
   gap: 8px;
+  flex-wrap: wrap;
+}
+
+.review-top-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
 }
 
 .review-region {
@@ -2644,6 +2698,37 @@ textarea {
 .review-answers {
   margin-top: 4px;
   color: var(--text-muted);
+}
+
+.review-detail-disclosure {
+  margin-top: 8px;
+}
+
+.review-detail-body {
+  margin-top: 8px;
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-card);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.82rem;
+  color: var(--text-main);
+}
+
+.review-detail-row {
+  line-height: 1.55;
+}
+
+.review-detail-actions {
+  margin-top: 4px;
+  padding-top: 7px;
+  border-top: 1px dashed var(--border-color);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
 }
 
 /* ---------------- 語彙追加・外部連携画面 ---------------- */

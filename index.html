@@ -10,13 +10,13 @@
       href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;800&family=Shippori+Mincho:wght@600;700;800&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="./style.css?v=20261217-2" />
+    <link rel="stylesheet" href="./style.css?v=20261218-1" />
     <!-- マスターデータ・47都道府県SVGパス・変換エンジンを読み込み、次にアプリ本体（script.js）を読み込みます -->
-    <script src="./data.js?v=20261217-2" defer></script>
-    <script src="./japan-map-paths.js?v=20261217-2" defer></script>
-    <script src="./wiktionary-data.js?v=20261217-2" defer></script>
-    <script src="./translator.js?v=20261217-2" defer></script>
-    <script src="./script.js?v=20261217-2" defer></script>
+    <script src="./data.js?v=20261218-1" defer></script>
+    <script src="./japan-map-paths.js?v=20261218-1" defer></script>
+    <script src="./wiktionary-data.js?v=20261218-1" defer></script>
+    <script src="./translator.js?v=20261218-1" defer></script>
+    <script src="./script.js?v=20261218-1" defer></script>
   </head>
   <body>
     <div class="app-shell">
@@ -100,6 +100,9 @@
           <div class="page-topbar">
             <button type="button" class="back-home-btn" data-go-home>
               ← 方言変換へ戻る
+            </button>
+            <button type="button" id="map-return-quiz-btn" class="back-quiz-btn" hidden>
+              ← クイズ結果へ戻る
             </button>
             <span class="page-topbar-title">日本地図</span>
           </div>

@@ -68,6 +68,7 @@ const STORAGE_KEYS = {
   autoSync: "dialect-map-auto-sync",
   aiBrowserKey: "dialect-map-gemini-api-key",
   theme: "dialect-map-theme",
+  quizState: "dialect-map-quiz-state",
 };
 
 const VALID_THEMES = ["kinari", "aizuri", "coffee", "sumi"];
@@ -197,6 +198,9 @@ const state = {
   manageMessage: null,        // { type: "success" | "error", text: "..." }
 
   // 4択クイズの状態
+  mapReturnToQuiz: false,
+  quizExpandAllDetails: false,
+  lastQuizResult: null,
   quiz: {
     phase: "setup",           // "setup" | "playing" | "result"
     mode: "meaning",          // "meaning" | "region" | "prefecture"
@@ -376,6 +380,7 @@ function switchTab(tabName, updateHash = true) {
   } else if (targetTab === "map") {
     renderMap();
     if (state.isMapPanelOpen) renderRegionDetail();
+    updateMapReturnQuizBtn();
   } else if (targetTab === "checker") {
     if (state.checkerSamples.length === 0) {
       state.checkerSamples = generateRandomCheckerSamples();
@@ -1263,6 +1268,8 @@ function renderMap() {
       `;
     }).join("");
   }
+
+  updateMapReturnQuizBtn();
 }
 
 function renderRegionDetail() {
@@ -2000,6 +2007,220 @@ function buildQuizHintText(currentQ, mode) {
   return `ヒント：${parts.join(" ／ ")}`;
 }
 
+function serializeQuizWordSnapshot(item) {
+  if (!item) return null;
+  return {
+    id: item.id,
+    word: item.word,
+    reading: item.reading || item.word,
+    meaning: item.meaning,
+    regionId: item.regionId,
+    prefecture: item.prefecture,
+    subArea: item.subArea || "",
+    category: item.category || "expression",
+    example: item.example || "",
+    exampleMeaning: item.exampleMeaning || "",
+    note: item.note || "",
+    wiktionaryUrl: item.wiktionaryUrl || "",
+  };
+}
+
+function serializeQuizQuestion(q) {
+  if (!q || !q.wordItem) return null;
+  return {
+    wordItem: serializeQuizWordSnapshot(q.wordItem),
+    regionId: q.region?.id || q.wordItem.regionId,
+    promptLabel: q.promptLabel,
+    correctAnswer: q.correctAnswer,
+    choices: Array.isArray(q.choices) ? q.choices : [],
+  };
+}
+
+function hydrateQuizQuestion(rawQ, wordsById) {
+  if (!rawQ || !rawQ.wordItem) return null;
+  const freshWord = wordsById.get(rawQ.wordItem.id) || rawQ.wordItem;
+  const region =
+    REGION_BY_ID[rawQ.regionId || freshWord.regionId] || DIALECT_REGIONS[0];
+  return {
+    wordItem: freshWord,
+    region,
+    promptLabel: rawQ.promptLabel,
+    correctAnswer: rawQ.correctAnswer,
+    choices: Array.isArray(rawQ.choices) ? rawQ.choices : [],
+  };
+}
+
+function hasSavedQuizResult() {
+  return Boolean(
+    (state.quiz.phase === "result" && state.quiz.answersLog.length > 0) ||
+      (state.lastQuizResult &&
+        Array.isArray(state.lastQuizResult.answersLog) &&
+        state.lastQuizResult.answersLog.length > 0)
+  );
+}
+
+function getActiveQuizResultSummary() {
+  if (state.quiz.phase === "result" && state.quiz.answersLog.length > 0) {
+    const score = state.quiz.answersLog.filter((a) => a.isCorrect).length;
+    return { score, total: state.quiz.answersLog.length };
+  }
+  if (
+    state.lastQuizResult &&
+    Array.isArray(state.lastQuizResult.answersLog) &&
+    state.lastQuizResult.answersLog.length > 0
+  ) {
+    return {
+      score: state.lastQuizResult.score,
+      total: state.lastQuizResult.answersLog.length,
+    };
+  }
+  return null;
+}
+
+function snapshotCompletedQuizResult() {
+  if (!state.quiz.answersLog || state.quiz.answersLog.length === 0) return;
+  const score = state.quiz.answersLog.filter((a) => a.isCorrect).length;
+  state.lastQuizResult = {
+    mode: state.quiz.mode,
+    scope: state.quiz.scope,
+    score,
+    total: state.quiz.answersLog.length,
+    answersLog: state.quiz.answersLog.map((entry) => ({
+      question: entry.question,
+      chosen: entry.chosen,
+      isCorrect: Boolean(entry.isCorrect),
+    })),
+  };
+}
+
+function saveQuizState() {
+  const q = state.quiz;
+  const payload = {
+    quiz: {
+      mode: q.mode,
+      scope: q.scope,
+      questionCount: q.questionCount,
+      phase: q.phase,
+      currentIndex: q.currentIndex,
+      selectedChoice: q.selectedChoice,
+      showHint: q.showHint,
+      questions: (q.questions || []).map(serializeQuizQuestion).filter(Boolean),
+      answersLog: (q.answersLog || [])
+        .map((entry) => ({
+          question: serializeQuizQuestion(entry.question),
+          chosen: entry.chosen,
+          isCorrect: Boolean(entry.isCorrect),
+        }))
+        .filter((e) => e.question),
+    },
+    lastQuizResult:
+      state.lastQuizResult && Array.isArray(state.lastQuizResult.answersLog)
+        ? {
+            mode: state.lastQuizResult.mode,
+            scope: state.lastQuizResult.scope,
+            score: state.lastQuizResult.score,
+            total: state.lastQuizResult.total,
+            answersLog: state.lastQuizResult.answersLog
+              .map((entry) => ({
+                question: serializeQuizQuestion(entry.question),
+                chosen: entry.chosen,
+                isCorrect: Boolean(entry.isCorrect),
+              }))
+              .filter((e) => e.question),
+          }
+        : null,
+  };
+  saveJsonStorage(STORAGE_KEYS.quizState, payload);
+}
+
+function loadSavedQuizState() {
+  const saved = loadJsonStorage(STORAGE_KEYS.quizState, null);
+  if (!saved || typeof saved !== "object") return;
+
+  const wordsById = new Map();
+  for (const w of getAllWords()) {
+    wordsById.set(w.id, w);
+  }
+
+  if (saved.lastQuizResult && Array.isArray(saved.lastQuizResult.answersLog)) {
+    const hydratedLog = saved.lastQuizResult.answersLog
+      .map((entry) => {
+        const question = hydrateQuizQuestion(entry.question, wordsById);
+        if (!question) return null;
+        return {
+          question,
+          chosen: entry.chosen,
+          isCorrect: Boolean(entry.isCorrect),
+        };
+      })
+      .filter(Boolean);
+    if (hydratedLog.length > 0) {
+      state.lastQuizResult = {
+        mode: saved.lastQuizResult.mode || "meaning",
+        scope: saved.lastQuizResult.scope || "all",
+        score: hydratedLog.filter((e) => e.isCorrect).length,
+        total: hydratedLog.length,
+        answersLog: hydratedLog,
+      };
+    }
+  }
+
+  const sq = saved.quiz;
+  if (!sq || typeof sq !== "object") return;
+  const hydratedQuestions = (sq.questions || [])
+    .map((q) => hydrateQuizQuestion(q, wordsById))
+    .filter(Boolean);
+  const hydratedAnswers = (sq.answersLog || [])
+    .map((entry) => {
+      const question = hydrateQuizQuestion(entry.question, wordsById);
+      if (!question) return null;
+      return {
+        question,
+        chosen: entry.chosen,
+        isCorrect: Boolean(entry.isCorrect),
+      };
+    })
+    .filter(Boolean);
+
+  let phase = ["setup", "playing", "result"].includes(sq.phase)
+    ? sq.phase
+    : "setup";
+  if (phase === "playing" && hydratedQuestions.length === 0) phase = "setup";
+  if (phase === "result" && hydratedAnswers.length === 0) phase = "setup";
+
+  state.quiz = {
+    mode: ["meaning", "region", "prefecture"].includes(sq.mode)
+      ? sq.mode
+      : "meaning",
+    scope: typeof sq.scope === "string" ? sq.scope : "all",
+    questionCount: [5, 10, 20].includes(Number(sq.questionCount))
+      ? Number(sq.questionCount)
+      : 10,
+    questions: hydratedQuestions,
+    currentIndex: Math.min(
+      Math.max(0, Number(sq.currentIndex) || 0),
+      Math.max(0, hydratedQuestions.length - 1)
+    ),
+    selectedChoice: sq.selectedChoice ?? null,
+    showHint: Boolean(sq.showHint),
+    answersLog: hydratedAnswers,
+    phase,
+  };
+}
+
+function updateMapReturnQuizBtn() {
+  const btn = document.getElementById("map-return-quiz-btn");
+  if (!btn) return;
+  const shouldShow = state.mapReturnToQuiz && hasSavedQuizResult();
+  btn.hidden = !shouldShow;
+  if (shouldShow) {
+    const summary = getActiveQuizResultSummary();
+    btn.textContent = summary
+      ? `← クイズ結果へ戻る（${summary.score}/${summary.total}問）`
+      : "← クイズ結果へ戻る";
+  }
+}
+
 function getRankTitle(score, total) {
   const rate = total > 0 ? score / total : 0;
   if (rate === 1) return "全国方言マスター！";
@@ -2035,9 +2256,21 @@ function renderQuiz() {
       `</optgroup>`,
     ].join("");
 
+    const lastRes = state.lastQuizResult;
+    const savedBannerHtml =
+      lastRes && Array.isArray(lastRes.answersLog) && lastRes.answersLog.length > 0
+        ? `<div class="quiz-saved-banner">
+            <span>前回のクイズ記録：<strong>${lastRes.score} / ${lastRes.answersLog.length} 問正解</strong></span>
+            <button type="button" id="quiz-view-last-result-btn" class="icon-action-btn">
+              前回の結果・解説を見る →
+            </button>
+          </div>`
+        : "";
+
     container.innerHTML = `
       <div class="card quiz-setup-card">
         <h2 class="section-title">方言 4択クイズ</h2>
+        ${savedBannerHtml}
 
         <div class="quiz-form-group">
           <span class="filter-label">1. クイズの形式</span>
@@ -2180,33 +2413,121 @@ function renderQuiz() {
   }
 
   // 結果画面
+  const totalCount = qState.answersLog.length || qState.questions.length;
   const score = qState.answersLog.filter((item) => item.isCorrect).length;
   const reviewHtml = qState.answersLog
-    .map(
-      (entry, idx) => `
-      <div class="review-item ${entry.isCorrect ? "is-correct" : "is-wrong"}">
+    .map((entry, idx) => {
+      const item = entry.question.wordItem;
+      const reg = entry.question.region || REGION_BY_ID[item.regionId];
+      const cat = CATEGORY_BY_ID[item.category];
+      const subAreaLabel = getWordSubArea(item);
+      const subAreaObj = !isWholePrefSubArea(subAreaLabel)
+        ? getPrefectureSubAreas(item.prefecture).find((s) => s.name === subAreaLabel)
+        : null;
+      const isChecked = state.checkedWordIds.includes(item.id);
+      const hasExample = hasRealExample(item);
+      const prefParam = PREF_BY_NAME[item.prefecture] ? item.prefecture : "";
+      const wiktUrl =
+        item.wiktionaryUrl ||
+        `https://ja.wiktionary.org/wiki/${encodeURIComponent(item.word)}`;
+      const googleSearchUrl = `https://www.google.com/search?q=${encodeURIComponent(
+        `${item.word} ${item.prefecture} 方言 意味 語源`
+      )}`;
+
+      return `
+      <article class="review-item is-tappable-card ${entry.isCorrect ? "is-correct" : "is-wrong"}" data-open-word-modal="${escapeHtml(item.id)}">
         <div class="review-top">
-          <span>${entry.isCorrect ? "[正解]" : "[不正解]"} 第${idx + 1}問：<strong>${escapeHtml(entry.question.wordItem.word)}</strong></span>
-          <span class="review-region">${escapeHtml(entry.question.region.name)}・${escapeHtml(entry.question.wordItem.prefecture)}</span>
+          <span>
+            ${entry.isCorrect ? "[正解]" : "[不正解]"} 第${idx + 1}問：<strong>${escapeHtml(item.word)}</strong>${
+              item.word !== item.reading
+                ? ` <span class="word-reading">（${escapeHtml(item.reading)}）</span>`
+                : ""
+            }
+          </span>
+          <div class="review-top-right">
+            <span class="review-region">${escapeHtml(reg?.shortName || reg?.name || "")}・${escapeHtml(item.prefecture)}${
+              !isWholePrefSubArea(subAreaLabel) ? `（${escapeHtml(subAreaLabel)}）` : ""
+            }</span>
+            <button type="button" class="check-btn ${isChecked ? "is-checked" : ""}" data-check-word="${escapeHtml(item.id)}">
+              ${isChecked ? "覚えた済み" : "覚えた"}
+            </button>
+          </div>
         </div>
         <div class="review-answers">
-          正解：${escapeHtml(entry.question.correctAnswer)}
+          正解：<strong>${escapeHtml(entry.question.correctAnswer)}</strong>
           ${!entry.isCorrect ? `（あなたの回答：${escapeHtml(entry.chosen)}）` : ""}
         </div>
-      </div>
-    `
-    )
+
+        <details class="ui-disclosure is-card-detail review-detail-disclosure" ${
+          state.quizExpandAllDetails ? "open" : ""
+        }>
+          <summary class="ui-disclosure-summary">
+            <span class="disclosure-when-closed">詳しい解説を見る</span>
+            <span class="disclosure-when-open">解説を閉じる</span>
+          </summary>
+          <div class="ui-disclosure-body review-detail-body">
+            <div class="review-detail-row">
+              <strong>標準語の意味：</strong>${escapeHtml(item.meaning)}
+              ${cat ? `<span class="category-tag" style="margin-left:6px;">${escapeHtml(cat.name)}</span>` : ""}
+            </div>
+            ${
+              hasExample
+                ? `<div class="review-detail-row">
+                    <strong>例文：</strong>「${escapeHtml(item.example)}」${
+                      item.exampleMeaning
+                        ? ` → ${escapeHtml(item.exampleMeaning)}`
+                        : ""
+                    }
+                  </div>`
+                : ""
+            }
+            <div class="review-detail-row">
+              <strong>語源・使い方：</strong>${escapeHtml(item.note || "地域で日常的に親しまれている表現です。")}
+            </div>
+            ${
+              subAreaObj
+                ? `<div class="review-detail-row">
+                    <strong>${escapeHtml(subAreaObj.name)}の特徴：</strong>${escapeHtml(subAreaObj.note)}
+                  </div>`
+                : ""
+            }
+            <div class="review-detail-actions">
+              <button type="button" class="icon-action-btn" data-open-word-modal-btn="${escapeHtml(item.id)}">
+                さらに詳しく開く
+              </button>
+              <button type="button" class="icon-action-btn"
+                data-open-map-region="${escapeHtml(item.regionId)}"
+                data-open-map-pref="${escapeHtml(prefParam)}"
+                data-open-map-subarea="${escapeHtml(subAreaLabel)}">
+                地図で確認
+              </button>
+              <a class="external-lookup-link" href="${escapeHtml(
+                item.wiktionaryUrl ? wiktUrl : googleSearchUrl
+              )}" target="_blank" rel="noopener noreferrer">
+                ${item.wiktionaryUrl ? "Wiktionaryで調べる ↗" : "Webで調べる ↗"}
+              </a>
+            </div>
+          </div>
+        </details>
+      </article>
+    `;
+    })
     .join("");
 
   container.innerHTML = `
     <div class="card quiz-result-card">
       <div class="result-hero">
-        <div class="result-rank">${escapeHtml(getRankTitle(score, qState.questions.length))}</div>
-        <div class="result-score-big">${score} <span>/ ${qState.questions.length} 問正解</span></div>
+        <div class="result-rank">${escapeHtml(getRankTitle(score, totalCount))}</div>
+        <div class="result-score-big">${score} <span>/ ${totalCount} 問正解</span></div>
       </div>
 
       <div class="result-review-list">
-        <h3 class="sub-heading">今回の振り返り</h3>
+        <div class="result-review-head">
+          <h3 class="sub-heading" style="margin:0;">今回の振り返り（${totalCount}語）</h3>
+          <button type="button" id="quiz-toggle-all-details-btn" class="icon-action-btn">
+            ${state.quizExpandAllDetails ? "すべての解説を閉じる" : "すべての解説を開く"}
+          </button>
+        </div>
         ${reviewHtml}
       </div>
 
@@ -4734,6 +5055,7 @@ function setupEvents() {
   document.querySelectorAll(".nav-tab").forEach((btn) => {
     btn.addEventListener("click", () => {
       if (btn.dataset.tab === "map") {
+        state.mapReturnToQuiz = false;
         state.mapZoomLevel = "national";
         state.isMapPanelOpen = false;
         state.selectedPrefecture = null;
@@ -4749,6 +5071,29 @@ function setupEvents() {
   document.querySelectorAll("[data-go-home]").forEach((btn) => {
     btn.addEventListener("click", () => switchTab("translate"));
   });
+
+  const mapReturnQuizBtn = document.getElementById("map-return-quiz-btn");
+  if (mapReturnQuizBtn) {
+    mapReturnQuizBtn.addEventListener("click", () => {
+      if (
+        (!state.quiz.answersLog || state.quiz.answersLog.length === 0) &&
+        state.lastQuizResult &&
+        Array.isArray(state.lastQuizResult.answersLog)
+      ) {
+        state.quiz.answersLog = state.lastQuizResult.answersLog;
+        state.quiz.questions = state.lastQuizResult.answersLog.map(
+          (a) => a.question
+        );
+      }
+      if (state.quiz.answersLog.length > 0) {
+        state.quiz.phase = "result";
+      }
+      state.mapReturnToQuiz = false;
+      updateMapReturnQuizBtn();
+      saveQuizState();
+      switchTab("quiz");
+    });
+  }
 
   // 旧ホーム画面互換イベント（DOMが存在する場合のみ）
   const homeEl = document.getElementById("tab-home");
@@ -4767,6 +5112,7 @@ function setupEvents() {
       const navBtn = e.target.closest("[data-nav]");
       if (navBtn) {
         if (navBtn.dataset.nav === "map") {
+          state.mapReturnToQuiz = false;
           state.mapZoomLevel = "national";
           state.isMapPanelOpen = false;
           state.selectedPrefecture = null;
@@ -5194,6 +5540,7 @@ function setupEvents() {
       const navBtn = e.target.closest("[data-nav]");
       if (navBtn) {
         if (navBtn.dataset.nav === "map") {
+          state.mapReturnToQuiz = false;
           state.mapZoomLevel = "national";
           state.isMapPanelOpen = false;
           state.selectedPrefecture = null;
@@ -5262,6 +5609,10 @@ function setupEvents() {
         const regionId = mapBtn.dataset.modalOpenMap;
         const prefName = mapBtn.dataset.openMapPref;
         const subArea = mapBtn.dataset.openMapSubarea || "all";
+        if (state.activeTab === "quiz" && hasSavedQuizResult()) {
+          saveQuizState();
+          state.mapReturnToQuiz = true;
+        }
         closeWordModal();
         openMapAtLocation(regionId, prefName, subArea);
         return;
@@ -5748,6 +6099,7 @@ function setupEvents() {
     const modeBtn = e.target.closest("[data-quiz-mode]");
     if (modeBtn) {
       state.quiz.mode = modeBtn.dataset.quizMode;
+      saveQuizState();
       renderQuiz();
       return;
     }
@@ -5755,6 +6107,7 @@ function setupEvents() {
     const countBtn = e.target.closest("[data-quiz-count]");
     if (countBtn) {
       state.quiz.questionCount = Number(countBtn.dataset.quizCount);
+      saveQuizState();
       renderQuiz();
       return;
     }
@@ -5766,12 +6119,32 @@ function setupEvents() {
       state.quiz.showHint = false;
       state.quiz.answersLog = [];
       state.quiz.phase = "playing";
+      state.quizExpandAllDetails = false;
+      state.mapReturnToQuiz = false;
+      saveQuizState();
       renderQuiz();
+      return;
+    }
+
+    if (e.target.closest("#quiz-view-last-result-btn")) {
+      if (state.lastQuizResult && Array.isArray(state.lastQuizResult.answersLog)) {
+        state.quiz.mode = state.lastQuizResult.mode || state.quiz.mode;
+        state.quiz.scope = state.lastQuizResult.scope || state.quiz.scope;
+        state.quiz.answersLog = state.lastQuizResult.answersLog;
+        state.quiz.questions = state.lastQuizResult.answersLog.map(
+          (a) => a.question
+        );
+        state.quiz.phase = "result";
+        state.mapReturnToQuiz = false;
+        saveQuizState();
+        renderQuiz();
+      }
       return;
     }
 
     if (e.target.closest("#quiz-hint-btn")) {
       state.quiz.showHint = true;
+      saveQuizState();
       renderQuiz();
       return;
     }
@@ -5787,6 +6160,7 @@ function setupEvents() {
         chosen,
         isCorrect: chosen === currentQ.correctAnswer,
       });
+      saveQuizState();
       renderQuiz();
       return;
     }
@@ -5804,13 +6178,23 @@ function setupEvents() {
         state.quiz.showHint = false;
       } else {
         state.quiz.phase = "result";
+        snapshotCompletedQuizResult();
       }
+      saveQuizState();
+      renderQuiz();
+      return;
+    }
+
+    if (e.target.closest("#quiz-toggle-all-details-btn")) {
+      state.quizExpandAllDetails = !state.quizExpandAllDetails;
       renderQuiz();
       return;
     }
 
     if (e.target.closest("#quiz-to-setup-btn")) {
       state.quiz.phase = "setup";
+      state.mapReturnToQuiz = false;
+      saveQuizState();
       renderQuiz();
       return;
     }
@@ -5822,18 +6206,53 @@ function setupEvents() {
       state.quiz.showHint = false;
       state.quiz.answersLog = [];
       state.quiz.phase = "playing";
+      state.quizExpandAllDetails = false;
+      state.mapReturnToQuiz = false;
+      saveQuizState();
       renderQuiz();
       return;
     }
 
     if (e.target.closest("#quiz-back-map-btn")) {
+      snapshotCompletedQuizResult();
+      saveQuizState();
+      state.mapReturnToQuiz = true;
       switchTab("map");
+      return;
+    }
+
+    const openMapBtn = e.target.closest("[data-open-map-region]");
+    if (openMapBtn) {
+      snapshotCompletedQuizResult();
+      saveQuizState();
+      state.mapReturnToQuiz = true;
+      openMapAtLocation(
+        openMapBtn.dataset.openMapRegion,
+        openMapBtn.dataset.openMapPref,
+        openMapBtn.dataset.openMapSubarea || "all"
+      );
+      return;
+    }
+
+    const modalBtn = e.target.closest("[data-open-word-modal-btn]");
+    if (modalBtn) {
+      openWordModal(modalBtn.dataset.openWordModalBtn);
+      return;
+    }
+
+    const modalCard = e.target.closest("[data-open-word-modal]");
+    if (
+      modalCard &&
+      !e.target.closest("button, a, input, select, textarea, details, summary")
+    ) {
+      openWordModal(modalCard.dataset.openWordModal);
     }
   });
 
   quizContainer.addEventListener("change", (e) => {
     if (e.target.id === "quiz-scope-select") {
       state.quiz.scope = e.target.value;
+      saveQuizState();
       renderQuiz();
     }
   });
@@ -5861,6 +6280,7 @@ function setupEvents() {
           chosen,
           isCorrect: chosen === currentQ.correctAnswer,
         });
+        saveQuizState();
         renderQuiz();
       }
     } else if (state.quiz.selectedChoice !== null && e.key === "Enter") {
@@ -5871,7 +6291,9 @@ function setupEvents() {
         state.quiz.showHint = false;
       } else {
         state.quiz.phase = "result";
+        snapshotCompletedQuizResult();
       }
+      saveQuizState();
       renderQuiz();
     }
   });
@@ -6045,6 +6467,7 @@ function setupEvents() {
 function initApp() {
   applyTheme(state.theme, false);
   pickRandomPickupWord();
+  loadSavedQuizState();
   setupEvents();
 
   const rawHash = window.location.hash.replace("#", "");
