@@ -278,28 +278,6 @@ function isVoiceInputSupported() {
   );
 }
 
-// ブラウザの音声読み上げ対応チェック（図鑑・判定用）
-function isSpeechSupported() {
-  return (
-    typeof window !== "undefined" &&
-    "speechSynthesis" in window &&
-    typeof SpeechSynthesisUtterance !== "undefined"
-  );
-}
-
-function speakJapanese(text) {
-  if (!isSpeechSupported() || !text) return;
-  try {
-    window.speechSynthesis.cancel();
-    const utterance = new SpeechSynthesisUtterance(text);
-    utterance.lang = "ja-JP";
-    utterance.rate = 0.95;
-    window.speechSynthesis.speak(utterance);
-  } catch {
-    // 再生できないブラウザ環境では無視
-  }
-}
-
 // 配列をランダムにシャッフルする関数（フィッシャー・イェーツ法）
 function shuffleArray(array) {
   const copy = [...array];
@@ -1421,8 +1399,6 @@ function renderRegionDetail() {
   const visibleWords = displayWords.slice(0, state.detailVisibleLimit);
   const remainingWordsCount = Math.max(0, displayWords.length - visibleWords.length);
 
-  const canSpeak = isSpeechSupported();
-
   const prefChipsHtml = regionPrefs
     .map((p) => {
       const isSelected = state.selectedPrefecture === p.name;
@@ -1507,11 +1483,6 @@ function renderRegionDetail() {
                     </div>
                   </div>
                   <div class="word-card-actions">
-                    ${
-                      canSpeak
-                        ? `<button type="button" class="icon-action-btn" data-speak="${escapeHtml(hasRealExample(item) ? item.example : item.word)}" title="音声で聞く">聞く</button>`
-                        : ""
-                    }
                     <button type="button" class="check-btn ${isChecked ? "is-checked" : ""}" data-check-word="${escapeHtml(item.id)}">
                       ${isChecked ? "覚えた済み" : "覚えた"}
                     </button>
@@ -1798,7 +1769,6 @@ function renderDictionary() {
     return;
   }
 
-  const canSpeak = isSpeechSupported();
   grid.innerHTML = pageWords
     .map((item) => {
       const region = REGION_BY_ID[item.regionId];
@@ -1870,11 +1840,6 @@ function renderDictionary() {
                         ? `<div class="dict-example-box">
                             <div class="dict-example-top">
                               <span class="dict-example-label">例文</span>
-                              ${
-                                canSpeak
-                                  ? `<button type="button" class="icon-action-btn" data-speak="${escapeHtml(item.example)}">聞く</button>`
-                                  : ""
-                              }
                             </div>
                             <p class="dict-example-text">「${escapeHtml(item.example)}」</p>
                             <p class="dict-example-meaning">訳：${escapeHtml(item.exampleMeaning)}</p>
@@ -1889,11 +1854,6 @@ function renderDictionary() {
           <div class="dict-card-footer">
             <div style="display:flex;gap:6px;align-items:center;">
               <button type="button" class="icon-action-btn" data-open-word-modal-btn="${escapeHtml(item.id)}">詳細</button>
-              ${
-                canSpeak
-                  ? `<button type="button" class="icon-action-btn" data-speak="${escapeHtml(hasExample ? item.example : item.word)}">聞く</button>`
-                  : ""
-              }
             </div>
             ${
               item.wiktionaryUrl
@@ -3188,6 +3148,46 @@ function normalizeKana(text) {
 }
 
 /**
+ * 句読点・空白などの文節境界を残したひらがな正規化（語尾・文末の厳密判定用）
+ */
+function normalizeKanaKeepBounds(text) {
+  return String(text || "")
+    .trim()
+    .replace(/[\u30a1-\u30f6]/g, (ch) =>
+      String.fromCharCode(ch.charCodeAt(0) - 0x60)
+    )
+    .replace(/[〜～・「」『』()（）]/g, "")
+    .toLowerCase();
+}
+
+function escapeRegExp(str) {
+  return String(str || "").replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
+/**
+ * 汎用的な「〜語尾」で、文末一致だけでは標準語と誤判定しやすい2文字語尾。
+ * これらは DIALECT_PATTERNS の厳密な matchRegex 側で判定します。
+ */
+const AMBIGUOUS_SUFFIX_SKIP = new Set([
+  "たい",
+  "ねん",
+  "けん",
+  "さる",
+  "よる",
+  "やさ",
+  "だす",
+  "はる",
+  "へん",
+  "やん",
+  "やろ",
+  "やで",
+  "さらす",
+  "だら",
+  "ちゃ",
+  "って",
+]);
+
+/**
  * 濁点・半濁点・小文字・伸ばし棒をゆるく統一した「音の比較用文字列」を作ります。
  * 例：「めんごい」→「めんこい」、「おっかねえ」→「おつかねえ」
  * これにより、地域ごとの発音や表記の揺れがあっても似ている言葉を見つけられます。
@@ -3357,29 +3357,50 @@ function longestCommonSubstringLen(a, b) {
 /**
  * 入力された言葉と1つの登録方言との「類似度（0〜100%）」と一致理由を計算します。
  */
-function computeWordSimilarity(inputNorm, inputFuzzy, inputPhon, wordItem) {
+function computeWordSimilarity(inputNorm, inputFuzzy, inputPhon, wordItem, clauseText = "") {
+  const isSuffixWord = /^[〜~～]/.test(String(wordItem.word || "").trim());
   const candidates = [
     {
+      raw: wordItem.word,
       norm: wordItem._normWord ?? normalizeKana(wordItem.word),
       fuzzy: wordItem._fuzzyWord ?? toFuzzyKana(wordItem.word),
       phon: wordItem._phonWord ?? kanaToPhonemes(wordItem.word),
     },
     {
+      raw: wordItem.reading,
       norm: wordItem._normRead ?? normalizeKana(wordItem.reading),
       fuzzy: wordItem._fuzzyRead ?? toFuzzyKana(wordItem.reading),
       phon: wordItem._phonRead ?? kanaToPhonemes(wordItem.reading),
     },
   ];
+  const boundsText = clauseText || inputNorm;
+  const isLongInput = inputNorm.length >= 6;
 
   let best = null;
   for (const target of candidates) {
     if (!target.norm) continue;
+    const isSuffix = isSuffixWord || /^[〜~～]/.test(String(target.raw || "").trim());
 
     let result = null;
     if (inputNorm === target.norm) {
       result = { score: 100, reason: "完全一致" };
     } else if (inputFuzzy === target.fuzzy) {
       result = { score: 94, reason: "発音・濁音違いでほぼ一致" };
+    } else if (isSuffix && inputNorm.length > target.norm.length) {
+      // 「〜っち」「〜だべ」等の語尾見出しは、文節末・文末での一致のみ認める（語中誤爆を防止）
+      if (target.norm.length >= 2 && !AMBIGUOUS_SUFFIX_SKIP.has(target.norm)) {
+        const suffixRe = new RegExp(
+          `${escapeRegExp(target.norm)}(?=[\\s、。！？!?,.]|$)`
+        );
+        if (suffixRe.test(boundsText)) {
+          const ratio = target.norm.length / inputNorm.length;
+          const score =
+            target.norm.length >= 3
+              ? Math.round(82 + ratio * 12)
+              : Math.round(68 + ratio * 16);
+          result = { score, reason: "文末・文節末の方言" };
+        }
+      }
     } else if (
       inputNorm.length >= 2 &&
       target.norm.length >= 2 &&
@@ -3389,9 +3410,7 @@ function computeWordSimilarity(inputNorm, inputFuzzy, inputPhon, wordItem) {
         Math.min(inputNorm.length, target.norm.length) /
         Math.max(inputNorm.length, target.norm.length);
       const isShortAccidentalSubstr =
-        target.norm.length <= 2 &&
-        inputNorm.length > target.norm.length &&
-        inputNorm.length < 7;
+        target.norm.length <= 2 && inputNorm.length > target.norm.length;
       const score = isShortAccidentalSubstr
         ? Math.round(52 + ratio * 22)
         : Math.round(80 + ratio * 14);
@@ -3404,15 +3423,14 @@ function computeWordSimilarity(inputNorm, inputFuzzy, inputPhon, wordItem) {
     } else if (
       inputFuzzy.length >= 2 &&
       target.fuzzy.length >= 2 &&
+      !isSuffix &&
       (inputFuzzy.includes(target.fuzzy) || target.fuzzy.includes(inputFuzzy))
     ) {
       const ratio =
         Math.min(inputFuzzy.length, target.fuzzy.length) /
         Math.max(inputFuzzy.length, target.fuzzy.length);
       const isShortAccidentalFuzzy =
-        target.fuzzy.length <= 2 &&
-        inputFuzzy.length > target.fuzzy.length &&
-        inputFuzzy.length < 7;
+        target.fuzzy.length <= 2 && inputFuzzy.length > target.fuzzy.length;
       const score = isShortAccidentalFuzzy
         ? Math.round(48 + ratio * 20)
         : Math.round(76 + ratio * 14);
@@ -3420,7 +3438,9 @@ function computeWordSimilarity(inputNorm, inputFuzzy, inputPhon, wordItem) {
         ? "一部の音が共通"
         : "発音の一部が一致";
       result = { score, reason };
-    } else {
+    } else if (
+      !(isSuffix && target.norm.length <= 3 && inputNorm.length > target.norm.length + 1)
+    ) {
       const maxNorm = Math.max(inputNorm.length, target.norm.length);
       const maxFuzzy = Math.max(inputFuzzy.length, target.fuzzy.length);
       const levNorm = 1 - levenshteinDistance(inputNorm, target.norm) / maxNorm;
@@ -3428,16 +3448,17 @@ function computeWordSimilarity(inputNorm, inputFuzzy, inputPhon, wordItem) {
         1 - levenshteinDistance(inputFuzzy, target.fuzzy) / maxFuzzy;
       const bi = bigramSimilarity(inputFuzzy, target.fuzzy);
 
-      // 連続する2文字以上の一致（例：せばな と へばな の「ばな」）
+      // 連続する2文字以上の一致（長文時は偶然の3文字一致による誤爆を抑える）
       const lcsLen = Math.max(
         longestCommonSubstringLen(inputNorm, target.norm),
         longestCommonSubstringLen(inputFuzzy, target.fuzzy)
       );
       const lcsRatio = lcsLen / maxFuzzy;
-      const lcsScore =
-        lcsLen >= 3 || (lcsLen === 2 && lcsRatio >= 0.4)
-          ? Math.round(46 + lcsRatio * 40)
-          : 0;
+      const targetCoverage = target.norm.length > 0 ? lcsLen / target.norm.length : 0;
+      const qualifiesLcs = isLongInput
+        ? lcsLen >= 4 || (lcsLen === 3 && target.norm.length >= 3 && targetCoverage >= 0.6 && lcsRatio >= 0.35)
+        : lcsLen >= 3 || (lcsLen === 2 && lcsRatio >= 0.4);
+      const lcsScore = qualifiesLcs ? Math.round(46 + lcsRatio * 40) : 0;
 
       // 音の近さスコア（例：せばね と へばな、おっかねえ と おっかない）
       const maxPh = Math.max(inputPhon.length, target.phon.length);
@@ -3456,7 +3477,8 @@ function computeWordSimilarity(inputNorm, inputFuzzy, inputPhon, wordItem) {
       );
 
       const bestScore = Math.max(textScore, lcsScore, phonScore);
-      if (bestScore >= 48) {
+      const minThreshold = isLongInput ? 60 : 48;
+      if (bestScore >= minThreshold) {
         let reason = "表記が似ている";
         if (lcsScore >= textScore && lcsScore >= phonScore) {
           reason = `${lcsLen}文字連続一致`;
@@ -3481,6 +3503,7 @@ function computeWordSimilarity(inputNorm, inputFuzzy, inputPhon, wordItem) {
 function analyzeDialectInput(rawText) {
   const query = String(rawText || "").trim();
   const inputNorm = normalizeKana(query);
+  const clauseText = normalizeKanaKeepBounds(query);
   const inputFuzzy = toFuzzyKana(query);
   const inputPhon = kanaToPhonemes(query);
   const allWords = getAllWords();
@@ -3492,7 +3515,13 @@ function analyzeDialectInput(rawText) {
   // 1. 登録方言との類似度を計算
   const similarWords = [];
   for (const item of allWords) {
-    const match = computeWordSimilarity(inputNorm, inputFuzzy, inputPhon, item);
+    const match = computeWordSimilarity(
+      inputNorm,
+      inputFuzzy,
+      inputPhon,
+      item,
+      clauseText
+    );
     if (match) {
       similarWords.push({
         item,
@@ -3509,13 +3538,40 @@ function analyzeDialectInput(rawText) {
     typeof DIALECT_PATTERNS !== "undefined" ? DIALECT_PATTERNS : [];
   for (const pat of patterns) {
     const patNorm = normalizeKana(pat.pattern);
-    if (!patNorm) continue;
-    if (inputNorm.includes(patNorm)) {
-      const endsWithPattern = inputNorm.endsWith(patNorm);
+    if (!patNorm && !pat.matchRegex) continue;
+
+    let isMatch = false;
+    let endsWithPattern = false;
+    if (pat.matchRegex && typeof pat.matchRegex.test === "function") {
+      const m = clauseText.match(pat.matchRegex);
+      if (m) {
+        isMatch = true;
+        const matchEnd = (m.index || 0) + m[0].length;
+        const trailing = clauseText.slice(matchEnd).replace(/[\s、。！？!?,.]+$/g, "");
+        endsWithPattern = trailing.length === 0;
+      }
+    } else if (pat.position === "end") {
+      const endRe = new RegExp(
+        `${escapeRegExp(patNorm)}(?=[\\s、。！？!?,.]|$)`
+      );
+      if (endRe.test(clauseText)) {
+        isMatch = true;
+        endsWithPattern = inputNorm.endsWith(patNorm);
+      }
+    } else if (patNorm && inputNorm.includes(patNorm)) {
+      isMatch = true;
+      endsWithPattern = inputNorm.endsWith(patNorm);
+    }
+
+    if (isMatch) {
       matchedPatterns.push({
         ...pat,
         endsWithPattern,
-        weight: 34 + patNorm.length * 7 + (endsWithPattern ? 18 : 0),
+        weight:
+          48 +
+          patNorm.length * 8 +
+          (pat.weightBonus || 0) +
+          (endsWithPattern ? 22 : 0),
       });
     }
   }
@@ -3595,31 +3651,49 @@ function analyzeDialectInput(rawText) {
       return b.rawScore - a.rawScore;
     });
 
+  // 誠実な確信度判定（根拠の弱い推測で高パーセント表示しない）
+  const bestWord = similarWords[0] || null;
+  const topRawScore = rankedRegions[0]?.rawScore || 0;
+  let confidenceLevel = "low";
+  if (
+    (bestWord && bestWord.score >= 94) ||
+    matchedPatterns.some((p) => p.weight >= 85) ||
+    matchedPatterns.length >= 2 ||
+    (topRawScore >= 120 && matchedPatterns.length >= 1)
+  ) {
+    confidenceLevel = "high";
+  } else if (
+    (bestWord && bestWord.score >= 80) ||
+    matchedPatterns.length >= 1
+  ) {
+    confidenceLevel = "medium";
+  }
+
   const totalRaw = rankedRegions.reduce((sum, r) => sum + r.rawScore, 0);
-  const topRaw = rankedRegions[0]?.rawScore || 1;
+  const topRaw = topRawScore || 1;
   const regionRanking = rankedRegions.slice(0, 5).map((entry) => {
     const sharePct =
       totalRaw > 0 ? Math.round((entry.rawScore / totalRaw) * 100) : 0;
     const relPct = Math.round((entry.rawScore / topRaw) * 100);
+    const rawPct = Math.min(99, Math.round(sharePct * 0.65 + relPct * 0.35));
     return {
       ...entry,
-      percent: Math.min(99, Math.round(sharePct * 0.65 + relPct * 0.35)),
+      percent: confidenceLevel === "low" ? Math.min(45, rawPct) : rawPct,
     };
   });
 
   // 総合判定メッセージの作成
   const topEntry = regionRanking[0] || null;
-  const bestWord = similarWords[0] || null;
   let confidenceLabel = "判定候補";
-  if (bestWord && bestWord.score >= 94) {
-    confidenceLabel = "可能性：高い（図鑑データと一致）";
-  } else if (
-    (bestWord && bestWord.score >= 76) ||
-    matchedPatterns.length > 0
-  ) {
+  if (confidenceLevel === "high") {
+    confidenceLabel =
+      bestWord && bestWord.score >= 94
+        ? "可能性：高い（図鑑データと一致）"
+        : "可能性：高い（文法・語尾特徴が複数一致）";
+  } else if (confidenceLevel === "medium") {
     confidenceLabel = "可能性：中〜高（語尾・音の特徴が一致）";
   } else if (topEntry) {
-    confidenceLabel = "参考候補（表記・音が似ている地域）";
+    confidenceLabel = "参考候補（一致度が低め・AI分析もご活用ください）";
   }
 
   return {
@@ -3630,6 +3704,7 @@ function analyzeDialectInput(rawText) {
     regionRanking,
     topRegion: topEntry,
     bestWord,
+    confidenceLevel,
     confidenceLabel,
   };
 }
@@ -3931,7 +4006,6 @@ function renderChecker() {
   const analysis = state.checkerQuery
     ? analyzeDialectInput(state.checkerQuery)
     : null;
-  const canSpeak = isSpeechSupported();
 
   let resultHtml = "";
 
@@ -3956,6 +4030,20 @@ function renderChecker() {
       : "all";
 
     // 1. 総合判定カード（どこの方言か・地図で確認するボタン付き）
+    const topMatchesInRegion = top
+      ? analysis.matchedPatterns.filter((p) => p.regionId === top.region.id)
+      : [];
+    const visiblePatterns =
+      topMatchesInRegion.length > 0
+        ? analysis.matchedPatterns.slice(0, 4)
+        : [];
+    const verdictSuffix =
+      analysis.confidenceLevel === "low"
+        ? "が参考候補です"
+        : topRegionWordMatch && topRegionWordMatch.score >= 94
+        ? "の方言です"
+        : "の特徴とよく似ています";
+
     const verdictHtml = top
       ? `
         <div class="card checker-verdict-card" style="border-left-color:${top.region.activeColor}">
@@ -3965,7 +4053,7 @@ function renderChecker() {
               <h3 class="verdict-region-title">
                 「${escapeHtml(analysis.query)}」は
                 <span style="color:${top.region.activeColor}">${escapeHtml(top.region.name)}</span>
-                ${topRegionWordMatch && topRegionWordMatch.score >= 94 ? "の方言です" : "の特徴とよく似ています"}
+                ${verdictSuffix}
               </h3>
               <p class="verdict-reason">
                 ${
@@ -3975,9 +4063,23 @@ function renderChecker() {
                       }／意味：${escapeHtml(topRegionWordMatch.item.meaning)}）`
                     : top.reasons.length > 0
                     ? `一致・類似の根拠：${escapeHtml(top.reasons.join("、"))}`
-                    : "語感や文字の並びからこの地域が候補に挙がりました。"
+                    : "語感や文字の並びからこの地域が参考候補に挙がりました。"
                 }
               </p>
+              ${
+                visiblePatterns.length > 0
+                  ? `<div class="pattern-match-list">
+                      ${visiblePatterns
+                        .map((p) => {
+                          const reg = REGION_BY_ID[p.regionId];
+                          return `<span class="pattern-match-chip">
+                            <strong>${escapeHtml(p.label)}</strong>（${escapeHtml(reg.shortName)}）
+                          </span>`;
+                        })
+                        .join("")}
+                    </div>`
+                  : ""
+              }
             </div>
             <div class="verdict-cta-group">
               <button type="button" class="btn-primary" style="flex:0 0 auto;min-width:170px;"
@@ -4124,11 +4226,6 @@ function renderChecker() {
                       <button type="button" class="icon-action-btn" data-open-word-modal-btn="${escapeHtml(item.id)}">
                         詳細
                       </button>
-                      ${
-                        canSpeak
-                          ? `<button type="button" class="icon-action-btn" data-speak="${escapeHtml(hasRealExample(item) ? item.example : item.word)}">聞く</button>`
-                          : ""
-                      }
                     </div>
                   </article>
                 `;
@@ -4273,9 +4370,9 @@ function renderChecker() {
     let checkerAiHtml = "";
     if (state.checkerAiLoading) {
       checkerAiHtml = `
-        <div class="card checker-ai-card">
-          <h3 class="section-title">生成AI 詳細分析</h3>
-          <div class="wikt-loading">「${escapeHtml(analysis.query)}」をAIで分析しています...</div>
+        <div class="card checker-ai-card compact-action-bar">
+          <span class="translate-engine-badge is-ai">AIで文脈を確認中…</span>
+          <span class="empty-sub">下の内蔵判定結果を先にご覧いただけます</span>
         </div>
       `;
     } else if (state.checkerAiResult) {
@@ -4346,7 +4443,10 @@ function renderChecker() {
       </div>
     `;
 
-    resultHtml = `${verdictHtml}${checkerAiHtml}${similarHtml}${meaningHtml}${wiktLiveHtml}${addBannerHtml}`;
+    resultHtml =
+      state.checkerAiResult || state.checkerAiLoading
+        ? `${checkerAiHtml}${verdictHtml}${similarHtml}${meaningHtml}${wiktLiveHtml}${addBannerHtml}`
+        : `${verdictHtml}${checkerAiHtml}${similarHtml}${meaningHtml}${wiktLiveHtml}${addBannerHtml}`;
   }
 
   container.innerHTML = `
@@ -4517,7 +4617,6 @@ function renderWordModal() {
     ? getPrefectureSubAreas(item.prefecture).find((s) => s.name === subAreaLabel)
     : null;
   const isChecked = state.checkedWordIds.includes(item.id);
-  const canSpeak = isSpeechSupported();
   const related = findRelatedWordsForModal(item);
 
   const googleSearchUrl = `https://www.google.com/search?q=${encodeURIComponent(
@@ -4561,11 +4660,6 @@ function renderWordModal() {
             }
           </div>
           <div class="word-card-actions">
-            ${
-              canSpeak
-                ? `<button type="button" class="icon-action-btn" data-speak="${escapeHtml(hasRealExample(item) ? item.example : item.word)}">音声で聞く</button>`
-                : ""
-            }
             <button type="button" class="check-btn ${isChecked ? "is-checked" : ""}" data-check-word="${escapeHtml(item.id)}">
               ${isChecked ? "覚えた済み" : "覚えた"}
             </button>
@@ -5047,6 +5141,93 @@ function renderTranslate() {
     `
     : "";
 
+  let subAreaCompareHtml = "";
+  if (
+    res &&
+    Array.isArray(res.subAreaComparisons) &&
+    res.subAreaComparisons.length >= 2 &&
+    res.targetPrefecture &&
+    res.targetKey !== "standard"
+  ) {
+    const activeSub =
+      res.targetSubArea && res.targetSubArea !== "all" ? res.targetSubArea : null;
+    const ordered = [...res.subAreaComparisons].sort((a, b) => {
+      if (a.subArea === activeSub) return -1;
+      if (b.subArea === activeSub) return 1;
+      return 0;
+    });
+    const activeShort = activeSub
+      ? ordered.find((o) => o.subArea === activeSub)?.shortName || activeSub
+      : "全地区";
+
+    subAreaCompareHtml = `
+      <section class="card subarea-compare-section" aria-label="県内の他地区での言い回し比較">
+        <div class="subarea-compare-header">
+          <div>
+            <h2 class="section-title">県内ことば比べ｜${escapeHtml(res.targetPrefecture)}の他地区での言い回し</h2>
+            <p class="section-subtitle">同じ都道府県内でも、地区によって語尾や単語が変わります（全${ordered.length}地区）</p>
+          </div>
+          <span class="subarea-compare-status">${escapeHtml(
+            activeSub ? `変換中：${activeShort}` : "おまかせ表示（地区を切替可）"
+          )}</span>
+        </div>
+        <div class="subarea-compare-grid">
+          ${ordered
+            .map((cmp) => {
+              const isCurrent = activeSub === cmp.subArea;
+              const sampleWordsHtml =
+                Array.isArray(cmp.sampleWords) && cmp.sampleWords.length > 0
+                  ? `<div class="subarea-compare-words">
+                      ${cmp.sampleWords
+                        .map(
+                          (sw) => `
+                        <button type="button" class="subarea-word-chip" data-open-word-modal-btn="${escapeHtml(sw.id)}">
+                          <strong>${escapeHtml(sw.word)}</strong>
+                          <span>（${escapeHtml(sw.meaning)}）</span>
+                        </button>
+                      `
+                        )
+                        .join("")}
+                    </div>`
+                  : "";
+
+              return `
+                <article class="subarea-compare-card ${isCurrent ? "is-current" : ""}">
+                  <div class="subarea-compare-top">
+                    <div class="subarea-compare-title-group">
+                      <span class="subarea-compare-pill">${escapeHtml(cmp.shortName)}</span>
+                      <span class="subarea-compare-fullname">${escapeHtml(cmp.subArea)}</span>
+                    </div>
+                    <div class="subarea-compare-card-actions">
+                      ${
+                        isCurrent
+                          ? `<span class="subarea-current-badge">選択中</span>`
+                          : `<button type="button" class="icon-action-btn" data-translate-switch-subarea="${escapeHtml(cmp.subArea)}">この地区に切替</button>`
+                      }
+                      <button type="button" class="icon-action-btn"
+                        data-open-map-region="${escapeHtml(res.targetRegionId)}"
+                        data-open-map-pref="${escapeHtml(res.targetPrefecture)}"
+                        data-open-map-subarea="${escapeHtml(cmp.subArea)}">
+                        地図
+                      </button>
+                    </div>
+                  </div>
+                  <div class="subarea-compare-text">${escapeHtml(cmp.outputText || "")}</div>
+                  ${
+                    cmp.point
+                      ? `<div class="subarea-compare-point">${escapeHtml(cmp.point)}</div>`
+                      : ""
+                  }
+                  ${sampleWordsHtml}
+                </article>
+              `;
+            })
+            .join("")}
+        </div>
+      </section>
+    `;
+  }
+
   container.innerHTML = `
     <div class="translate-studio-wrap">
       <div class="card translate-spread-frame">
@@ -5201,6 +5382,8 @@ function renderTranslate() {
         </form>
       </div>
 
+      ${subAreaCompareHtml}
+
       <!-- 巻末索引：副機能への導線 -->
       <nav class="subtools-index" aria-label="副機能">
         <button type="button" class="subtool-index-item" data-nav="checker">
@@ -5353,11 +5536,6 @@ function setupEvents() {
         if (pickupDetails) pickupDetails.open = true;
         return;
       }
-      const speakBtn = e.target.closest("[data-speak]");
-      if (speakBtn) {
-        speakJapanese(speakBtn.dataset.speak);
-        return;
-      }
       const modalBtn = e.target.closest("[data-open-word-modal-btn]");
       if (modalBtn) {
         openWordModal(modalBtn.dataset.openWordModalBtn);
@@ -5420,7 +5598,8 @@ function setupEvents() {
           state.translateInput,
           state.translateSource,
           state.translateTarget,
-          state.translateIntensity
+          state.translateIntensity,
+          state.translateTargetSubArea
         );
         state.translateResult = {
           ...localDraft,
@@ -5746,9 +5925,11 @@ function setupEvents() {
         return;
       }
 
-      const speakBtn = e.target.closest("[data-speak]");
-      if (speakBtn) {
-        speakJapanese(speakBtn.dataset.speak);
+      const switchSubBtn = e.target.closest("[data-translate-switch-subarea]");
+      if (switchSubBtn) {
+        state.translateTargetSubArea = switchSubBtn.dataset.translateSwitchSubarea;
+        if (state.translateInput.trim()) runTranslate();
+        else renderTranslate();
         return;
       }
 
@@ -5817,12 +5998,6 @@ function setupEvents() {
         return;
       }
 
-      const speakBtn = e.target.closest("[data-speak]");
-      if (speakBtn) {
-        speakJapanese(speakBtn.dataset.speak);
-        return;
-      }
-
       const checkBtn = e.target.closest("[data-check-word]");
       if (checkBtn) {
         toggleWordChecked(checkBtn.dataset.checkWord);
@@ -5859,7 +6034,53 @@ function setupEvents() {
   const checkerContainer =
     document.getElementById("checker-container") || ensureCheckerDom();
   if (checkerContainer) {
+    let checkerAiSeq = 0;
+    let activeCheckerAiController = null;
+
+    const runCheckerAiAnalysis = async () => {
+      const targetQuery = state.checkerQuery;
+      if (!targetQuery || typeof analyzeDialectWithAi !== "function") return;
+      if (activeCheckerAiController) {
+        activeCheckerAiController.abort();
+        activeCheckerAiController = null;
+      }
+      const mySeq = ++checkerAiSeq;
+      const controller =
+        typeof AbortController !== "undefined" ? new AbortController() : null;
+      activeCheckerAiController = controller;
+
+      state.checkerAiLoading = true;
+      state.checkerAiError = "";
+      renderChecker();
+      try {
+        const result = await analyzeDialectWithAi({
+          text: targetQuery,
+          serverConfigured: state.aiServerConfigured,
+          browserApiKey: state.aiBrowserKey,
+          signal: controller ? controller.signal : null,
+        });
+        if (mySeq !== checkerAiSeq || state.checkerQuery !== targetQuery) return;
+        state.checkerAiResult = result;
+      } catch (err) {
+        if (err?.name === "AbortError" || mySeq !== checkerAiSeq) return;
+        state.checkerAiError = err?.message || "AI分析に失敗しました。";
+      } finally {
+        if (mySeq === checkerAiSeq) {
+          state.checkerAiLoading = false;
+          if (activeCheckerAiController === controller) {
+            activeCheckerAiController = null;
+          }
+          renderChecker();
+        }
+      }
+    };
+
     const runCheckerSearch = (queryText) => {
+      if (activeCheckerAiController) {
+        activeCheckerAiController.abort();
+        activeCheckerAiController = null;
+      }
+      checkerAiSeq += 1;
       state.checkerQuery = String(queryText || "").trim();
       state.wiktLiveStatus = "idle";
       state.wiktLiveResults = [];
@@ -5878,25 +6099,16 @@ function setupEvents() {
         if (!hasStrongLocalMatch) {
           searchWiktionaryLive(state.checkerQuery);
         }
-      }
-    };
-
-    const runCheckerAiAnalysis = async () => {
-      if (!state.checkerQuery || typeof analyzeDialectWithAi !== "function") return;
-      state.checkerAiLoading = true;
-      state.checkerAiError = "";
-      renderChecker();
-      try {
-        state.checkerAiResult = await analyzeDialectWithAi({
-          text: state.checkerQuery,
-          serverConfigured: state.aiServerConfigured,
-          browserApiKey: state.aiBrowserKey,
-        });
-      } catch (err) {
-        state.checkerAiError = err?.message || "AI分析に失敗しました。";
-      } finally {
-        state.checkerAiLoading = false;
-        renderChecker();
+        const hasFreeAi =
+          state.aiServerConfigured || Boolean(String(state.aiBrowserKey || "").trim());
+        const isShortExactMatch =
+          state.checkerQuery.length <= 6 &&
+          res &&
+          res.bestWord &&
+          res.bestWord.score === 100;
+        if (hasFreeAi && !isShortExactMatch) {
+          runCheckerAiAnalysis();
+        }
       }
     };
 
@@ -5973,12 +6185,6 @@ function setupEvents() {
         state.manageSubTab = "manual";
         state.manageMessage = null;
         switchTab("manage");
-        return;
-      }
-
-      const speakBtn = e.target.closest("[data-speak]");
-      if (speakBtn) {
-        speakJapanese(speakBtn.dataset.speak);
         return;
       }
 
@@ -6252,12 +6458,6 @@ function setupEvents() {
       return;
     }
 
-    const speakBtn = e.target.closest("[data-speak]");
-    if (speakBtn) {
-      speakJapanese(speakBtn.dataset.speak);
-      return;
-    }
-
     const checkBtn = e.target.closest("[data-check-word]");
     if (checkBtn) {
       toggleWordChecked(checkBtn.dataset.checkWord);
@@ -6355,11 +6555,6 @@ function setupEvents() {
   });
 
   document.getElementById("dictionary-grid").addEventListener("click", (e) => {
-    const speakBtn = e.target.closest("[data-speak]");
-    if (speakBtn) {
-      speakJapanese(speakBtn.dataset.speak);
-      return;
-    }
     const checkBtn = e.target.closest("[data-check-word]");
     if (checkBtn) {
       toggleWordChecked(checkBtn.dataset.checkWord);

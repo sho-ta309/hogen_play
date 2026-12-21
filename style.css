@@ -1262,6 +1262,164 @@ textarea {
   color: var(--text-light);
 }
 
+/* 県内ことば比べ（県内地区別の言い回し比較） */
+
+.subarea-compare-section {
+  padding: 18px 20px;
+  border-top: 2px solid var(--ink-rule);
+}
+
+.subarea-compare-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.subarea-compare-status {
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: var(--radius-md);
+  background-color: var(--bg-soft);
+  border: 1px solid var(--border-strong);
+  color: var(--primary);
+}
+
+.subarea-compare-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.subarea-compare-card {
+  padding: 13px 15px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-elevated);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.subarea-compare-card.is-current {
+  border-color: var(--accent);
+  border-left: 3px solid var(--accent);
+  background-color: var(--bg-card);
+}
+
+.subarea-compare-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.subarea-compare-title-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+.subarea-compare-pill {
+  font-size: 0.71rem;
+  font-weight: 800;
+  padding: 1px 7px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--ink-rule);
+  background-color: var(--bg-soft);
+  color: var(--primary);
+  white-space: nowrap;
+}
+
+.subarea-compare-card.is-current .subarea-compare-pill {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-primary);
+}
+
+.subarea-compare-fullname {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.subarea-compare-card-actions {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+}
+
+.subarea-current-badge {
+  font-size: 0.7rem;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: var(--radius-md);
+  background-color: var(--accent-bg);
+  color: var(--accent);
+  border: 1px solid var(--accent);
+}
+
+.subarea-compare-text {
+  font-family: var(--font-serif);
+  font-size: 1.06rem;
+  font-weight: 700;
+  line-height: 1.55;
+  color: var(--text-main);
+}
+
+.subarea-compare-point {
+  font-size: 0.76rem;
+  line-height: 1.45;
+  color: var(--text-muted);
+}
+
+.subarea-compare-words {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: auto;
+  padding-top: 4px;
+}
+
+.subarea-word-chip {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 2px;
+  padding: 2px 8px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-strong);
+  background-color: var(--bg-card);
+  color: var(--text-main);
+  font-size: 0.73rem;
+  cursor: pointer;
+  transition: border-color 0.14s ease, background-color 0.14s ease;
+}
+
+.subarea-word-chip:hover {
+  border-color: var(--accent);
+  background-color: var(--bg-soft);
+}
+
+.subarea-word-chip span {
+  color: var(--text-muted);
+  font-size: 0.7rem;
+}
+
+@media (max-width: 720px) {
+  .subarea-compare-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* 巻末索引：副機能への導線 */
 
 .subtools-index {

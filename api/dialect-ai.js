@@ -62,6 +62,9 @@ function buildPrompts(action, payload) {
   const sourceLabel = String(payload.sourceLabel || "不明（自動判定）").trim();
   const targetLabel = String(payload.targetLabel || "標準語（共通語）").trim();
   const targetSubArea = String(payload.targetSubArea || "").trim();
+  const targetSubAreas = Array.isArray(payload.targetSubAreas)
+    ? payload.targetSubAreas.slice(0, 6)
+    : [];
   const intensity = payload.intensity === "strong" ? "strong" : "natural";
   const hints = Array.isArray(payload.hints) ? payload.hints.slice(0, 8) : [];
 
@@ -78,6 +81,18 @@ function buildPrompts(action, payload) {
         ? `県内地区「${targetSubArea}」の特徴を意識。`
         : "";
 
+    const subCompareListLine =
+      targetSubAreas.length >= 2
+        ? `また同県内の各地区（${targetSubAreas
+            .map((s) => `${s.name}:${String(s.note || "").slice(0, 45)}`)
+            .join(" / ")}）での言い回しの違いも subAreaComparisons に全地区分出力すること。`
+        : "";
+
+    const subCompareJsonLine =
+      targetSubAreas.length >= 2
+        ? '  "subAreaComparisons": [{"subArea":"上記の地区名","outputText":"その地区での自然な変換文","point":"違いの一言(25字以内)"}],'
+        : "";
+
     const hintsLine =
       hints.length > 0 ? `語彙ヒント: ${hints.join(" / ")}` : "";
 
@@ -89,6 +104,7 @@ function buildPrompts(action, payload) {
           `入力元: 自動判定（標準語またはいずれかの地域方言）`,
           `変換先: ${targetLabel}`,
           subAreaLine,
+          subCompareListLine,
           strengthNote,
           hintsLine,
           `文章: ${text}`,
@@ -102,6 +118,7 @@ function buildPrompts(action, payload) {
           '  "detectedConfidence": "高|中|低",',
           '  "detectedReason": "判定根拠（1文）",',
           '  "changes": [{"from":"元の表現","to":"変換後","label":"説明"}],',
+          subCompareJsonLine,
           '  "explanation": "1文の短い解説"',
           "}",
         ]
@@ -117,6 +134,7 @@ function buildPrompts(action, payload) {
         `入力元: ${sourceLabel}`,
         `変換先: ${targetLabel}`,
         subAreaLine,
+        subCompareListLine,
         strengthNote,
         hintsLine,
         `文章: ${text}`,
@@ -125,6 +143,7 @@ function buildPrompts(action, payload) {
         '  "outputText": "変換後の自然な文章",',
         '  "intermediateStandard": "標準語での意味",',
         '  "changes": [{"from":"元の表現","to":"変換後","label":"説明"}],',
+        subCompareJsonLine,
         '  "explanation": "1文の短い解説"',
         "}",
       ]
@@ -198,7 +217,12 @@ async function readRequestBody(req) {
   return raw ? JSON.parse(raw) : {};
 }
 
-async function callGeminiWithFallback(apiKey, systemInstruction, userPrompt) {
+async function callGeminiWithFallback(
+  apiKey,
+  systemInstruction,
+  userPrompt,
+  maxOutputTokens = 450
+) {
   const models = getFreeModelCandidates();
   let lastStatus = 502;
   let lastMessage = "Gemini API の呼び出しに失敗しました。";
@@ -211,7 +235,7 @@ async function callGeminiWithFallback(apiKey, systemInstruction, userPrompt) {
 
     const generationConfig = {
       responseMimeType: "application/json",
-      maxOutputTokens: 450,
+      maxOutputTokens,
     };
     if (model.startsWith("gemini-3")) {
       generationConfig.thinkingConfig = { thinkingLevel: "MINIMAL" };
@@ -312,10 +336,15 @@ module.exports = async (req, res) => {
 
   try {
     const { systemInstruction, userPrompt } = buildPrompts(action, body);
+    const hasSubCompare =
+      action === "translate" &&
+      Array.isArray(body?.targetSubAreas) &&
+      body.targetSubAreas.length >= 2;
     const { parsed, modelUsed } = await callGeminiWithFallback(
       apiKey,
       systemInstruction,
-      userPrompt
+      userPrompt,
+      hasSubCompare ? 760 : 450
     );
     return res.status(200).json({
       ...parsed,

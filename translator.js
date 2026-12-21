@@ -1735,14 +1735,17 @@ function normalizeSourceToStandard(rawText, sourceKey, changes) {
 }
 
 /**
- * 共通語テキストを指定地域の言葉・語尾へ変換します。
+ * 共通語テキストを指定地域（または地区プロフィール）の言葉・語尾へ変換します。
  */
-function convertStandardToTarget(standardText, targetKey, intensity, changes) {
-  if (!targetKey || targetKey === "standard") {
+function convertStandardToTarget(standardText, targetOrProfile, intensity, changes) {
+  if (!targetOrProfile || targetOrProfile === "standard") {
     return standardText;
   }
 
-  const profile = getTranslateProfile(targetKey);
+  const profile =
+    typeof targetOrProfile === "object"
+      ? targetOrProfile
+      : getTranslateProfile(targetOrProfile);
   const tokens = [];
   const rules = [];
 
@@ -1897,7 +1900,7 @@ function convertStandardToTarget(standardText, targetKey, intensity, changes) {
     kagoshima: "で",
     okinawa: "やしが",
   };
-    const bareReason = bareReasonMap[profile.id];
+  const bareReason = profile.bareReason || bareReasonMap[profile.id];
   if (bareReason) {
     rules.push({
       pattern: /(?<=寒い|暑い|熱い|眠い|だるい|つらい|疲れた|降った|行った|来た|食べた|見た|した|ない|なかった|たい|できる|わかる|帰る|行く|来る|食べる|見る|する|ある|いる|なる|\uE001)から(?=[\s、。！？!?]|$)/g,
@@ -1908,7 +1911,7 @@ function convertStandardToTarget(standardText, targetKey, intensity, changes) {
 
   // 動詞・形容詞の文末「〜よ」（行くよ・着くよ）を「〜ばい / 〜で / 〜けぇ」等に
   if (endingMap.dayo && endingMap.dayo !== "だよ") {
-    const bareYoTarget = endingMap.dayo.replace(/^[だやじゃ]/, "");
+    const bareYoTarget = endingMap.dayo.replace(/^(?:じゃ|だ|や)/, "");
     if (bareYoTarget) {
       rules.push({
         pattern: /(?<=行く|着く|来る|帰る|食べる|見る|する|ある|いる|なる|いい|すごい|うまい|寒い|暑い|熱い|楽しい|嬉しい)よ(?=[\s、。！？!?]|$)/g,
@@ -1921,6 +1924,9 @@ function convertStandardToTarget(standardText, targetKey, intensity, changes) {
   const tokenized = replaceWithTokens(standardText, rules, tokens, "target", changes);
   let unpacked = unpackTokens(tokenized, tokens);
 
+  // 「とてもすごい」等が連続同一語（例：ごっついごっつい）になった場合の整理
+  unpacked = unpacked.replace(/(ごっつい|めっちゃ|ばり|なまら|たんげ|てげ|わっぜ)\1+/g, "$1");
+
   // ナ形容詞系（例：ちんちん・でら・ばか）に「から」が直結した不自然な接続を補正
   if (profile.id === "aichi_gifu") {
     unpacked = unpacked.replace(/ちんちんから(?=[\s、。！？!?]|$)/g, "ちんちんだもんで");
@@ -1929,10 +1935,400 @@ function convertStandardToTarget(standardText, targetKey, intensity, changes) {
   return unpacked;
 }
 
+/* ============================================================
+   県内「〇〇地区」別 方言プロフィール差分 & 比較エンジン
+   ============================================================ */
+
+const SUBAREA_PROFILE_OVERRIDES = {
+  // 01 北海道
+  doou: { vocab: { "とても": "なまら", "そうしたら": "したっけ", "またね": "したっけ、またね" }, endings: { darou: "っしょ", deshou: "っしょ", dayo: "だよ" }, point: "札幌中心。「〜っしょ」「なまら」「したっけ」が定番" },
+  donan: { vocab: { "とても": "なまら", "そうしたら": "したっけ", "またね": "したっけまたね", "かわいい": "めんこい", "私": "わ" }, endings: { darou: "だべ", deshou: "だべ", dayo: "だべ", dayone: "だべな" }, point: "函館・松前。「〜だべ」や北奥羽に近い浜ことばが残る" },
+  dohoku: { vocab: { "とても": "なまら", "寒い": "しばれる", "いじる": "ちょす", "触る": "ちょす" }, endings: { darou: "っしょ", dayo: "だべさ" }, point: "旭川・稚内。「しばれる」「ちょす」など寒地・内陸語が豊か" },
+  okhotsk: { vocab: { "とても": "なまら", "心地よい": "あずましい", "棒": "ぼっこ" }, endings: { darou: "っしょ", dayone: "だべさ" }, point: "北見・網走。「あずましい」「ぼっこ」など生活語が息づく" },
+  doto: { vocab: { "とても": "なまら", "寒い": "しばれる", "鍵": "じょっぴん", "ばんそうこう": "サビオ" }, endings: { darou: "っしょ", dayo: "だよさ" }, point: "十勝・釧路・根室。「じょっぴん」「サビオ」などが親しまれる" },
+
+  // 02 青森県
+  tsugaru: { vocab: { "とても": "たんげ", "すごく": "たんげ", "またね": "へばな", "さようなら": "へばな", "それでは": "せば", "恥ずかしい": "おしょす" }, endings: { dayo: "じゃ", nandayo: "んだじゃ", dayone: "だじゃ", darou: "だべ" }, bareReason: "はんで", point: "弘前・津軽。「たんげ」「へばな」「〜はんで」「〜じゃ」" },
+  aomori_tosei: { vocab: { "とても": "たんげ", "びっくりした": "わいは", "とりあえず": "まんず", "またね": "へばな" }, endings: { dayo: "じゃ", darou: "だべ", dane: "だべな" }, bareReason: "はんで", point: "青森市周辺。津軽語彙に加え「わいは」「まんず」をよく使う" },
+  nanbu: { vocab: { "とても": "がい", "すごく": "がい", "またね": "せばね", "さようなら": "せばね", "私": "おれ", "恥ずかしい": "おしょす" }, endings: { dayo: "だおん", nandayo: "んだおん", dayone: "だおんな", darou: "だべ" }, bareReason: "すけ", point: "八戸・三戸。「せばね」「〜だおん」「〜すけ」の南部弁" },
+  shimokita: { vocab: { "とても": "たんげ", "大変だ": "わいさ", "親友": "けやぐ", "友達": "けやぐ", "またね": "せばな" }, endings: { dayo: "だおん", darou: "だべ" }, bareReason: "すけ", point: "下北半島。南部系を軸に「けやぐ」「わいさ」などの古語が残る" },
+
+  // 03 岩手県
+  morioka_kenou: { vocab: { "かわいい": "めんこい", "子ども": "わらす", "そうだ": "んだ" }, endings: { dayo: "だおん", darou: "だべ" }, bareReason: "すけ", point: "盛岡周辺。「めんこい」「わらす」など落ち着いた南部弁" },
+  iwate_kenpoku: { vocab: { "元気ですか": "まめでらが", "そうだ": "んだ", "恥ずかしい": "おしょす" }, endings: { dayo: "だおん", darou: "だべ" }, bareReason: "すけ", point: "二戸・久慈。「まめでらが」「〜すけ」「〜だおん」が色濃い" },
+  engan_sanriku: { vocab: { "びっくりした": "じぇじぇじぇ", "すごい": "じぇじぇじぇ", "おなかいっぱい": "はらくっち" }, endings: { dayo: "だべ", darou: "だべ" }, bareReason: "すけ", point: "宮古・久慈・釜石。「じぇじぇじぇ」「はらくっち」の浜ことば" },
+  kennan_date: { vocab: { "かわいい": "めんこい", "恥ずかしい": "おしょす", "そうだ": "んだっちゃ" }, endings: { dayo: "っちゃ", nandayo: "んだっちゃ", dayone: "だっちゃな" }, bareReason: "から", point: "一関・奥州（旧伊達領）。宮城に近い「〜っちゃ」が特徴" },
+
+  // 04 宮城県
+  sendai_kenou: { vocab: { "調子に乗るな": "おだずな", "ふざけるな": "おだずな", "そうだ": "んだっちゃ" }, endings: { dayo: "っちゃ", nandayo: "んだっちゃ" }, point: "仙台周辺。「〜っちゃ」「いずい」「おだずな」が中心" },
+  kenpoku: { vocab: { "こんばんは": "おばんです", "うっかり者": "ほでなす", "そうだ": "んだ" }, endings: { dayo: "っちゃ", darou: "だべ" }, point: "登米・栗原。岩手南部に接し「〜だべ」「おばんです」が多い" },
+  miyagi_sanriku: { vocab: { "たくさん": "がっぱり", "とても": "がっぱり", "ぎっしり": "むっつり" }, endings: { dayo: "っちゃ", dayone: "だべね" }, point: "石巻・気仙沼。「がっぱり」など漁港の勢いある言い回し" },
+  miyagi_kennan: { vocab: { "とても": "いきなり", "すごく": "いきなり", "腹が立つ": "ごせっぱら焼ける" }, endings: { dayo: "っちゃ", darou: "だべ" }, point: "白石・角田。「いきなり」「〜だべ」など南東北らしい柔らかな語調" },
+
+  // 05 秋田県
+  akita_chuo: { vocab: { "まず": "まんず", "とりあえず": "まんず", "そうだ": "んだ" }, endings: { dayo: "だ", darou: "だべ" }, bareReason: "すけ", point: "秋田市周辺。「まんず」「んだ」「〜すけ」が標準的" },
+  akita_kenpoku: { vocab: { "またね": "へばな", "触る": "ちょす", "いじる": "ちょす" }, endings: { dayo: "じゃ", darou: "だべ" }, bareReason: "はんで", point: "能代・大館。津軽に近く「へばな」「ちょす」もよく使う" },
+  kazuno: { vocab: { "元気ですか": "まめでらが", "恥ずかしい": "おしょす", "そうだ": "んだ" }, endings: { dayo: "だおん", darou: "だべ" }, bareReason: "すけ", point: "鹿角地域（旧南部領）。「まめでら」「おしょす」の南部系語彙" },
+  akita_kennan: { vocab: { "引っかく": "かっちゃぐ", "ください": "けろ", "ちょうだい": "けろ" }, endings: { dayo: "だべ", dayone: "だべな" }, bareReason: "さげ", point: "横手・雄勝。山間・豪雪地の語彙や「〜けろ」「〜さげ」が残る" },
+
+  // 06 山形県
+  murayama: { vocab: { "疲れた": "こわい", "ください": "けろ", "ちょうだい": "けろ" }, endings: { dayo: "だべ", darou: "だず" }, bareReason: "さげ", point: "山形・天童。「こわい」「〜だず」「〜けろ」の内陸語" },
+  mogami: { vocab: { "かわいい": "めごい", "上がってください": "あがらっしゃい" }, endings: { dayo: "だ", darou: "だべ" }, bareReason: "さげ", point: "新庄・最上。「めごい」「あがらっしゃい」など古風な語り口" },
+  shonai: { vocab: { "ありがとう": "もっけだの", "怠け者": "のめしこき" }, endings: { dayo: "だの", dayone: "だのう", darou: "だべ" }, bareReason: "さげ", point: "鶴岡・酒田。「もっけだの」「〜だの」の北前船文化圏" },
+  okitama: { vocab: { "ありがとう": "おしょうしな", "ふざけるな": "おだつな" }, endings: { dayo: "だごて", darou: "だべ" }, bareReason: "から", point: "米沢・置賜。「おしょうしな」など城下町の丁寧な表現" },
+
+  // 07 福島県
+  nakadori: { vocab: { "どうしようか": "なじょすっぺ", "ごちそう": "ごっつぉ" }, endings: { dayo: "だべ", darou: "だべ" }, point: "福島・郡山。「なじょすっぺ」「〜だべ」など県中北部の中心" },
+  kennan_shirakawa: { vocab: { "大丈夫": "さすけねぇ", "いいだろう": "いがっぺ" }, endings: { dayo: "だっぺ", darou: "だっぺ" }, point: "白河・県南。北関東に近い「〜だっぺ」「いがっぺ」が使われる" },
+  aizu: { vocab: { "大丈夫": "さすけね", "問題ない": "さすけね", "いやだ": "やんだ", "嫌いだ": "やんだ" }, endings: { dayo: "なし", desuyo: "しゃんせ", dayone: "だなし" }, point: "会津若松。「さすけね」「〜なし」「〜しゃんせ」の会津藩圏" },
+  hamadori: { vocab: { "とても": "がっぱ", "すごく": "がっぱ", "そう": "んだ" }, endings: { dayo: "だべ", darou: "だっぺ" }, point: "いわき・相馬。太平洋側の「がっぱ」「〜だっぺ」が響く" },
+
+  // 08〜14 関東
+  ibaraki_kenpoku: { vocab: { "怖い": "おっかねぇ", "お兄さん": "あんちゃん" }, endings: { dayo: "だっぺ", darou: "だっぺ" }, point: "日立・大子。「おっかねぇ」や東北に近い無アクセント" },
+  ibaraki_kenou: { vocab: { "でたらめ": "ごじゃっぺ", "腹が立つ": "いじやける", "イライラする": "いじやける" }, endings: { dayo: "だっぺ", darou: "だっぺ" }, point: "水戸・笠間。「ごじゃっぺ」「いじやける」「〜だっぺ」の本場" },
+  rokko: { vocab: { "青あざ": "あおなじみ", "押す": "おっぺす" }, endings: { dayo: "だっぺ", darou: "だべ" }, point: "鹿嶋・潮来。千葉北東部とも通じる水郷の表現" },
+  ibaraki_kensei_nan: { vocab: { "少し": "ちっとべ", "ちょっと": "ちっとべ", "お兄さん": "あんちゃん" }, endings: { dayo: "だっぺ", dayone: "だんべ" }, point: "つくば・古河。栃木・埼玉寄りの「〜だんべ」「ちっとべ」も混じる" },
+  utsunomiya_chuo: { vocab: { "大丈夫": "だいじ", "慌ただしい": "ちたばた" }, endings: { dayo: "だっぺ", darou: "だべ" }, point: "宇都宮周辺。「だいじ」「ちたばた」と尻上がりの抑揚" },
+  tochigi_kenpoku: { vocab: { "大丈夫": "だいじ", "とぼける": "そらっとぼけ" }, endings: { dayo: "だんべ", darou: "だべ" }, point: "那須・日光。福島南部に連なる「〜だんべ」「そらっとぼけ」" },
+  tochigi_kennan: { vocab: { "折る": "おっかく", "おいでよ": "きない" }, endings: { dayo: "だんべ", darou: "だんべ" }, point: "足利・栃木・小山。両毛・群馬と文化圏を共有する" },
+  chumo: { vocab: { "大きく広げる": "おっぴろげる", "とても": "なっから" }, endings: { dayo: "だんべ", darou: "だんべ" }, point: "前橋・伊勢崎。上州弁の中核「からっ風」「おっぴろげる」" },
+  seimo: { vocab: { "少し": "ちっとんべぇ", "ちょっと": "ちっとんべぇ" }, endings: { dayo: "だいね", dayone: "だいね" }, point: "高崎・富岡。「ちっとんべぇ」「〜だいね」など西毛の語り口" },
+  tomo: { vocab: { "もう少し": "もそっと", "とても": "なっから" }, endings: { dayo: "だんべ", darou: "だべ" }, point: "桐生・太田。足利と通じる「なっから」「もそっと」" },
+  agatsuma_tone: { vocab: { "怖い": "おっかない", "気力": "ずく" }, endings: { dayo: "だんべ", darou: "ずら" }, point: "吾妻・利根沼田。信州境らしく「おっかない」「ずく」も残る" },
+  saitama_chuo: { vocab: { "何という": "なんちゅう", "飛ぶ": "ぶっ飛ぶ" }, endings: { dayo: "だよ", darou: "だべ" }, point: "さいたま・川越。「ぶっ〜」「なんちゅう」などの強調表現" },
+  chichibu: { vocab: { "押す": "おっぺす", "大丈夫": "だいじ" }, endings: { dayo: "だんべぇ", darou: "だんべぇ", dayone: "だんべぇ" }, point: "秩父盆地。「〜だんべぇ」「おっぺす」など伝統的な秩父弁" },
+  saitama_kenpoku: { vocab: { "棒": "ぼっこ", "とても": "なっから" }, endings: { dayo: "だんべ", darou: "んべ" }, point: "熊谷・本庄。群馬上州に近い「〜んべ」「ぼっこ」" },
+  saitama_kento: { vocab: { "どのように": "あじょ", "青あざ": "あおなじみ" }, endings: { dayo: "だっぺ", darou: "だべ" }, point: "春日部・行田。茨城・千葉西部に通じる「あじょ」「〜だっぺ」" },
+  chiba_hokusei: { vocab: { "青あざ": "あおなじみ", "押す": "おっぺす" }, endings: { dayo: "だよ", darou: "だべ" }, point: "東葛飾。東京下町に近く「あおなじみ」「おっぺす」が使われる" },
+  chiba_kenou: { vocab: { "捨てる": "うっちゃる", "捨てて": "うっちゃって" }, endings: { dayo: "だっぺ", darou: "だっぺ" }, point: "千葉・市原。「〜だっぺ」「うっちゃる」など上総の言い回し" },
+  kujukuri_hokuto: { vocab: { "じゃんけん": "じゃっかん", "ぶつかる": "ぶっつかる" }, endings: { dayo: "だっぺ", darou: "だべ" }, point: "九十九里・北東部。「じゃっかん」など下総・漁村の言葉" },
+  boso_nanbu: { vocab: { "どのように": "あじょ", "疲れた": "こわい", "疲れている": "こわい" }, endings: { dayo: "だっぺ", dayone: "だっぺな" }, point: "南房総・安房。「あじょ」「こわい（疲れた）」など古語が残る" },
+  shitamachi_edo: { vocab: { "とても": "べらぼうに", "すごく": "べらぼうに", "何と言っている": "てやんでぇ" }, endings: { dayo: "だい", dayone: "だねぇ" }, point: "23区東部・下町。「べらぼう」「てやんでぇ」の江戸言葉" },
+  yamanote: { vocab: { "ありがとうございます": "ありがとうございます", "さようなら": "ごきげんよう" }, endings: { desuyo: "ざます", deshou: "ざましょう" }, point: "23区西部・山の手。標準語の母体と旧山の手ことば（「ごきげんよう」等）" },
+  tama: { vocab: { "怖い": "おっかない", "捨てる": "うっちゃる" }, endings: { dayo: "だんべ", darou: "だんべ" }, point: "多摩・八王子。「おっかない」「〜だんべ」の関東山麓表現" },
+  tokyo_islands: { vocab: { "ようこそ": "おじゃりやれ", "いらっしゃいませ": "おじゃりやれ", "かわいい": "きょうけ" }, endings: { dayo: "じゃろ", darou: "け" }, point: "伊豆・小笠原諸島。「おじゃりやれ」「きょうけ」など上代東国語系" },
+  yokohama_kawasaki: { vocab: { "捨てる": "うっちゃる" }, endings: { dayone: "じゃん", dayo: "じゃん", desuyone: "じゃんね" }, point: "横浜・川崎。「〜じゃん」「うっちゃる」の港町・都市圏表現" },
+  miura: { vocab: { "少しずつ": "ちょびちょび", "怖い": "おっかない" }, endings: { dayone: "じゃん", dayo: "だべ" }, point: "横須賀・鎌倉。海に開かれた「〜じゃん」と「〜だべ」の混交" },
+  sagami_kenou: { vocab: { "捨てる": "うっちゃる" }, endings: { dayo: "だべ", darou: "だべ" }, point: "相模原・藤沢。「〜だべ」「うっちゃる」の伝統的な相模弁" },
+  kanagawa_kensei: { vocab: { "お調子者": "おだっくい", "怖い": "おっかない" }, endings: { dayo: "だんべ", darou: "ずら" }, point: "小田原・足柄。伊豆・富士に近く「〜ずら」「おだっくい」も使う" },
+
+  // 15 新潟県
+  kaetsu: { vocab: { "いかがですか": "なじらね", "田舎の人": "ざいごもん" }, endings: { dayo: "らて", dayone: "らね", darou: "ろうて" }, point: "新潟市周辺。「なじらね」「〜らて」と北奥羽〜越後の柔らかな語調" },
+  chuetsu: { vocab: { "恥ずかしい": "しょーし", "ちょっと": "ちょっくら", "少し": "ちょっくら" }, endings: { dayo: "てば", nandayo: "んだてば", darou: "だべ" }, point: "長岡・中越。「しょーし」「〜てば」など豪雪地の温かな語尾" },
+  joetsu: { vocab: { "くすぐったい": "こしょばい", "大変": "なんぎ" }, endings: { dayo: "だすけ", darou: "ずら" }, bareReason: "すけ", point: "上越・糸魚川。東西方言境界に位置し北陸・信州の影響が交わる" },
+  sado: { vocab: { "恥ずかしい": "しょーしい", "すごく": "ぎょうさん" }, endings: { dayo: "だっちゃ", nandayo: "んだっちゃ", dayone: "だっちゃね" }, point: "佐渡島。「〜だっちゃ」と北前船で伝わった京阪系の古語が残る" },
+
+  // 16 富山県
+  goto_toyama: { vocab: { "ありがとう": "きのどくな", "新鮮": "きときと" }, endings: { dayo: "ちゃ", nandayo: "なんちゃ" }, point: "富山・新川。「きときと」「きのどくな」「〜ちゃ」が代表的" },
+  gosei_takaoka: { vocab: { "おごってあげる": "だいてやる", "少し": "ちょっこし", "ちょっと": "ちょっこし" }, endings: { dayo: "ちゃ", shiyou: "まいけ" }, point: "高岡・射水。加賀に近く「だいてやる」「〜まいけ」も響く" },
+  tonami_gokayama: { vocab: { "ありがとう": "あんやと", "ばか": "だら" }, endings: { dayo: "ちゃ", dayone: "ちゃね" }, point: "砺波・五箇山。金沢や飛騨とも接する古風な「あんやと」「だら」" },
+
+  // 17 石川県
+  kaga_kanazawa: { vocab: { "ありがとう": "あんやと", "お元気ですか": "かたいけの" }, endings: { dayo: "やよ", dayone: "やね", desuyo: "まっし" }, point: "金沢・加賀。「あんやと」「かたいけの」「〜まっし」の雅な城下言葉" },
+  minamikaga: { vocab: { "少し": "ちょっこし", "ちょっと": "ちょっこし", "ありがとう": "あんやと" }, endings: { dayo: "やぞね", dayone: "やぞね" }, point: "小松・加賀。福井嶺北とも近く「ちょっこし」「〜やぞね」が親しまれる" },
+  kuchinoto: { vocab: { "新鮮": "きときと", "ありがとう": "あんやと" }, endings: { shiyou: "ま", dayo: "やさかい" }, bareReason: "さかい", point: "七尾・羽咋。「〜ま（しよう）」「〜さかい」と能登らしい表現" },
+  okunoto: { vocab: { "ありがとう": "あんやと", "ばか": "だらぶち" }, endings: { dayo: "やぞ", shiyou: "ま" }, bareReason: "さかい", point: "輪島・珠洲。半島の古語や「だらぶち」「あんやと」が深く残る" },
+
+  // 18 福井県
+  reihoku: { vocab: { "少し": "ちょっこし", "満タン": "つるつるいっぱい" }, endings: { dayo: "やざ", dayone: "やの" }, point: "福井・越前。「ちょっこし」「つるつるいっぱい」「〜やざ」" },
+  okuetsu: { vocab: { "正座": "おちょきん", "砂嵐": "じゃみじゃみ" }, endings: { dayo: "やざ", dayone: "やのう" }, point: "大野・勝山。奥越の山間特有の「おちょきん」「じゃみじゃみ」" },
+  reinan: { vocab: { "ありがとう": "おおきに", "少し": "ちょっこし" }, endings: { dayo: "やで", dayone: "やね" }, bareReason: "さかい", point: "若狭・敦賀。近畿圏と連続し「おおきに」「〜さかい」が使われる" },
+
+  // 19 山梨県
+  kuninaka: { vocab: { "びっくりした": "てっ" }, endings: { darou: "ずら", deshou: "ずら", dayone: "だよね" }, point: "甲府盆地。「ずら」「てっ」などの典型的な甲州弁" },
+  kyonan_kyohoku: { vocab: { "少しずつ": "ちょびちょび", "怖い": "おっかない" }, endings: { darou: "ずら", dayo: "だに" }, point: "身延・北杜。信州・駿河と連続し「おっかない」「〜ずら」が響く" },
+  gunnai: { vocab: { "ふざける": "わにわにする", "とても": "すごい" }, endings: { dayone: "じゃん", darou: "だべ" }, point: "富士五湖・大月。多摩・相模に近く「〜じゃん」「〜だべ」が多い" },
+
+  // 20 長野県
+  hokushin: { vocab: { "苦しい": "せつない", "大変だ": "せつない" }, endings: { darou: "ずら", dayo: "だに" }, point: "長野・飯山。「おやき」「せつない（息苦しい）」の北信濃語" },
+  toshin: { vocab: { "とても": "なっから" }, endings: { dayo: "だに", darou: "ずら" }, point: "上田・佐久。上州境にも接し「〜だに」「〜ずら」を併用" },
+  chushin: { vocab: { "疲れた": "ごしたい", "気力": "ずく", "働き者": "まめったい" }, endings: { darou: "ずら", dayo: "だじ" }, point: "松本・安曇野。「ずく」「ごしたい」「まめったい」の松本平" },
+  nanshin: { vocab: { "それでは": "ほいじゃ", "またね": "ほいじゃ、またな" }, endings: { dayo: "だに", darou: "だら", dayone: "だに" }, point: "伊那・諏訪・飯田。三河・遠州につながる「〜だに」「〜だら」" },
+
+  // 21 岐阜県
+  mino: { vocab: { "一緒にやろう": "やろまい", "準備": "まわし", "ばか": "たわけ" }, endings: { shiyou: "まい", dayo: "やて" }, point: "岐阜・西濃。尾張とも重なる「やろまい」「まわし」「たわけ」" },
+  chuno: { vocab: { "安心": "あんき", "大丈夫": "あんきだ" }, endings: { dayo: "やさ", dayone: "やさな" }, point: "関・郡上。「〜やさ（〜だよ）」「あんき」など素朴な中濃の語り口" },
+  tono: { vocab: { "熱い": "ちんちん", "とても熱い": "ちんちん" }, endings: { dayo: "だに", dayone: "だに" }, point: "多治見・中津川。木曽谷・三河に近く「〜だに」「ちんちん」を使う" },
+  hida: { vocab: { "寂しい": "さぼしい", "ありがとう": "おおきに" }, endings: { dayo: "やさ", desuyo: "なも", dayone: "やさな" }, point: "高山・飛騨。京文化の雅やかさを残す「〜やさ」「〜なも」「さぼしい」" },
+
+  // 22 静岡県
+  izu: { vocab: { "仕方がない": "しょんない", "すごく": "ばか" }, endings: { darou: "だべ", dayone: "じゃん" }, point: "伊豆半島。相模に近く「〜だべ」「〜じゃん」が自然に出る" },
+  shizuoka_tobu: { vocab: { "半端な": "はんば", "仕方がない": "しょんない" }, endings: { darou: "ら", deshou: "ら", dayone: "じゃん" }, point: "沼津・富士。富士麓の「〜ら」「はんば」が特徴的" },
+  chubu_suruga: { vocab: { "仕方がない": "しょんない", "とても": "ばか", "すごく": "ばか" }, endings: { dayo: "だに", darou: "ら", dayone: "じゃん" }, point: "静岡・駿河。「しょんない」「ばか（とても）」の本場" },
+  enshu: { vocab: { "仕方がない": "しょんない", "とても": "ばか" }, endings: { darou: "だら", dayo: "だに", dayone: "だら" }, point: "浜松・遠州。東三河とつながる「〜だら」「〜だに」の軽やかな語尾" },
+
+  // 23 愛知県
+  owari: { vocab: { "とても": "でら", "すごく": "でら", "自転車": "ケッタ", "熱い": "ちんちん" }, endings: { dayo: "だがや", nandayo: "なんだがや", darou: "だがね" }, point: "名古屋・尾張。「でら」「ちんちん」「〜だがや」の名古屋弁" },
+  chita: { vocab: { "自転車": "ケッタ", "とても": "でら" }, endings: { dayo: "だがや", shiyou: "まい" }, point: "知多半島。尾張語彙に加え三河系の「〜りん」なども交わる" },
+  nishimikawa: { vocab: { "とても": "どえらい", "すごく": "どえらい" }, endings: { darou: "だら", dayone: "じゃん", dayo: "だに" }, point: "岡崎・豊田。「じゃん・だら・りん」の三河弁三種の神器" },
+  higashimikawa: { vocab: { "熱い": "ちんちん", "とても": "どえらい" }, endings: { dayone: "のん", dayo: "だに", darou: "だら" }, point: "豊橋・東三河。遠州と響き合う「〜のん」「〜だに」の柔らかな語尾" },
+
+  // 24 三重県
+  hokusei_chusei: { vocab: { "もろい": "やにこい", "しあさって": "ささって" }, endings: { dayo: "やに", dayone: "やんか" }, point: "四日市・津。「やにこい」「ささって」など東海と近畿の交差地帯" },
+  iga: { vocab: { "それで": "ほんで", "たくさん": "ぎょうさん" }, endings: { dayo: "やで", dayone: "やんか" }, bareReason: "さかい", point: "伊賀盆地。奈良・大阪と結びつく純粋な関西系の語り口" },
+  ise_shima: { vocab: { "とても": "めっちゃ" }, endings: { dayo: "やに", dayone: "やん", nandayo: "なんやに" }, point: "伊勢・志摩。「〜やに」「〜やん」の穏やかな伊勢ことば" },
+  higashikishu: { vocab: { "たくさん": "せんど", "ちょうどよく": "あんばよう" }, endings: { dayo: "やよ", dayone: "やね" }, point: "尾鷲・熊野。和歌山熊野と連なり「せんど」「あんばよう」など古語が残る" },
+
+  // 25 滋賀県
+  konan: { vocab: { "そうだ": "おいね", "頑張る": "きばる" }, endings: { dayo: "やで", dayone: "やね" }, bareReason: "さかい", point: "大津・草津。京言葉に近く「おいね」「きばる」が日常に息づく" },
+  koto: { vocab: { "たくさん": "ぎょうさん", "ちょうどよく": "あんばよう" }, endings: { dayo: "やさかい", dayone: "やね" }, bareReason: "さかい", point: "彦根・東近江。近江商人ゆかりの「ぎょうさん」「あんばよう」" },
+  kohoku: { vocab: { "ちょうどよく": "あんばよう", "たくさん": "ぎょうさん" }, endings: { dayo: "やさかい", dayone: "やね" }, bareReason: "やさかい", point: "長浜・湖北。「〜やさかい」や濃尾・北陸境の表現が混じる" },
+  kosei: { vocab: { "ありがとう": "おおきに", "少し": "ちょっこし" }, endings: { dayo: "やで", dayone: "やね" }, bareReason: "さかい", point: "高島・湖西。若狭街道・京都との交流が色濃い「おおきに」「ちょっこし」" },
+
+  // 26 京都府
+  kyoto_rakuchu: { vocab: { "ありがとう": "おおきに", "いらっしゃいませ": "おいでやす", "上品": "はんなり" }, endings: { dayo: "どす", desuyo: "どすえ", teiru: "はる" }, bareReason: "さかい", point: "京都市内。「おおきに」「おいでやす」「〜どす」「〜はる」の京言葉" },
+  yamashiro: { vocab: { "それで": "ほんで", "ダメだ": "あかん", "ありがとう": "おおきに" }, endings: { dayo: "やで", dayone: "やね" }, bareReason: "さかい", point: "宇治・木津川。市内より親しみやすく河内・奈良とも響き合う山城弁" },
+  tanba_nantan: { vocab: { "忙しい": "せわしない", "大丈夫": "だんない", "ありがとう": "おおきに" }, endings: { dayo: "やで", dayone: "やな" }, bareReason: "さかい", point: "亀岡・福知山。「せわしない」「だんない」など気さくな丹波ことば" },
+  tango: { vocab: { "ありがとう": "やれやれ", "すごく": "ぎょうさん" }, endings: { dayo: "だーて", nandayo: "んだーて", dayone: "だーてな" }, point: "舞鶴・宮津。東京式アクセントで語尾「〜だーて」を使う丹後弁" },
+
+  // 27 大阪府
+  osaka_settsu: { vocab: { "片付ける": "なおす", "ダメだ": "あかん", "そうだ": "せやねん", "それでは": "ほな" }, endings: { dayo: "やで", nandayo: "やねん" }, bareReason: "さかい", point: "大阪市内・摂津。「せやねん」「ほな」「あかん」の商都大阪弁" },
+  kitakawachi_nakakawachi: { vocab: { "とても": "めっちゃ", "すごく": "めっちゃ", "ダメだ": "あかん" }, endings: { dayo: "やで", dayone: "やんか" }, bareReason: "から", point: "北・中河内。大阪市内よりテンポよく「めっちゃ」「〜やん」を多用" },
+  minamikawachi: { vocab: { "あなた": "自分", "ダメだ": "あかん" }, endings: { dayo: "やんけ", nandayo: "なんやんけ", dayone: "やんか" }, bareReason: "から", point: "富田林・河内長野。威勢の良さが光る「自分（＝あなた）」「〜やんけ」" },
+  senshu: { vocab: { "もったいない": "おとましい", "ダメだ": "あかん" }, endings: { dayo: "やちゃ", nandayo: "んやちゃ", kaQ: "け？" }, point: "堺・岸和田。だんじり文化とともに親しまれる「〜やちゃ」「〜け」の泉州弁" },
+
+  // 28 兵庫県
+  kobe_hanshin: { vocab: { "とても": "めっちゃ", "ダメだ": "あかん" }, endings: { teiru: "とう", dayo: "やで", dayone: "やね" }, point: "神戸・阪神。進行形「〜しとう（〜とう）」が特徴的な神戸弁" },
+  harima: { vocab: { "すごい": "ごっつい", "とても": "ごっつい", "大丈夫": "べっちょない", "問題ない": "べっちょない" }, endings: { dayo: "やで", nandayo: "なんや" }, point: "姫路・明石。「べっちょない」「ごっつい」の歯切れ良い播州弁" },
+  tajima: { vocab: { "大丈夫": "だんない", "問題ない": "だんない", "おいでよ": "きない" }, endings: { dayo: "だわ", dayone: "だなぁ" }, point: "豊岡・城崎。山陰系に近い「だんない」「〜だわ」と東京式アクセント" },
+  hyogo_tanba: { vocab: { "すごい": "ごっつい", "大丈夫": "だんない" }, endings: { dayo: "やで", dayone: "やな" }, bareReason: "さかい", point: "篠山・丹波。京都丹波と連続する落ち着いた「〜さかい」「ごっつい」" },
+  awaji: { vocab: { "大丈夫": "べっちょない", "とても": "めっちゃ" }, endings: { dayo: "だっせ", desuyo: "だっせ", dayone: "やな" }, point: "淡路島。四国・関西を結ぶ海上交通から生まれた「〜だっせ」" },
+
+  // 29 奈良県
+  hokuwa: { vocab: { "くすぐったい": "こそばい", "新品": "さら" }, endings: { dayo: "やで", dayone: "やね" }, bareReason: "さかい", point: "奈良・大和郡山。「〜さかい」「こそばい」など古風な大和の言葉" },
+  chuwa: { vocab: { "それで": "ほんで", "ダメだ": "あかん", "新品": "さら" }, endings: { dayo: "やで", dayone: "やな" }, bareReason: "さかい", point: "橿原・桜井。「ほんで」「さら」が息づく奈良盆地中部" },
+  nanwa_yoshino: { vocab: { "叫ぶ": "おらぶ", "とても": "えらい" }, endings: { dayo: "やよ", darou: "じゃろ" }, bareReason: "け", point: "五條・十津川。近畿の言語島と呼ばれ「おらぶ」「〜け」の古語を保つ" },
+
+  // 30 和歌山県
+  kihoku: { vocab: { "面倒くさい": "もどかしい", "一緒に": "つれもて" }, endings: { shiyou: "らよ", dayo: "やよ" }, point: "和歌山市・伊都。「つれもて行こら」「もどかしい」の親しみある紀州弁" },
+  kichu: { vocab: { "片付ける": "なおす" }, endings: { dayone: "やんか", dayo: "やよ" }, point: "有田・御坊。紀北と紀南をつなぐ穏やかな「〜やんか」「〜やよ」" },
+  kinan: { vocab: { "私": "あが", "自分": "あが", "叫ぶ": "おらぶ" }, endings: { dayo: "やよ", darou: "じゃろ" }, point: "田辺・熊野・新宮。「あが（私）」「おらぶ」など古語と独特音韻が残る" },
+
+  // 31 鳥取県
+  inaba: { vocab: { "おばあちゃん": "ばばちゃん" }, endings: { dayo: "だで", darou: "けぇ" }, bareReason: "けぇ", point: "鳥取市周辺。兵庫県但馬にやや近く「〜だで」「〜けぇ」が響く" },
+  higashihoki: { vocab: { "ありがとう": "だんだん", "少し": "ちょんぼし" }, endings: { dayo: "だわ", dayone: "だね" }, bareReason: "けん", point: "倉吉周辺。因幡と西伯耆が交差する「だんだん」「ちょんぼし」" },
+  nishihoki: { vocab: { "ばか": "だらず", "大きい": "がいな", "すごい": "がいな" }, endings: { dayo: "だわ", darou: "だらず" }, bareReason: "けん", point: "米子・境港。出雲と文化を共有する雲伯方言「だらず」「がいな」" },
+
+  // 32 島根県
+  izumo: { vocab: { "ありがとう": "だんだん", "こんばんは": "ばんじまして", "少し": "ちょんぼし" }, endings: { dayo: "だわ", dayone: "だね" }, bareReason: "けん", point: "松江・出雲。「だんだん」「ばんじまして」「ちょんぼし」の出雲弁" },
+  iwami: { vocab: { "届く": "たう", "届くよ": "たうよ" }, endings: { dayo: "じゃけぇ", nandayo: "なんじゃけぇ" }, bareReason: "じゃけぇ", point: "浜田・益田（石見）。広島・山口に近く「〜じゃけぇ」「たう」を使う" },
+  oki: { vocab: { "ありがとう": "だんだん", "少し": "ちーと", "ちょっと": "ちーと" }, endings: { dayo: "だわ", dayone: "だね" }, bareReason: "けん", point: "隠岐諸島。日本海交易の古語「ちーと」「だんだん」と島の抑揚" },
+
+  // 33 岡山県
+  bizen: { vocab: { "とても": "ぼっけぇ", "すごく": "ぼっけぇ", "簡単": "みやすい" }, endings: { dayo: "じゃが", dayone: "じゃろ" }, bareReason: "けん", point: "岡山市・南部。「ぼっけぇ」「みやすい」「〜じゃが」が中心" },
+  bitchu: { vocab: { "とても": "でぇれぇ", "すごく": "でぇれぇ", "ダメだ": "おえりゃあせん" }, endings: { dayo: "じゃけん", dayone: "じゃなぁ" }, bareReason: "じゃけん", point: "倉敷・西部。備後にも連なる「でぇれぇ」「おえりゃあせん」" },
+  mimasaka: { vocab: { "とても": "もんげぇ", "ものすごい": "もんげぇ" }, endings: { dayo: "じゃけん", dayone: "じゃろう" }, bareReason: "じゃけん", point: "津山・北部。中国山地の素朴な「もんげぇ」「〜じゃけん」" },
+
+  // 34 広島県
+  aki: { vocab: { "とても": "ぶち", "すごく": "ぶち", "面倒": "たいぎい", "疲れた": "たいぎい", "届く": "たう" }, endings: { dayo: "じゃけぇ", dakara: "じゃけぇ" }, bareReason: "じゃけぇ", point: "広島市・西部（安芸）。「じゃけぇ」「たいぎい」「たう」の代表圏" },
+  bingo: { vocab: { "とても": "ぶち", "すごく": "ぶち", "疲れた": "たいぎい" }, endings: { dayo: "じゃけん", dakara: "じゃけん" }, bareReason: "じゃけん", point: "福山・尾道（備後）。安芸のじゃけぇに対し「〜じゃけん」が優勢" },
+  geihoku: { vocab: { "面倒": "たいぎい", "疲れた": "たいぎい", "簡単": "みやすい" }, endings: { dayo: "じゃけぇ", darou: "じゃろう" }, bareReason: "じゃけぇ", point: "芸北・山間部。石見とも隣接し山あいの素朴な語彙が残る" },
+  setouchi_islands: { vocab: { "壊す": "めぐ", "割る": "めぐ", "届く": "たう" }, endings: { dayo: "じゃけぇ", dayone: "じゃね" }, bareReason: "けぇ", point: "呉・芸予諸島。「めぐ（壊す）」「たう」など瀬戸内の海運古語" },
+
+  // 35 山口県
+  suo_tobu: { vocab: { "それだから": "ほいじゃけぇ", "だから": "ほいじゃけぇ" }, endings: { dayo: "じゃけん", teiru: "ちょる" }, bareReason: "じゃけん", point: "岩国・柳井。広島文化と連続する「〜じゃけん」「ほいじゃけぇ」" },
+  suo_chubu: { vocab: { "とても": "ぶち", "すごく": "ぶち", "それだから": "ほいじゃけぇ" }, endings: { teiru: "ちょる", dayo: "じゃけぇ" }, bareReason: "けぇ", point: "山口・防府・周南。「ぶち」「〜ちょる」の落ち着いた県央語" },
+  nagato_hokubu: { vocab: { "面倒": "たいぎい", "ようこそ": "おいでませ", "いらっしゃいませ": "おいでませ" }, endings: { teiru: "ちょる", dayo: "ちゃ" }, bareReason: "けぇ", point: "萩・長門。城下町の「おいでませ」と石見・北浦の語彙が交わる" },
+  nagato_seibu: { vocab: { "とても": "ぶち", "すごく": "ぶち" }, endings: { teiru: "ちょる", dayo: "っちゃ", dayone: "っちゃ" }, bareReason: "けぇ", point: "下関・宇部。北九州と海峡を挟み「〜っちゃ」「〜ちょる」が響く" },
+
+  // 36 徳島県
+  awa_yoshinogawa: { vocab: { "あるじゃないか": "あるでないで", "それだから": "ほなけん" }, endings: { dayo: "でないで", dayone: "やけん" }, bareReason: "けん", point: "徳島・吉野川流域。「あるでないで」「ほなけん」の阿波弁中心" },
+  tokushima_nanbu: { vocab: { "たくさん": "こじゃんと", "思いっきり": "こじゃんと" }, endings: { dayo: "じゃ", darou: "じゃろ" }, bareReason: "けん", point: "阿南・海部。高知東部に近い「〜けん」「こじゃんと」が混じる" },
+  tokushima_seibu: { vocab: { "苦しい": "せこい", "疲れた": "せこい", "それだから": "ほなけん" }, endings: { dayo: "じゃ", dayone: "じゃの" }, bareReason: "けん", point: "祖谷・山間。古い特殊アクセントと「せこい」「ほなけん」を残す" },
+
+  // 37 香川県
+  tosan_takamatsu: { vocab: { "味が濃い": "むつごい", "元気にしてる": "なんがでっきょんな" }, endings: { dayo: "やけん", kaQ: "んな？" }, bareReason: "けん", point: "東讃・高松。歯切れ良い讃岐式アクセントの「なんがでっきょんな」" },
+  seisan_marugame: { vocab: { "怖がり": "おとっちゃま" }, endings: { dayo: "じゃけん", darou: "じゃろ" }, bareReason: "けん", point: "西讃・丸亀。瀬戸内西部寄りで「〜じゃ」「〜けん」「おとっちゃま」" },
+  shodoshima: { vocab: { "何しているの": "なんしょんな", "もったいない": "おとましい" }, endings: { dayo: "やけん", dayone: "やね" }, bareReason: "けん", point: "小豆島。岡山・関西の海運と結び「なんしょん」「おとましい」" },
+
+  // 38 愛媛県
+  toyo: { vocab: { "こぼれる": "まける", "構わない": "かまん" }, endings: { dayo: "じゃけん", teiru: "とる" }, bareReason: "けん", point: "今治・新居浜。「まける（こぼれる）」「〜けん」の東予表現" },
+  chuyo: { vocab: { "構わない": "かまん", "大丈夫": "かまん", "ありがとう": "だんだん" }, endings: { dayo: "ぞなもし", desuyo: "ぞなもし", dayone: "やね" }, bareReason: "けん", point: "松山・中予。『坊っちゃん』にも登場する「かまん」「〜ぞなもし」" },
+  nanyo: { vocab: { "すごい": "がいや", "とても": "がいや", "だから": "ほいじゃけん" }, endings: { dayo: "けん", teiru: "とる" }, bareReason: "ほいじゃけん", point: "宇和島・八幡浜。「がいや」「ほいじゃけん」と南予独特の抑揚" },
+
+  // 39 高知県
+  tosa_chuo: { vocab: { "たっぷり": "こじゃんと", "物足りない": "たっすい", "本当に": "まっこと" }, endings: { dayo: "やき", dakara: "やき" }, bareReason: "やき", point: "高知・土佐。「こじゃんと」「たっすい」「〜やき」の土佐弁本場" },
+  kochi_tobu: { vocab: { "本当に": "まっこと", "たくさん": "こじゃんと" }, endings: { dayo: "やき", dayone: "やきねえ" }, bareReason: "やき", point: "安芸・室戸。太平洋沿岸の素朴な響きと「〜やきねえ」" },
+  hata: { vocab: { "宴会": "おきゃく", "たくさん": "こじゃんと" }, endings: { dayo: "けん", teiru: "とる" }, bareReason: "けん", point: "四万十・幡多。愛媛南予と同じ系統のアクセントと「おきゃく」" },
+
+  // 40 福岡県
+  hakata_chikuzen: { vocab: { "とても": "ばり", "すごく": "ばり", "掃く": "はわく", "何してるの": "なんしよっと" }, endings: { dayo: "とよ", nandayo: "とよ", dane: "とね", desuyone: "とよね", kaQ: "と？" }, bareReason: "けん", point: "福岡・博多。「ばり」「〜と？」「なんしよっと」の博多弁" },
+  kitakyushu_buzen: { vocab: { "片付ける": "なおす", "とても": "ばり" }, endings: { dayo: "ちゃ", nandayo: "なんちゃ", dayone: "ちゃね", dane: "ちゃね", desuyone: "ちゃね" }, bareReason: "きぃ", point: "北九州・豊前。山口・大分に連続する「〜ちゃ」「なおしちょき」" },
+  chikugo: { vocab: { "無理やり": "しゃっち", "良い": "よか", "いい": "よか" }, endings: { dayo: "ばい", dayone: "ばいね", dane: "ばいね", desuyone: "ばいね", darou: "やろ" }, bareReason: "けん", point: "久留米・柳川。佐賀・熊本とつながる「〜ばい」「しゃっち」の肥筑圏" },
+  chikuho: { vocab: { "叩く": "くらす", "とても": "ばり" }, endings: { dayo: "やん", dane: "やんね", desuyone: "やんね", kaQ: "け？", noQ: "とけ？" }, bareReason: "けん", point: "飯塚・田川（筑豊）。旧炭鉱町の活気ある「〜け？」「くらす」" },
+
+  // 41 佐賀県
+  saga_chuo: { vocab: { "とても": "がばい", "すごく": "がばい", "良い": "よか", "おっちょこちょい": "ふうけもん" }, endings: { dayo: "ばい", dayone: "ばいね" }, bareReason: "けん", point: "佐賀市・東部。「がばい」「よか」「ふうけもん」の典型的な佐賀弁" },
+  karatsu_matsuura: { vocab: { "歩く": "さるく", "良い": "よか" }, endings: { dayo: "ばい", teiru: "とる" }, bareReason: "けん", point: "唐津・松浦。博多に近い軽快な「〜ばい」と「さるく」" },
+  imari_kashima: { vocab: { "何してるの": "なんしよっと", "頑張る": "がまだす" }, endings: { dayo: "ばい", darou: "やろ" }, bareReason: "けん", point: "伊万里・鹿島。長崎境に接する「がまだす」「なんしよっと」" },
+
+  // 42 長崎県
+  nagasaki_nishisonogi: { vocab: { "大変": "なんぎ", "いいよ": "よかばい", "歩く": "さるく" }, endings: { dayo: "ばい", dayone: "ばいね" }, bareReason: "けん", point: "長崎市周辺。「よかばい」「さるく」「なんぎ」の交易港ことば" },
+  shimabara_isahaya: { vocab: { "頑張る": "がまだす", "頑張って": "がまだせ", "だけれど": "ばってん" }, endings: { dayo: "ばってん", teiru: "とる" }, bareReason: "けん", point: "島原・諫早。有明海沿岸と響き合う「がまだす」「〜ばってん」" },
+  sasebo_kenpoku: { vocab: { "とても": "ばり", "すごく": "ばり", "背負う": "からう" }, endings: { dayo: "ばい", kaQ: "と？" }, bareReason: "けん", point: "佐世保・県北。博多・佐賀県境にも近く「ばり」「からう」を使う" },
+  nagasaki_islands: { vocab: { "頑張る": "きばる", "良い": "よか" }, endings: { dayo: "ばい", dayone: "よね" }, bareReason: "けん", point: "五島・壱岐・対馬。離島の古語・海事語彙と「きばる」「よか」" },
+
+  // 43 熊本県
+  kumamoto_chuo: { vocab: { "かっこいい": "むしゃんよか", "とても": "たいぎゃ", "ドアを閉める": "あとぜきする" }, endings: { dayo: "ばい", dayone: "たい" }, bareReason: "けん", point: "熊本市・県央。「むしゃんよか」「あとぜき」「たいぎゃ」" },
+  aso: { vocab: { "良いようだ": "よかごたる", "とても": "たいぎゃ" }, endings: { dayo: "ばい", darou: "ごたる" }, bareReason: "けん", point: "阿蘇カルデラ圏。「〜ごたる（〜ようだ）」「たいぎゃ」の穏やかな口調" },
+  kumamoto_kenpoku: { vocab: { "歩く": "さるく", "とても": "たいぎゃ" }, endings: { dayo: "ばい", dayone: "たい" }, bareReason: "けん", point: "玉名・山鹿。筑後・佐賀とつながる「〜ばい」「さるく」の肥筑圏" },
+  yatsushiro_kuma: { vocab: { "河童": "がらっぱ", "だけれど": "ばってん" }, endings: { dayo: "ばってん", dayone: "たい" }, bareReason: "けん", point: "八代・人吉球磨。「がらっぱ」「ばってん」と山あいの古語" },
+  amakusa: { vocab: { "何してるの": "なんばしよっと", "大丈夫": "よかばい" }, endings: { dayo: "ばい", kaQ: "と？" }, bareReason: "けん", point: "天草諸島。島原とも海路でつながる「なんばしよっと」「よかばい」" },
+
+  // 44 大分県
+  oita_chuo: { vocab: { "とても": "しんけん", "すごく": "しんけん", "片付ける": "なおす" }, endings: { teiru: "ちょる", dayo: "わ" }, bareReason: "きぃ", point: "大分・別府。「しんけん」「なおす」「〜きぃ」の豊日方言中心" },
+  oita_kenpoku: { vocab: { "とても": "しんけん" }, endings: { dayo: "ちゃ", nandayo: "なんちゃ", dayone: "っち" }, bareReason: "きぃ", point: "中津・宇佐・国東。北九州と文化圏を共有する「〜ちゃ」「〜っち」" },
+  oita_hita: { vocab: { "面倒": "よだきい", "疲れた": "よだきい" }, endings: { dayo: "ばい", dayone: "ばいね" }, bareReason: "けん", point: "日田・玖珠。筑後久留米にも接し「〜ばい」「よだきい」が混じる" },
+  oita_kennan_hohi: { vocab: { "とても": "しんけん", "面倒": "よだきい" }, endings: { dayo: "わ", teiru: "ちょる" }, bareReason: "きぃ", point: "佐伯・竹田。宮崎県北と連続する「よだきい」「しんけん」" },
+
+  // 45 宮崎県
+  miyazaki_chuo: { vocab: { "とても": "てげ", "すごく": "てげ", "何とかなる": "どげんかなる" }, endings: { dayo: "っちゃが", dayone: "やね" }, bareReason: "きぃ", point: "宮崎市・県央。「てげ」「〜っちゃが」と平坦で明るい抑揚" },
+  miyazaki_kenpoku: { vocab: { "面倒": "よだきい", "具合が悪い": "あんべわりい" }, endings: { dayo: "っちゃが", teiru: "ちょる" }, bareReason: "きぃ", point: "延岡・高千穂。大分豊日系に近く「よだきい」「あんべわりい」" },
+  miyakonojo_morokata: { vocab: { "とても": "わっぜ", "すごく": "わっぜ", "疲れた": "ひんだれた" }, endings: { dayo: "ど", nandayo: "じゃっど" }, bareReason: "で", point: "都城・諸県（旧薩摩領）。鹿児島に近い「わっぜ」「〜じゃっど」" },
+  nichinan_kushima: { vocab: { "とても": "てげ", "頑張れ": "きばれ" }, endings: { dayo: "やね", dayone: "っちゃが" }, bareReason: "で", point: "日南・串間。県央の「てげ」と大隅・薩摩の「きばれ」が交わる" },
+
+  // 46 鹿児島県
+  satsuma: { vocab: { "とても": "わっぜ", "すごく": "わっぜ", "頑張れ": "きばれ" }, endings: { dayo: "ど", nandayo: "じゃっど" }, bareReason: "で", point: "薩摩半島。「わっぜ」「きばれ」「〜じゃっど」の薩摩弁" },
+  osumi: { vocab: { "お疲れさま": "おやっとさぁ", "イケメン": "よかにせ", "とても": "わっぜ" }, endings: { dayo: "じゃっど", dayone: "やね" }, bareReason: "で", point: "大隅半島。薩摩と共通しつつ「おやっとさぁ」「よかにせ」の語り口" },
+  kumage: { vocab: { "頑張れ": "きばれ", "お疲れさま": "おやっとさ" }, endings: { dayo: "じゃっど", dayone: "じゃろ" }, bareReason: "で", point: "種子島・屋久島。薩摩・琉球・京文化が交わる「きばれ」「おやっとさ」" },
+  amami: { vocab: { "ありがとう": "ありがっさまりょーた", "ありがとうございます": "ありがっさまりょーた", "こんにちは": "うがみんしょーらん" }, endings: { dayo: "やが", desuyo: "ありょーり" }, bareReason: "てぃ", point: "奄美群島。琉球諸語に属する「ありがっさまりょーた」「うがみんしょーらん」" },
+
+  // 47 沖縄県
+  shuri_naha: { vocab: { "ありがとう": "にふぇーでーびる", "ありがとうございます": "にふぇーでーびる", "ようこそ": "めんそーれ", "いらっしゃいませ": "めんそーれ", "きれい": "ちゅら", "美しい": "ちゅら", "大丈夫": "なんくるないさ" }, endings: { dayo: "さー", desuyo: "やいびーん", dayone: "やさ" }, bareReason: "やしが", point: "首里・那覇。「にふぇーでーびる」「めんそーれ」の標準うちなーぐち" },
+  okinawa_chubu: { vocab: { "こんにちは": "はいさい", "ごめんください": "ちゃーびらさい", "ありがとう": "にふぇーでーびる", "大丈夫": "なんくるないさ" }, endings: { dayo: "ださーね", dayone: "ださー" }, bareReason: "やしが", point: "沖縄市・読谷。「はいさい」「ちゃーびらさい」と本島中部の語り口" },
+  yanbaru: { vocab: { "ありがとう": "みへでぃろ", "ありがとうございます": "みへでぃろ", "きれい": "きゅら", "美しい": "きゅら" }, endings: { dayo: "さー", dayone: "さーに" }, bareReason: "やしが", point: "やんばる・今帰仁。「みへでぃろ」や古いp音など北部国頭語の特徴" },
+  miyako: { vocab: { "ありがとう": "たんでぃがーたんでぃ", "ありがとうございます": "たんでぃがーたんでぃ", "ようこそ": "んみゃーち", "いらっしゃいませ": "んみゃーち", "きれい": "かぎ" }, endings: { dayo: "どぅ", dayone: "だーら" }, bareReason: "ば", point: "宮古諸島。「たんでぃがーたんでぃ」「んみゃーち」のみゃーくふつ" },
+  yaeyama: { vocab: { "ありがとう": "みーふぁいゆー", "ありがとうございます": "みーふぁいゆー", "ようこそ": "おーりとーり", "いらっしゃいませ": "おーりとーり", "きれい": "みしゃん" }, endings: { dayo: "さー", dayone: "やー" }, bareReason: "やしが", point: "石垣・八重山。「みーふぁいゆー」「おーりとーり」のやいまむに" },
+};
+
+const SUBAREA_SYNONYM_STD_MAP = {
+  thank_you: ["ありがとう", "ありがとうございます"],
+  welcome: ["ようこそ", "いらっしゃいませ"],
+  bye: ["またね", "さようなら"],
+  very: ["とても", "すごく"],
+  no_problem: ["大丈夫"],
+  tired: ["疲れた"],
+  try_hard: ["頑張る"],
+  a_little: ["少し", "ちょっと"],
+  cute: ["かわいい"],
+};
+
+function buildSubAreaProfile(baseProfile, prefName, subAreaObj) {
+  if (!baseProfile || !subAreaObj) return baseProfile;
+  const override = SUBAREA_PROFILE_OVERRIDES[subAreaObj.id] || {};
+  const synVocab = {};
+
+  if (typeof DEFAULT_DIALECT_WORDS !== "undefined") {
+    const subWords = DEFAULT_DIALECT_WORDS.filter(
+      (w) => w.prefecture === prefName && w.subArea === subAreaObj.name
+    );
+    for (const w of subWords) {
+      const cleanWord = String(w.word || "").replace(/^〜/, "");
+      if (!cleanWord) continue;
+      if (w.synonymGroup && SUBAREA_SYNONYM_STD_MAP[w.synonymGroup]) {
+        for (const stdKey of SUBAREA_SYNONYM_STD_MAP[w.synonymGroup]) {
+          if (!synVocab[stdKey]) synVocab[stdKey] = cleanWord;
+        }
+      }
+    }
+  }
+
+  return {
+    ...baseProfile,
+    vocab: {
+      ...(baseProfile.vocab || {}),
+      ...synVocab,
+      ...(override.vocab || {}),
+    },
+    strongVocab: {
+      ...(baseProfile.strongVocab || {}),
+      ...(override.strongVocab || {}),
+    },
+    endings: {
+      ...(baseProfile.endings || {}),
+      ...(override.endings || {}),
+    },
+    strongEndings: {
+      ...(baseProfile.strongEndings || {}),
+      ...(override.strongEndings || {}),
+    },
+    bareReason: override.bareReason || baseProfile.bareReason,
+  };
+}
+
+function findSubAreaSampleWords(prefName, subAreaName) {
+  if (typeof DEFAULT_DIALECT_WORDS === "undefined") return [];
+  return DEFAULT_DIALECT_WORDS.filter(
+    (w) => w.prefecture === prefName && w.subArea === subAreaName
+  )
+    .slice(0, 2)
+    .map((w) => ({
+      id: w.id,
+      word: w.word,
+      meaning: w.meaning,
+    }));
+}
+
+function buildLocalSubAreaComparisons(
+  intermediateStandard,
+  targetKey,
+  intensity = "natural",
+  activeSubArea = "all"
+) {
+  if (
+    !intermediateStandard ||
+    !targetKey ||
+    targetKey === "standard" ||
+    typeof PREFECTURES === "undefined" ||
+    typeof PREFECTURE_SUBAREAS === "undefined"
+  ) {
+    return [];
+  }
+  const prefObj = PREFECTURES.find((p) => p.name === targetKey);
+  if (!prefObj) return [];
+  const subAreas = PREFECTURE_SUBAREAS[prefObj.code] || [];
+  if (subAreas.length < 2) return [];
+
+  const baseProfile = getTranslateProfile(targetKey);
+  return subAreas.map((sub) => {
+    const subProfile = buildSubAreaProfile(baseProfile, prefObj.name, sub);
+    const subChanges = [];
+    const outputText = convertStandardToTarget(
+      intermediateStandard,
+      subProfile,
+      intensity,
+      subChanges
+    );
+    const override = SUBAREA_PROFILE_OVERRIDES[sub.id] || {};
+    const sampleWords = findSubAreaSampleWords(prefObj.name, sub.name);
+    const point =
+      override.point ||
+      (sampleWords.length > 0
+        ? `代表語彙：${sampleWords.map((sw) => `${sw.word}（${sw.meaning}）`).join("・")}`
+        : String(sub.note || "").split("。")[0]);
+
+    return {
+      subAreaId: sub.id,
+      subArea: sub.name,
+      shortName: sub.shortName || sub.name.replace(/地区$/, ""),
+      outputText,
+      point,
+      isSelected: activeSubArea === sub.name,
+      sampleWords,
+    };
+  });
+}
+
 /**
- * メイン変換関数：自分の地域の文章を、対象地域の方言に変換します。
+ * メイン変換関数：自分の地域の文章を、対象地域の方言（および県内全地区の比較）に変換します。
  */
-function translateDialectText(rawText, sourceKey = "auto", targetKey = "福岡県", intensity = "natural") {
+function translateDialectText(
+  rawText,
+  sourceKey = "auto",
+  targetKey = "福岡県",
+  intensity = "natural",
+  targetSubArea = "all"
+) {
   const input = String(rawText || "").trim();
   const targetProfile = getTranslateProfile(targetKey);
   const matchedPref =
@@ -1950,11 +2346,13 @@ function translateDialectText(rawText, sourceKey = "auto", targetKey = "福岡�
       effectiveSourceLabel: resolveLocationLabel(sourceKey === "auto" ? "standard" : sourceKey),
       detectedSource: null,
       targetKey,
+      targetSubArea: targetSubArea || "all",
       sourceLabel: resolveLocationLabel(sourceKey),
       targetLabel: resolveLocationLabel(targetKey),
       targetRegionId: targetProfile.regionId,
       targetPrefecture: matchedPref ? matchedPref.name : targetProfile.prefecture,
       changes: [],
+      subAreaComparisons: [],
     };
   }
 
@@ -1973,10 +2371,38 @@ function translateDialectText(rawText, sourceKey = "auto", targetKey = "福岡�
 
   const changes = [];
   const intermediateStandard = normalizeSourceToStandard(input, effectiveSourceKey, changes);
+
+  let effectiveTargetProfile = targetProfile;
+  if (
+    matchedPref &&
+    targetSubArea &&
+    targetSubArea !== "all" &&
+    typeof PREFECTURE_SUBAREAS !== "undefined"
+  ) {
+    const subObj = (PREFECTURE_SUBAREAS[matchedPref.code] || []).find(
+      (s) => s.name === targetSubArea
+    );
+    if (subObj) {
+      effectiveTargetProfile = buildSubAreaProfile(targetProfile, matchedPref.name, subObj);
+    }
+  }
+
   const outputText =
-    effectiveSourceKey === targetKey
+    effectiveSourceKey === targetKey && (!targetSubArea || targetSubArea === "all")
       ? input
-      : convertStandardToTarget(intermediateStandard, targetKey, intensity, changes);
+      : convertStandardToTarget(
+          intermediateStandard,
+          effectiveTargetProfile,
+          intensity,
+          changes
+        );
+
+  const subAreaComparisons = buildLocalSubAreaComparisons(
+    intermediateStandard,
+    targetKey,
+    intensity,
+    targetSubArea || "all"
+  );
 
   return {
     inputText: input,
@@ -1987,11 +2413,13 @@ function translateDialectText(rawText, sourceKey = "auto", targetKey = "福岡�
     effectiveSourceLabel,
     detectedSource,
     targetKey,
+    targetSubArea: targetSubArea || "all",
     sourceLabel,
     targetLabel: resolveLocationLabel(targetKey),
     targetRegionId: targetProfile.regionId,
     targetPrefecture: matchedPref ? matchedPref.name : targetProfile.prefecture,
     changes,
+    subAreaComparisons,
   };
 }
 
@@ -2046,13 +2474,21 @@ const HOMOGRAPH_STANDARD_WORDS = new Set([
 const DISTINCTIVE_CLAUSE_ENDINGS = [
   { regex: /(?:じゃけぇ|じゃけん)(?=[\s、。！？!?]|$)/, pref: "広島県", regionId: "chugoku", label: "〜じゃけぇ／じゃけん", weight: 22 },
   { regex: /(?:ほいじゃけぇ)(?=[\s、。！？!?]|$)/, pref: "山口県", regionId: "chugoku", label: "ほいじゃけぇ", weight: 22 },
+  { regex: /(?:どない)(?:[しせやなすだ]|$)/, pref: "大阪府", regionId: "kansai", label: "どない", weight: 22 },
+  { regex: /(?:っちゅうねん|ちゅうねん|とんねん|てんねん|なんでやねん)(?=[\s、。！？!?]|$)/, pref: "大阪府", regionId: "kansai", label: "〜っちゅうねん／とんねん", weight: 26 },
   { regex: /(?:やねん|やんか|やねんけど)(?=[\s、。！？!?]|$)/, pref: "大阪府", regionId: "kansai", label: "〜やねん／やんか", weight: 22 },
-  { regex: /(?:[あかさたなはまやらわ]へん|できへん|わからへん)(?=[\s、。！？!?]|$)/, pref: "大阪府", regionId: "kansai", label: "〜へん（否定）", weight: 18 },
-  { regex: /(?:どすえ|おいでやす)(?=[\s、。！？!?]|$)/, pref: "京都府", regionId: "kansai", label: "〜どすえ／おいでやす", weight: 22 },
+  { regex: /(?:[あ-んー])やん(?:か|け|な|ね|の|て|わ)?(?=[\s、。！？!?]|$)/, pref: "大阪府", regionId: "kansai", label: "〜やん", weight: 16 },
+  { regex: /(?:^|[\s、。！？!?])せや(?:な|ねん|ろ|で|から|けど|わ|さかい)/, pref: "大阪府", regionId: "kansai", label: "せや〜", weight: 16 },
+  { regex: /(?<!きょ|らい|き|ざん|まい|なん|せん|まん|む|り|しゅう|いち|に|さん|し|ご|ろく|はち|く|じゅう|せい|しょう|ろう|しん|ほん|えい|あん|そう|かね|ちょう|じゅく|ぶん|はん|ほう|ゆう|けい|ねん)ねん(?:けど|な|か|て|わ|もん)?(?=[\s、。！？!?]|$)/, pref: "大阪府", regionId: "kansai", label: "〜ねん", weight: 18 },
+  { regex: /(?:ほんま)(?:に|や|で|か|？|\?|!|！|。|$)/, pref: "大阪府", regionId: "kansai", label: "ほんま", weight: 16 },
+  { regex: /(?:[あ-んー])(?:やろ|やで)(?=[\s、。！？!?]|$)/, pref: "大阪府", regionId: "kansai", label: "〜やろ／やで", weight: 14 },
+  { regex: /(?:[あかさたなはまやらわ]へん|できへん|わからへん|いかへん)(?=[\s、。！？!?]|$)/, pref: "大阪府", regionId: "kansai", label: "〜へん（否定）", weight: 18 },
+  { regex: /(?:どすえ|どすなぁ|おいでやす)(?=[\s、。！？!?]|$)/, pref: "京都府", regionId: "kansai", label: "〜どすえ／おいでやす", weight: 22 },
   { regex: /(?:やさかい|さかい)(?=[\s、。！？!?]|$)/, pref: "京都府", regionId: "kansai", label: "〜さかい", weight: 18 },
+  { regex: /(?:しとう|っとう|べっちょない)(?=[\s、。！？!?]|$)/, pref: "兵庫県", regionId: "kansai", label: "〜しとう／べっちょない", weight: 20 },
   { regex: /(?:[っん]|り|し|食べ)よるけん(?=[\s、。！？!?]|$)/, pref: "広島県", regionId: "chugoku", label: "〜よるけん", weight: 20 },
   { regex: /(?:ばい|とばい|とよ|なんしよっと)(?=[\s、。！？!?]|$)/, pref: "福岡県", regionId: "kyushu", label: "〜ばい／とよ", weight: 20 },
-  { regex: /(?:[っとな]たい)(?=[\s、。！？!?]|$)/, pref: "福岡県", regionId: "kyushu", label: "〜たい", weight: 16 },
+  { regex: /(?:[っとなだや]たい)(?=[\s、。！？!?]|$)/, pref: "福岡県", regionId: "kyushu", label: "〜たい", weight: 16 },
   { regex: /(?:やきね|やき|ぜよ)(?=[\s、。！？!?]|$)/, pref: "高知県", regionId: "shikoku", label: "〜やき／ぜよ", weight: 22 },
   { regex: /(?:でないで)(?=[\s、。！？!?]|$)/, pref: "徳島県", regionId: "shikoku", label: "〜でないで", weight: 22 },
   { regex: /(?:じゃっど|ごわんど)(?=[\s、。！？!?]|$)/, pref: "鹿児島県", regionId: "kyushu", label: "〜じゃっど", weight: 22 },
@@ -2060,11 +2496,24 @@ const DISTINCTIVE_CLAUSE_ENDINGS = [
   { regex: /(?:だっぺ)(?=[\s、。！？!?]|$)/, pref: "茨城県", regionId: "kanto", label: "〜だっぺ", weight: 20 },
   { regex: /(?:っしょ)(?=[\s、。！？!?]|$)/, pref: "北海道", regionId: "hokkaido", label: "〜っしょ", weight: 18 },
   { regex: /(?:だべ|めぇじゃ|はんで|へばな|せばな|せばね)(?=[\s、。！？!?]|$)/, pref: "青森県", regionId: "tohoku", label: "〜だべ／はんで／へばな", weight: 18 },
+  { regex: /(?:て|で|し|く|い|お)けろ(?:な|や|よ)?(?=[\s、。！？!?]|$)/, pref: "宮城県", regionId: "tohoku", label: "〜けろ", weight: 18 },
   { regex: /(?:んだっちゃ|だっちゃ)(?=[\s、。！？!?]|$)/, pref: "宮城県", regionId: "tohoku", label: "〜んだっちゃ", weight: 20 },
   { regex: /(?:ずら)(?=[\s、。！？!?]|$)/, pref: "山梨県", regionId: "tokai_tosan", label: "〜ずら", weight: 18 },
   { regex: /(?:やさ|やいびーん|なんくるないさ|にふぇーでーびる)(?=[\s、。！？!?]|$)/, pref: "沖縄県", regionId: "ryukyu", label: "うちなーぐち表現", weight: 20 },
-  { regex: /(?:しとう|っとう|べっちょない)(?=[\s、。！？!?]|$)/, pref: "兵庫県", regionId: "kansai", label: "〜しとう／べっちょない", weight: 18 },
 ];
+
+const UNAMBIGUOUS_TWO_CHAR_WORDS = new Set([
+  "ばり",
+  "てげ",
+  "でら",
+  "ぶち",
+  "ほな",
+  "せや",
+  "ずく",
+  "たう",
+  "めぐ",
+  "よか",
+]);
 
 const DEFAULT_PREF_BY_REGION = {
   hokkaido: "北海道",
@@ -2136,15 +2585,31 @@ function autoDetectInputDialect(rawText) {
     }
   }
 
-  // 3. 収録方言（DEFAULT_DIALECT_WORDS 145語）が文中に含まれるか照合
+  // 3. 収録方言（DEFAULT_DIALECT_WORDS）が文中に含まれるか照合
+  //    ・「〜」で始まる語尾は文節末・文末でのみ一致させ、語中への誤爆（例：〜っち vs せっちゅう）を防ぐ
+  //    ・5文字以上の文章では、誤爆しやすい一般2文字語を除外する
   if (typeof DEFAULT_DIALECT_WORDS !== "undefined") {
     for (const w of DEFAULT_DIALECT_WORDS) {
-      const clean = w.word.replace(/^〜/, "");
+      const rawWord = String(w.word || "").trim();
+      const isSuffix = /^[〜~～]/.test(rawWord);
+      const clean = rawWord.replace(/^[〜~～]+/, "");
       if (clean.length < 2) continue;
       if (HOMOGRAPH_STANDARD_WORDS.has(clean)) continue;
-      if (input.includes(clean)) {
-        const pts = clean.length >= 3 ? 16 : 9;
-        addScore(w.prefecture, pts, clean, w.subArea || "");
+      if (isSuffix) {
+        const escaped = clean.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+        const suffixRe = new RegExp(`${escaped}(?=[\\s、。！？!?,.]|$)`);
+        if (suffixRe.test(input)) {
+          const pts = clean.length >= 3 ? 16 : 9;
+          addScore(w.prefecture, pts, rawWord, w.subArea || "");
+        }
+      } else {
+        if (clean.length === 2 && input.length >= 5 && !UNAMBIGUOUS_TWO_CHAR_WORDS.has(clean)) {
+          continue;
+        }
+        if (input.includes(clean)) {
+          const pts = clean.length >= 3 ? 16 : 11;
+          addScore(w.prefecture, pts, clean, w.subArea || "");
+        }
       }
     }
   }
@@ -2333,6 +2798,19 @@ function buildBrowserAiPrompts(action, payload) {
       payload.targetSubArea && payload.targetSubArea !== "all"
         ? `県内地区「${payload.targetSubArea}」の特徴を意識。`
         : "";
+    const targetSubAreas = Array.isArray(payload.targetSubAreas)
+      ? payload.targetSubAreas.slice(0, 6)
+      : [];
+    const subCompareListLine =
+      targetSubAreas.length >= 2
+        ? `また同県内の各地区（${targetSubAreas
+            .map((s) => `${s.name}:${String(s.note || "").slice(0, 45)}`)
+            .join(" / ")}）での言い回しの違いも subAreaComparisons に全地区分出力すること。`
+        : "";
+    const subCompareJsonLine =
+      targetSubAreas.length >= 2
+        ? ',"subAreaComparisons":[{"subArea":"上記の地区名","outputText":"その地区での自然な変換文","point":"違いの一言(25字以内)"}]'
+        : "";
     const strengthLine =
       payload.intensity === "strong"
         ? "語彙・語尾・音変化を濃いめに表現（意味が読める範囲）。"
@@ -2350,10 +2828,11 @@ function buildBrowserAiPrompts(action, payload) {
           `入力元: 自動判定（標準語またはいずれかの地域方言）`,
           `変換先: ${payload.targetLabel || "標準語"}`,
           subAreaLine,
+          subCompareListLine,
           strengthLine,
           hintsLine,
           `文章: ${text}`,
-          '出力JSON形式: {"outputText":"...","intermediateStandard":"...","detectedSourcePrefecture":"標準語または都道府県名","detectedSourceSubArea":"","detectedSourceRegionId":"hokkaido|tohoku|kanto|hokuriku|tokai_tosan|kansai|chugoku|shikoku|kyushu|ryukyu","detectedConfidence":"高|中|低","detectedReason":"1文の判定根拠","changes":[{"from":"...","to":"...","label":"..."}],"explanation":"1文の解説"}',
+          `出力JSON形式: {"outputText":"...","intermediateStandard":"...","detectedSourcePrefecture":"標準語または都道府県名","detectedSourceSubArea":"","detectedSourceRegionId":"hokkaido|tohoku|kanto|hokuriku|tokai_tosan|kansai|chugoku|shikoku|kyushu|ryukyu","detectedConfidence":"高|中|低","detectedReason":"1文の判定根拠","changes":[{"from":"...","to":"...","label":"..."}]${subCompareJsonLine},"explanation":"1文の解説"}`,
         ]
           .filter(Boolean)
           .join("\n"),
@@ -2367,10 +2846,11 @@ function buildBrowserAiPrompts(action, payload) {
         `入力元: ${payload.sourceLabel || "不明"}`,
         `変換先: ${payload.targetLabel || "標準語"}`,
         subAreaLine,
+        subCompareListLine,
         strengthLine,
         hintsLine,
         `文章: ${text}`,
-        '出力JSON形式: {"outputText":"...","intermediateStandard":"...","changes":[{"from":"...","to":"...","label":"..."}],"explanation":"1文の解説"}',
+        `出力JSON形式: {"outputText":"...","intermediateStandard":"...","changes":[{"from":"...","to":"...","label":"..."}]${subCompareJsonLine},"explanation":"1文の解説"}`,
       ]
         .filter(Boolean)
         .join("\n"),
@@ -2427,9 +2907,13 @@ async function callGeminiDirectFromBrowser(action, payload, apiKey, signal = nul
       model
     )}:generateContent?key=${encodeURIComponent(key)}`;
 
+    const hasSubCompare =
+      action === "translate" &&
+      Array.isArray(payload?.targetSubAreas) &&
+      payload.targetSubAreas.length >= 2;
     const generationConfig = {
       responseMimeType: "application/json",
-      maxOutputTokens: 450,
+      maxOutputTokens: hasSubCompare ? 760 : 450,
     };
     if (model.startsWith("gemini-3")) {
       generationConfig.thinkingConfig = { thinkingLevel: "MINIMAL" };
@@ -2626,8 +3110,54 @@ async function detectDialectHybrid({
   }
 }
 
+function collectTargetSubAreasForAi(targetKey) {
+  if (
+    !targetKey ||
+    targetKey === "standard" ||
+    typeof PREFECTURES === "undefined" ||
+    typeof PREFECTURE_SUBAREAS === "undefined"
+  ) {
+    return [];
+  }
+  const prefObj = PREFECTURES.find((p) => p.name === targetKey);
+  if (!prefObj) return [];
+  return (PREFECTURE_SUBAREAS[prefObj.code] || []).map((s) => ({
+    name: s.name,
+    shortName: s.shortName,
+    note: String(s.note || "").slice(0, 60),
+  }));
+}
+
+function mergeAiSubAreaComparisons(aiList, localList, activeSubArea = "all") {
+  if (!Array.isArray(localList) || localList.length === 0) return [];
+  const safeAiList = Array.isArray(aiList) ? aiList : [];
+  return localList.map((loc) => {
+    const matched = safeAiList.find((item) => {
+      if (!item || typeof item !== "object") return false;
+      const name = String(item.subArea || "").trim();
+      return (
+        name === loc.subArea ||
+        name === loc.shortName ||
+        (loc.shortName && name.includes(loc.shortName))
+      );
+    });
+    return {
+      ...loc,
+      outputText:
+        matched && String(matched.outputText || "").trim()
+          ? String(matched.outputText).trim()
+          : loc.outputText,
+      point:
+        matched && String(matched.point || "").trim()
+          ? String(matched.point).trim()
+          : loc.point,
+      isSelected: activeSubArea === loc.subArea,
+    };
+  });
+}
+
 /**
- * ハイブリッド方言変換：AIが有効ならGemini無料枠で高速変換（自動判定＋変換を1回で実行）し、
+ * ハイブリッド方言変換：AIが有効ならGemini無料枠で高速変換（自動判定＋県内全地区比較を1回で実行）し、
  * キャッシュ・最適化パラメータ・内蔵フォールバックで滞りなく応答します。
  */
 async function translateDialectHybrid({
@@ -2641,7 +3171,13 @@ async function translateDialectHybrid({
   signal = null,
 }) {
   const input = String(text || "").trim();
-  const localResult = translateDialectText(input, sourceKey, targetKey, intensity);
+  const localResult = translateDialectText(
+    input,
+    sourceKey,
+    targetKey,
+    intensity,
+    targetSubArea
+  );
   if (!input) {
     return { ...localResult, engine: "local", targetSubArea };
   }
@@ -2674,6 +3210,7 @@ async function translateDialectHybrid({
 
   try {
     const hints = collectTargetHints(targetKey, targetSubArea);
+    const targetSubAreas = collectTargetSubAreasForAi(targetKey);
     const aiResp = await invokeAiBackend({
       action: "translate",
       payload: {
@@ -2685,6 +3222,7 @@ async function translateDialectHybrid({
             : resolveLocationLabel(sourceKey),
         targetLabel: resolveLocationLabel(targetKey),
         targetSubArea,
+        targetSubAreas,
         intensity,
         hints,
       },
@@ -2713,6 +3251,12 @@ async function translateDialectHybrid({
       }
     }
 
+    const mergedComparisons = mergeAiSubAreaComparisons(
+      d.subAreaComparisons,
+      localResult.subAreaComparisons,
+      targetSubArea
+    );
+
     const finalResult = {
       ...localResult,
       sourceLabel,
@@ -2726,6 +3270,7 @@ async function translateDialectHybrid({
       changes: Array.isArray(d.changes) ? d.changes : localResult.changes,
       explanation: String(d.explanation || "").trim(),
       targetSubArea,
+      subAreaComparisons: mergedComparisons,
       engine: aiResp.engine,
       modelUsed: d.modelUsed || "",
     };
@@ -2746,7 +3291,12 @@ async function translateDialectHybrid({
 /**
  * 方言判定画面からのAI詳細解説リクエスト
  */
-async function analyzeDialectWithAi({ text, serverConfigured, browserApiKey }) {
+async function analyzeDialectWithAi({
+  text,
+  serverConfigured,
+  browserApiKey,
+  signal = null,
+}) {
   const input = String(text || "").trim();
   if (!input) throw new Error("判定する言葉が入力されていません。");
 
@@ -2755,6 +3305,7 @@ async function analyzeDialectWithAi({ text, serverConfigured, browserApiKey }) {
     payload: { text: input },
     serverConfigured,
     browserApiKey,
+    signal,
   });
 
   if (!aiResp || !aiResp.data) {
