@@ -69,6 +69,8 @@ const STORAGE_KEYS = {
   aiBrowserKey: "dialect-map-gemini-api-key",
   theme: "dialect-map-theme",
   quizState: "dialect-map-quiz-state",
+  userPrefs: "dialect-map-user-prefs",
+  history: "dialect-map-history",
 };
 
 const VALID_THEMES = ["kinari", "aizuri", "coffee", "sumi"];
@@ -112,6 +114,215 @@ function saveStringStorage(key, value) {
   } catch {
     // 保存できない環境では無視
   }
+}
+
+const HISTORY_LIMITS = {
+  checker: 15,
+  translate: 15,
+  dict: 12,
+};
+
+function formatHistoryTime(ts) {
+  const d = new Date(Number(ts) || Date.now());
+  if (Number.isNaN(d.getTime())) return "";
+  const mm = String(d.getMonth() + 1).padStart(2, "0");
+  const dd = String(d.getDate()).padStart(2, "0");
+  const hh = String(d.getHours()).padStart(2, "0");
+  const mi = String(d.getMinutes()).padStart(2, "0");
+  return `${mm}/${dd} ${hh}:${mi}`;
+}
+
+function saveUserPrefs() {
+  saveJsonStorage(STORAGE_KEYS.userPrefs, {
+    translateSource: state.translateSource,
+    translateTarget: state.translateTarget,
+    translateTargetSubArea: state.translateTargetSubArea,
+    translateIntensity: state.translateIntensity,
+    dictSearch: state.dictSearch,
+    dictRegion: state.dictRegion,
+    dictPref: state.dictPref,
+    dictSubArea: state.dictSubArea,
+    dictCategory: state.dictCategory,
+    dictStatus: state.dictStatus,
+    showBoundary: state.showBoundary,
+    macroFilter: state.macroFilter,
+  });
+}
+
+function loadUserPrefs() {
+  const saved = loadJsonStorage(STORAGE_KEYS.userPrefs, null);
+  if (!saved || typeof saved !== "object") return;
+
+  if (
+    saved.translateSource === "auto" ||
+    saved.translateSource === "standard" ||
+    PREF_BY_NAME[saved.translateSource]
+  ) {
+    state.translateSource = saved.translateSource;
+  }
+  if (
+    saved.translateTarget === "standard" ||
+    PREF_BY_NAME[saved.translateTarget]
+  ) {
+    state.translateTarget = saved.translateTarget;
+  }
+  if (
+    state.translateTarget !== "standard" &&
+    PREF_BY_NAME[state.translateTarget] &&
+    typeof saved.translateTargetSubArea === "string"
+  ) {
+    const validSubs = getPrefectureSubAreas(state.translateTarget).map((s) => s.name);
+    state.translateTargetSubArea = validSubs.includes(saved.translateTargetSubArea)
+      ? saved.translateTargetSubArea
+      : "all";
+  } else {
+    state.translateTargetSubArea = "all";
+  }
+  if (saved.translateIntensity === "natural" || saved.translateIntensity === "strong") {
+    state.translateIntensity = saved.translateIntensity;
+  }
+
+  if (typeof saved.dictSearch === "string") {
+    state.dictSearch = saved.dictSearch;
+  }
+  if (saved.dictRegion === "all" || REGION_BY_ID[saved.dictRegion]) {
+    state.dictRegion = saved.dictRegion;
+  }
+  if (saved.dictPref === "all" || PREF_BY_NAME[saved.dictPref]) {
+    state.dictPref = saved.dictPref;
+  }
+  if (state.dictPref !== "all" && PREF_BY_NAME[state.dictPref] && typeof saved.dictSubArea === "string") {
+    const validDictSubs = getPrefectureSubAreas(state.dictPref).map((s) => s.name);
+    state.dictSubArea =
+      saved.dictSubArea === "all" ||
+      saved.dictSubArea === "県内全域・その他" ||
+      validDictSubs.includes(saved.dictSubArea)
+        ? saved.dictSubArea
+        : "all";
+  } else {
+    state.dictSubArea = "all";
+  }
+  if (saved.dictCategory === "all" || CATEGORY_BY_ID[saved.dictCategory]) {
+    state.dictCategory = saved.dictCategory;
+  }
+  if (["all", "checked", "unchecked"].includes(saved.dictStatus)) {
+    state.dictStatus = saved.dictStatus;
+  }
+
+  if (typeof saved.showBoundary === "boolean") {
+    state.showBoundary = saved.showBoundary;
+  }
+  if (
+    saved.macroFilter === "all" ||
+    (typeof MACRO_GROUPS !== "undefined" &&
+      MACRO_GROUPS.some((m) => m.id === saved.macroFilter))
+  ) {
+    state.macroFilter = saved.macroFilter;
+  }
+}
+
+function saveHistory() {
+  saveJsonStorage(STORAGE_KEYS.history, {
+    checkerHistory: state.checkerHistory,
+    translateHistory: state.translateHistory,
+    dictHistory: state.dictHistory,
+  });
+}
+
+function loadHistory() {
+  const saved = loadJsonStorage(STORAGE_KEYS.history, null);
+  if (!saved || typeof saved !== "object") return;
+
+  if (Array.isArray(saved.checkerHistory)) {
+    state.checkerHistory = saved.checkerHistory
+      .filter((item) => item && typeof item.query === "string" && item.query.trim())
+      .slice(0, HISTORY_LIMITS.checker)
+      .map((item) => ({
+        query: item.query.trim(),
+        regionName: typeof item.regionName === "string" ? item.regionName : "",
+        timestamp: Number(item.timestamp) || Date.now(),
+      }));
+  }
+  if (Array.isArray(saved.translateHistory)) {
+    state.translateHistory = saved.translateHistory
+      .filter((item) => item && typeof item.input === "string" && item.input.trim())
+      .slice(0, HISTORY_LIMITS.translate)
+      .map((item) => ({
+        input: item.input.trim(),
+        output: typeof item.output === "string" ? item.output : "",
+        source: typeof item.source === "string" ? item.source : "auto",
+        target: typeof item.target === "string" ? item.target : "福岡県",
+        targetSubArea: typeof item.targetSubArea === "string" ? item.targetSubArea : "all",
+        intensity: item.intensity === "strong" ? "strong" : "natural",
+        timestamp: Number(item.timestamp) || Date.now(),
+      }));
+  }
+  if (Array.isArray(saved.dictHistory)) {
+    state.dictHistory = saved.dictHistory
+      .filter((item) => item && typeof item.query === "string" && item.query.trim())
+      .slice(0, HISTORY_LIMITS.dict)
+      .map((item) => ({
+        query: item.query.trim(),
+        timestamp: Number(item.timestamp) || Date.now(),
+      }));
+  }
+}
+
+function recordCheckerHistory(queryText, analysisOrAi = null) {
+  const query = String(queryText || "").trim();
+  if (!query) return;
+  let regionName = "";
+  if (analysisOrAi) {
+    if (analysisOrAi.topRegion?.region?.shortName) {
+      regionName = analysisOrAi.topRegion.region.shortName;
+    } else if (analysisOrAi.prefecture && PREF_BY_NAME[analysisOrAi.prefecture]) {
+      regionName = analysisOrAi.prefecture;
+    } else if (analysisOrAi.regionId && REGION_BY_ID[analysisOrAi.regionId]) {
+      regionName = REGION_BY_ID[analysisOrAi.regionId].shortName;
+    }
+  }
+  const rest = state.checkerHistory.filter((item) => item.query !== query);
+  state.checkerHistory = [
+    { query, regionName, timestamp: Date.now() },
+    ...rest,
+  ].slice(0, HISTORY_LIMITS.checker);
+  saveHistory();
+}
+
+function recordTranslateHistory(entry) {
+  const input = String(entry?.input || "").trim();
+  if (!input) return;
+  const source = entry.source || "auto";
+  const target = entry.target || "福岡県";
+  const targetSubArea = entry.targetSubArea || "all";
+  const intensity = entry.intensity === "strong" ? "strong" : "natural";
+  const output = String(entry.output || "").trim();
+
+  const isSame = (item) =>
+    item.input === input &&
+    item.source === source &&
+    item.target === target &&
+    item.targetSubArea === targetSubArea &&
+    item.intensity === intensity;
+
+  const rest = state.translateHistory.filter((item) => !isSame(item));
+  state.translateHistory = [
+    { input, output, source, target, targetSubArea, intensity, timestamp: Date.now() },
+    ...rest,
+  ].slice(0, HISTORY_LIMITS.translate);
+  saveHistory();
+}
+
+function recordDictHistory(queryText) {
+  const query = String(queryText || "").trim();
+  if (!query) return;
+  const lower = query.toLowerCase();
+  const rest = state.dictHistory.filter((item) => item.query.toLowerCase() !== lower);
+  state.dictHistory = [
+    { query, timestamp: Date.now() },
+    ...rest,
+  ].slice(0, HISTORY_LIMITS.dict);
+  saveHistory();
 }
 
 /* ============================================================
@@ -187,12 +398,15 @@ const state = {
   dictStatus: "all",
   dictPage: 1,
 
-  // 学習データ・追加データ
+  // 学習データ・追加データ・履歴
   checkedWordIds: loadJsonStorage(STORAGE_KEYS.checked, []),
   customWords: loadJsonStorage(STORAGE_KEYS.customWords, []),
   syncedWords: loadJsonStorage(STORAGE_KEYS.syncedWords, []),
   syncUrl: loadStringStorage(STORAGE_KEYS.syncUrl, ""),
   autoSync: loadStringStorage(STORAGE_KEYS.autoSync, "false") === "true",
+  checkerHistory: [],
+  translateHistory: [],
+  dictHistory: [],
 
   // データ追加・連携画面の状態
   manageSubTab: "manual",     // "manual" | "file" | "url"
@@ -655,6 +869,63 @@ function renderHome() {
     `
     : "";
 
+  const recentTranslate = state.translateHistory.slice(0, 3);
+  const recentChecker = state.checkerHistory.slice(0, 3);
+  const homeHistoryHtml =
+    recentTranslate.length > 0 || recentChecker.length > 0
+      ? `
+      <details class="ui-disclosure home-history-disclosure">
+        <summary class="ui-disclosure-summary">
+          <span class="disclosure-when-closed">最近の履歴（変換 ${state.translateHistory.length}件・判定 ${state.checkerHistory.length}件）</span>
+          <span class="disclosure-when-open">最近の履歴を閉じる</span>
+        </summary>
+        <div class="ui-disclosure-body home-history-body">
+          ${
+            recentTranslate.length > 0
+              ? `<div class="home-history-group">
+                  <div class="sub-heading">方言変換</div>
+                  <div class="history-list">
+                    ${recentTranslate
+                      .map((item, idx) => {
+                        const targetLbl = item.target === "standard" ? "標準語" : item.target;
+                        const subLbl = item.targetSubArea && item.targetSubArea !== "all" ? `・${item.targetSubArea}` : "";
+                        return `
+                          <button type="button" class="history-list-row" data-home-history-translate="${idx}">
+                            <span class="history-row-main">
+                              <span class="history-row-text">${escapeHtml(item.input)} → <strong>${escapeHtml(item.output || "…")}</strong></span>
+                              <span class="history-row-meta">${escapeHtml(targetLbl + subLbl)}・${escapeHtml(formatHistoryTime(item.timestamp))}</span>
+                            </span>
+                          </button>
+                        `;
+                      })
+                      .join("")}
+                  </div>
+                </div>`
+              : ""
+          }
+          ${
+            recentChecker.length > 0
+              ? `<div class="home-history-group">
+                  <div class="sub-heading">方言判定</div>
+                  <div class="history-chip-bar" style="margin-top:4px;">
+                    ${recentChecker
+                      .map(
+                        (item) => `
+                        <button type="button" class="sample-chip" data-home-history-checker="${escapeHtml(item.query)}">
+                          ${escapeHtml(item.query)}${item.regionName ? `（${escapeHtml(item.regionName)}）` : ""}
+                        </button>
+                      `
+                      )
+                      .join("")}
+                  </div>
+                </div>`
+              : ""
+          }
+        </div>
+      </details>
+    `
+      : "";
+
   const dateStamp = formatNotebookDateStamp();
   container.innerHTML = `
     <div class="home-index-shell">
@@ -685,6 +956,7 @@ function renderHome() {
       </nav>
 
       ${pickupHtml}
+      ${homeHistoryHtml}
     </div>
   `;
 }
@@ -1723,8 +1995,35 @@ function populateDictionarySelects() {
   ].join("");
 }
 
+function renderDictHistoryBar() {
+  const bar = document.getElementById("dict-history-bar");
+  if (!bar) return;
+  if (!state.dictHistory || state.dictHistory.length === 0) {
+    bar.hidden = true;
+    bar.innerHTML = "";
+    return;
+  }
+  bar.hidden = false;
+  bar.innerHTML = `
+    <span class="sample-chips-label">最近の検索：</span>
+    ${state.dictHistory
+      .slice(0, 8)
+      .map(
+        (item) => `
+      <span class="history-chip-item">
+        <button type="button" class="history-chip-btn" data-dict-history-query="${escapeHtml(item.query)}">${escapeHtml(item.query)}</button>
+        <button type="button" class="history-chip-del" data-delete-dict-history="${escapeHtml(item.query)}" aria-label="${escapeHtml(item.query)}を履歴から削除">×</button>
+      </span>
+    `
+      )
+      .join("")}
+    <button type="button" id="clear-dict-history-btn" class="history-clear-btn">クリア</button>
+  `;
+}
+
 function renderDictionary() {
   populateDictionarySelects();
+  renderDictHistoryBar();
   const allWords = getAllWords();
   const total = allWords.length;
   const checkedCount = state.checkedWordIds.filter((id) =>
@@ -4538,6 +4837,48 @@ function renderChecker() {
             別のお題
           </button>
         </div>
+        ${
+          state.checkerHistory.length > 0
+            ? `<div class="history-chip-bar" style="margin-top:8px;">
+                <span class="sample-chips-label">履歴：</span>
+                ${state.checkerHistory
+                  .slice(0, 6)
+                  .map(
+                    (item) => `
+                  <span class="history-chip-item">
+                    <button type="button" class="history-chip-btn" data-checker-history-query="${escapeHtml(item.query)}">${escapeHtml(item.query)}${item.regionName ? `<span class="history-chip-region">(${escapeHtml(item.regionName)})</span>` : ""}</button>
+                    <button type="button" class="history-chip-del" data-delete-checker-history="${escapeHtml(item.query)}" aria-label="${escapeHtml(item.query)}を履歴から削除">×</button>
+                  </span>
+                `
+                  )
+                  .join("")}
+                ${
+                  state.checkerHistory.length > 6
+                    ? `<details class="ui-disclosure is-inline">
+                        <summary class="ui-disclosure-summary" style="padding:1px 7px;font-size:0.71rem;">
+                          <span class="disclosure-when-closed">すべて（${state.checkerHistory.length}件）</span>
+                          <span class="disclosure-when-open">閉じる</span>
+                        </summary>
+                        <div class="ui-disclosure-body history-chip-bar" style="margin-top:6px;">
+                          ${state.checkerHistory
+                            .slice(6)
+                            .map(
+                              (item) => `
+                            <span class="history-chip-item">
+                              <button type="button" class="history-chip-btn" data-checker-history-query="${escapeHtml(item.query)}">${escapeHtml(item.query)}${item.regionName ? `<span class="history-chip-region">(${escapeHtml(item.regionName)})</span>` : ""}</button>
+                              <button type="button" class="history-chip-del" data-delete-checker-history="${escapeHtml(item.query)}" aria-label="${escapeHtml(item.query)}を履歴から削除">×</button>
+                            </span>
+                          `
+                            )
+                            .join("")}
+                        </div>
+                      </details>`
+                    : ""
+                }
+                <button type="button" id="clear-checker-history-btn" class="history-clear-btn">クリア</button>
+              </div>`
+            : ""
+        }
       </div>
 
       ${resultHtml}
@@ -5427,6 +5768,51 @@ function renderTranslate() {
       </div>
 
       ${subAreaCompareHtml}
+
+      ${
+        state.translateHistory.length > 0
+          ? `<details class="ui-disclosure history-disclosure">
+              <summary class="ui-disclosure-summary">
+                <span class="disclosure-when-closed">変換履歴（${state.translateHistory.length}件）</span>
+                <span class="disclosure-when-open">変換履歴を閉じる</span>
+              </summary>
+              <div class="ui-disclosure-body card history-panel">
+                <div class="history-panel-head">
+                  <span class="filter-label">クリックすると同じ設定で再変換します</span>
+                  <button type="button" id="clear-translate-history-btn" class="history-clear-btn">履歴をクリア</button>
+                </div>
+                <div class="history-list">
+                  ${state.translateHistory
+                    .map((item, idx) => {
+                      const srcLbl =
+                        item.source === "auto"
+                          ? "自動"
+                          : item.source === "standard"
+                          ? "標準語"
+                          : item.source;
+                      const tgtLbl = item.target === "standard" ? "標準語" : item.target;
+                      const subLbl =
+                        item.targetSubArea && item.targetSubArea !== "all"
+                          ? `（${item.targetSubArea}）`
+                          : "";
+                      return `
+                        <div class="history-list-row-wrap">
+                          <button type="button" class="history-list-row" data-translate-history-idx="${idx}">
+                            <span class="history-row-main">
+                              <span class="history-row-text">${escapeHtml(item.input)} → <strong>${escapeHtml(item.output || "…")}</strong></span>
+                              <span class="history-row-meta">${escapeHtml(srcLbl)} → ${escapeHtml(tgtLbl + subLbl)}・${item.intensity === "strong" ? "濃いめ" : "自然"}・${escapeHtml(formatHistoryTime(item.timestamp))}</span>
+                            </span>
+                          </button>
+                          <button type="button" class="history-row-del" data-delete-translate-history="${idx}" aria-label="この履歴を削除">×</button>
+                        </div>
+                      `;
+                    })
+                    .join("")}
+                </div>
+              </div>
+            </details>`
+          : ""
+      }
     </div>
   `;
 }
@@ -5512,6 +5898,54 @@ function setupEvents() {
           atlasBtn.dataset.atlasPref,
           atlasBtn.dataset.atlasSubarea || "all"
         );
+        return;
+      }
+
+      const histTransBtn = e.target.closest("[data-home-history-translate]");
+      if (histTransBtn) {
+        const idx = Number(histTransBtn.dataset.homeHistoryTranslate);
+        const item = state.translateHistory[idx];
+        if (item) {
+          state.translateSource = item.source;
+          state.translateTarget = item.target;
+          state.translateTargetSubArea = item.targetSubArea || "all";
+          state.translateIntensity = item.intensity === "strong" ? "strong" : "natural";
+          state.translateInput = item.input;
+          state.translateDetectedInfo = null;
+          saveUserPrefs();
+          if (typeof translateDialectText === "function") {
+            const localDraft = translateDialectText(
+              item.input,
+              item.source,
+              item.target,
+              state.translateIntensity,
+              state.translateTargetSubArea
+            );
+            state.translateResult = {
+              ...localDraft,
+              outputText: item.output || localDraft.outputText,
+              targetSubArea: state.translateTargetSubArea,
+              engine: "local",
+            };
+          }
+          switchTab("translate");
+        }
+        return;
+      }
+
+      const histCheckBtn = e.target.closest("[data-home-history-checker]");
+      if (histCheckBtn) {
+        const q = histCheckBtn.dataset.homeHistoryChecker;
+        if (q) {
+          state.checkerQuery = q;
+          state.wiktLiveStatus = "idle";
+          state.wiktLiveResults = [];
+          state.checkerAiLoading = false;
+          state.checkerAiResult = null;
+          state.checkerAiError = "";
+          recordCheckerHistory(q, analyzeDialectInput(q));
+          switchTab("checker");
+        }
         return;
       }
 
@@ -5612,6 +6046,14 @@ function setupEvents() {
         if (state.translateSource === "auto" && localDraft.detectedSource) {
           state.translateDetectedInfo = localDraft.detectedSource;
         }
+        recordTranslateHistory({
+          input: state.translateInput,
+          output: localDraft.outputText,
+          source: state.translateSource,
+          target: state.translateTarget,
+          targetSubArea: state.translateTargetSubArea,
+          intensity: state.translateIntensity,
+        });
         state.translateLoading = false;
         state.translateRefining = useAi;
         renderTranslate();
@@ -5639,6 +6081,16 @@ function setupEvents() {
           });
           if (reqId !== translateRequestSeq) return;
           state.translateResult = aiResult;
+          if (aiResult?.outputText) {
+            recordTranslateHistory({
+              input: state.translateInput,
+              output: aiResult.outputText,
+              source: state.translateSource,
+              target: state.translateTarget,
+              targetSubArea: state.translateTargetSubArea,
+              intensity: state.translateIntensity,
+            });
+          }
           if (state.translateSource === "auto" && aiResult?.detectedSource) {
             state.translateDetectedInfo = aiResult.detectedSource;
           }
@@ -5807,15 +6259,18 @@ function setupEvents() {
       if (e.target.id === "translate-source-select") {
         state.translateSource = e.target.value;
         state.translateDetectedInfo = null;
+        saveUserPrefs();
         if (state.translateInput.trim()) runTranslate();
         else renderTranslate();
       } else if (e.target.id === "translate-target-select") {
         state.translateTarget = e.target.value;
         state.translateTargetSubArea = "all";
+        saveUserPrefs();
         if (state.translateInput.trim()) runTranslate();
         else renderTranslate();
       } else if (e.target.id === "translate-target-subarea") {
         state.translateTargetSubArea = e.target.value;
+        saveUserPrefs();
         if (state.translateInput.trim()) runTranslate();
         else renderTranslate();
       }
@@ -5868,6 +6323,7 @@ function setupEvents() {
         state.translateTarget = resolvedSrc;
         state.translateTargetSubArea = "all";
         state.translateDetectedInfo = null;
+        saveUserPrefs();
         if (state.translateInput.trim()) runTranslate();
         else renderTranslate();
         return;
@@ -5877,6 +6333,7 @@ function setupEvents() {
       if (quickTargetBtn) {
         state.translateTarget = quickTargetBtn.dataset.translateTargetQuick;
         state.translateTargetSubArea = "all";
+        saveUserPrefs();
         if (state.translateInput.trim()) runTranslate();
         else renderTranslate();
         return;
@@ -5885,6 +6342,7 @@ function setupEvents() {
       const intensityBtn = e.target.closest("[data-translate-intensity]");
       if (intensityBtn) {
         state.translateIntensity = intensityBtn.dataset.translateIntensity;
+        saveUserPrefs();
         if (state.translateInput.trim()) runTranslate();
         else renderTranslate();
         return;
@@ -5899,6 +6357,7 @@ function setupEvents() {
           state.translateTargetSubArea = "all";
           state.translateInput = preset.text;
           state.translateDetectedInfo = null;
+          saveUserPrefs();
           runTranslate();
         }
         return;
@@ -5931,8 +6390,44 @@ function setupEvents() {
       const switchSubBtn = e.target.closest("[data-translate-switch-subarea]");
       if (switchSubBtn) {
         state.translateTargetSubArea = switchSubBtn.dataset.translateSwitchSubarea;
+        saveUserPrefs();
         if (state.translateInput.trim()) runTranslate();
         else renderTranslate();
+        return;
+      }
+
+      const histTransBtn = e.target.closest("[data-translate-history-idx]");
+      if (histTransBtn) {
+        const idx = Number(histTransBtn.dataset.translateHistoryIdx);
+        const item = state.translateHistory[idx];
+        if (item) {
+          state.translateSource = item.source;
+          state.translateTarget = item.target;
+          state.translateTargetSubArea = item.targetSubArea || "all";
+          state.translateIntensity = item.intensity === "strong" ? "strong" : "natural";
+          state.translateInput = item.input;
+          state.translateDetectedInfo = null;
+          saveUserPrefs();
+          runTranslate();
+        }
+        return;
+      }
+
+      const delHistTransBtn = e.target.closest("[data-delete-translate-history]");
+      if (delHistTransBtn) {
+        const idx = Number(delHistTransBtn.dataset.deleteTranslateHistory);
+        state.translateHistory = state.translateHistory.filter((_, i) => i !== idx);
+        saveHistory();
+        renderTranslate();
+        const details = translateContainer.querySelector(".history-disclosure");
+        if (details) details.open = true;
+        return;
+      }
+
+      if (e.target.closest("#clear-translate-history-btn")) {
+        state.translateHistory = [];
+        saveHistory();
+        renderTranslate();
         return;
       }
 
@@ -6064,6 +6559,9 @@ function setupEvents() {
         });
         if (mySeq !== checkerAiSeq || state.checkerQuery !== targetQuery) return;
         state.checkerAiResult = result;
+        if (result) {
+          recordCheckerHistory(targetQuery, result);
+        }
       } catch (err) {
         if (err?.name === "AbortError" || mySeq !== checkerAiSeq) return;
         state.checkerAiError = err?.message || "AI分析に失敗しました。";
@@ -6091,10 +6589,16 @@ function setupEvents() {
       state.checkerAiLoading = false;
       state.checkerAiResult = null;
       state.checkerAiError = "";
+
+      const res = state.checkerQuery
+        ? analyzeDialectInput(state.checkerQuery)
+        : null;
+      if (state.checkerQuery) {
+        recordCheckerHistory(state.checkerQuery, res);
+      }
       renderChecker();
 
       if (state.checkerQuery) {
-        const res = analyzeDialectInput(state.checkerQuery);
         const hasStrongLocalMatch =
           res &&
           ((res.bestWord && res.bestWord.score >= 94) ||
@@ -6143,6 +6647,28 @@ function setupEvents() {
       const sampleBtn = e.target.closest("[data-sample-query]");
       if (sampleBtn) {
         runCheckerSearch(sampleBtn.dataset.sampleQuery);
+        return;
+      }
+
+      const histBtn = e.target.closest("[data-checker-history-query]");
+      if (histBtn) {
+        runCheckerSearch(histBtn.dataset.checkerHistoryQuery);
+        return;
+      }
+
+      const delHistBtn = e.target.closest("[data-delete-checker-history]");
+      if (delHistBtn) {
+        const targetQ = delHistBtn.dataset.deleteCheckerHistory;
+        state.checkerHistory = state.checkerHistory.filter((item) => item.query !== targetQ);
+        saveHistory();
+        renderChecker();
+        return;
+      }
+
+      if (e.target.closest("#clear-checker-history-btn")) {
+        state.checkerHistory = [];
+        saveHistory();
+        renderChecker();
         return;
       }
 
@@ -6215,6 +6741,7 @@ function setupEvents() {
     .getElementById("boundary-toggle-btn")
     .addEventListener("click", () => {
       state.showBoundary = !state.showBoundary;
+      saveUserPrefs();
       renderMap();
     });
 
@@ -6224,6 +6751,7 @@ function setupEvents() {
       const btn = e.target.closest("[data-macro]");
       if (!btn) return;
       state.macroFilter = btn.dataset.macro;
+      saveUserPrefs();
       renderMap();
     });
 
@@ -6502,17 +7030,82 @@ function setupEvents() {
   });
 
   // 図鑑画面の操作
-  document.getElementById("dialect-search").addEventListener("input", (e) => {
+  let dictHistoryTimer = null;
+  const dialectSearchInput = document.getElementById("dialect-search");
+  dialectSearchInput.addEventListener("input", (e) => {
     state.dictSearch = e.target.value;
     state.dictPage = 1;
+    saveUserPrefs();
     renderDictionary();
+    if (dictHistoryTimer) clearTimeout(dictHistoryTimer);
+    const val = state.dictSearch.trim();
+    if (val) {
+      dictHistoryTimer = setTimeout(() => {
+        recordDictHistory(val);
+        renderDictHistoryBar();
+      }, 900);
+    }
   });
+  dialectSearchInput.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") {
+      if (dictHistoryTimer) {
+        clearTimeout(dictHistoryTimer);
+        dictHistoryTimer = null;
+      }
+      const val = dialectSearchInput.value.trim();
+      if (val) {
+        recordDictHistory(val);
+        renderDictHistoryBar();
+      }
+    }
+  });
+  dialectSearchInput.addEventListener("blur", () => {
+    if (dictHistoryTimer) {
+      clearTimeout(dictHistoryTimer);
+      dictHistoryTimer = null;
+    }
+    const val = dialectSearchInput.value.trim();
+    if (val) {
+      recordDictHistory(val);
+      renderDictHistoryBar();
+    }
+  });
+
+  const dictHistoryBar = document.getElementById("dict-history-bar");
+  if (dictHistoryBar) {
+    dictHistoryBar.addEventListener("click", (e) => {
+      const histBtn = e.target.closest("[data-dict-history-query]");
+      if (histBtn) {
+        const q = histBtn.dataset.dictHistoryQuery;
+        state.dictSearch = q;
+        state.dictPage = 1;
+        recordDictHistory(q);
+        saveUserPrefs();
+        renderDictionary();
+        return;
+      }
+      const delBtn = e.target.closest("[data-delete-dict-history]");
+      if (delBtn) {
+        const q = delBtn.dataset.deleteDictHistory;
+        state.dictHistory = state.dictHistory.filter((item) => item.query !== q);
+        saveHistory();
+        renderDictHistoryBar();
+        return;
+      }
+      if (e.target.closest("#clear-dict-history-btn")) {
+        state.dictHistory = [];
+        saveHistory();
+        renderDictHistoryBar();
+      }
+    });
+  }
 
   document.getElementById("region-select").addEventListener("change", (e) => {
     state.dictRegion = e.target.value;
     state.dictPref = "all";
     state.dictSubArea = "all";
     state.dictPage = 1;
+    saveUserPrefs();
     renderDictionary();
   });
 
@@ -6520,6 +7113,7 @@ function setupEvents() {
     state.dictPref = e.target.value;
     state.dictSubArea = "all";
     state.dictPage = 1;
+    saveUserPrefs();
     renderDictionary();
   });
 
@@ -6528,6 +7122,7 @@ function setupEvents() {
     subAreaSelect.addEventListener("change", (e) => {
       state.dictSubArea = e.target.value;
       state.dictPage = 1;
+      saveUserPrefs();
       renderDictionary();
     });
   }
@@ -6535,6 +7130,7 @@ function setupEvents() {
   document.getElementById("category-select").addEventListener("change", (e) => {
     state.dictCategory = e.target.value;
     state.dictPage = 1;
+    saveUserPrefs();
     renderDictionary();
   });
 
@@ -6543,6 +7139,7 @@ function setupEvents() {
     if (!btn) return;
     state.dictStatus = btn.dataset.status;
     state.dictPage = 1;
+    saveUserPrefs();
     renderDictionary();
   });
 
@@ -6554,6 +7151,7 @@ function setupEvents() {
     state.dictCategory = "all";
     state.dictStatus = "all";
     state.dictPage = 1;
+    saveUserPrefs();
     renderDictionary();
   });
 
@@ -6955,6 +7553,8 @@ function setupEvents() {
 function initApp() {
   applyTheme(state.theme, false);
   pickRandomPickupWord();
+  loadUserPrefs();
+  loadHistory();
   loadSavedQuizState();
   setupEvents();
 
