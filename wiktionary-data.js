@@ -1,12 +1,12 @@
 /**
- * Wiktionary 日本語版から一括取得した方言データ（自動生成）
- * 取得日: 2026-12-04 / 収録数: 585語（県内地区タグ付与済み）
+ * Wiktionary 日本語版から一括取得した方言データ（自動生成・不適切語除外済み）
+ * 取得日: 2026-12-04 / 収録数: 564語（県内地区タグ付与済み）
  * ライセンス: CC BY-SA 4.0 (https://ja.wiktionary.org/)
  */
 
 const WIKTIONARY_META = {
   "fetchedAt": "2026-12-04",
-  "count": 585,
+  "count": 564,
   "source": "Wiktionary 日本語版 (CC BY-SA 4.0)"
 };
 
@@ -1797,21 +1797,6 @@ const WIKTIONARY_DIALECT_WORDS = [
     "subArea": "県内全域・その他"
   },
   {
-    "id": "wk-0120",
-    "word": "うんち",
-    "reading": "うんち",
-    "meaning": "大便、うんこ",
-    "regionId": "ryukyu",
-    "prefecture": "沖縄県",
-    "category": "action",
-    "example": "",
-    "exampleMeaning": "",
-    "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
-    "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%86%E3%82%93%E3%81%A1",
-    "subArea": "県内全域・その他"
-  },
-  {
     "id": "wk-0121",
     "word": "かまぜー",
     "reading": "かまぜー",
@@ -2622,21 +2607,6 @@ const WIKTIONARY_DIALECT_WORDS = [
     "subArea": "県内全域・その他"
   },
   {
-    "id": "wk-0175",
-    "word": "しし",
-    "reading": "しし",
-    "meaning": "のの",
-    "regionId": "ryukyu",
-    "prefecture": "沖縄県",
-    "category": "daily",
-    "example": "雪の日に 北の窓あけ シシすれば あまりの寒さに ちんこちぢまる（秋山真之）",
-    "exampleMeaning": "のの",
-    "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
-    "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%97%E3%81%97",
-    "subArea": "県内全域・その他"
-  },
-  {
     "id": "wk-0176",
     "word": "さく",
     "reading": "さく",
@@ -2964,21 +2934,6 @@ const WIKTIONARY_DIALECT_WORDS = [
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
     "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%95%E3%81%B3",
-    "subArea": "県内全域・その他"
-  },
-  {
-    "id": "wk-0198",
-    "word": "しに",
-    "reading": "しに",
-    "meaning": "しぬの連用形",
-    "regionId": "ryukyu",
-    "prefecture": "沖縄県",
-    "category": "action",
-    "example": "死に装束",
-    "exampleMeaning": "しぬの連用形",
-    "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
-    "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%97%E3%81%AB",
     "subArea": "県内全域・その他"
   },
   {
@@ -3790,21 +3745,6 @@ const WIKTIONARY_DIALECT_WORDS = [
     "source": "wiktionary",
     "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%A1%E3%82%85%E3%81%84%E3%81%A0%E3%81%A1",
     "subArea": "首里・那覇（本島南部）地区"
-  },
-  {
-    "id": "wk-0253",
-    "word": "ちん",
-    "reading": "ちん",
-    "meaning": "愛玩用の日本犬の品種",
-    "regionId": "ryukyu",
-    "prefecture": "沖縄県",
-    "category": "action",
-    "example": "",
-    "exampleMeaning": "",
-    "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
-    "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%A1%E3%82%93",
-    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0254",
@@ -4794,21 +4734,6 @@ const WIKTIONARY_DIALECT_WORDS = [
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
     "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%BE%E3%81%98",
-    "subArea": "県内全域・その他"
-  },
-  {
-    "id": "wk-0320",
-    "word": "まぶい",
-    "reading": "まぶい",
-    "meaning": "（俗語_古いやくざ言葉）（女性に対して）美しい、魅力的な",
-    "regionId": "ryukyu",
-    "prefecture": "沖縄県",
-    "category": "feeling",
-    "example": "",
-    "exampleMeaning": "",
-    "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
-    "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%BE%E3%81%B6%E3%81%84",
     "subArea": "県内全域・その他"
   },
   {
@@ -6387,21 +6312,6 @@ const WIKTIONARY_DIALECT_WORDS = [
     "subArea": "県内全域・その他"
   },
   {
-    "id": "wk-0426",
-    "word": "くらす",
-    "reading": "くらす",
-    "meaning": "殴る。くらわす",
-    "regionId": "chugoku",
-    "prefecture": "中国地方",
-    "category": "action",
-    "example": "",
-    "exampleMeaning": "",
-    "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
-    "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%8F%E3%82%89%E3%81%99",
-    "subArea": "県内全域・その他"
-  },
-  {
     "id": "wk-0427",
     "word": "なんぼ",
     "reading": "なんぼ",
@@ -6415,21 +6325,6 @@ const WIKTIONARY_DIALECT_WORDS = [
     "source": "wiktionary",
     "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%AA%E3%82%93%E3%81%BC",
     "subArea": "道央（札幌・石狩）地区"
-  },
-  {
-    "id": "wk-0428",
-    "word": "まんこ",
-    "reading": "まんこ",
-    "meaning": "女性器。おまんこ",
-    "regionId": "kyushu",
-    "prefecture": "九州地方",
-    "category": "daily",
-    "example": "長崎県対馬、大分県津久見市の方言。",
-    "exampleMeaning": "女性器。おまんこ",
-    "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
-    "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%BE%E3%82%93%E3%81%93",
-    "subArea": "県内全域・その他"
   },
   {
     "id": "wk-0429",
@@ -6792,21 +6687,6 @@ const WIKTIONARY_DIALECT_WORDS = [
     "subArea": "県内全域・その他"
   },
   {
-    "id": "wk-0453",
-    "word": "あつかましい",
-    "reading": "あつかましい",
-    "meaning": "恥知らずで遠慮のない様子",
-    "regionId": "shikoku",
-    "prefecture": "愛媛県",
-    "category": "feeling",
-    "example": "",
-    "exampleMeaning": "",
-    "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
-    "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%82%E3%81%A4%E3%81%8B%E3%81%BE%E3%81%97%E3%81%84",
-    "subArea": "県内全域・その他"
-  },
-  {
     "id": "wk-0454",
     "word": "ほんなら",
     "reading": "ほんなら",
@@ -6972,21 +6852,6 @@ const WIKTIONARY_DIALECT_WORDS = [
     "subArea": "県内全域・その他"
   },
   {
-    "id": "wk-0465",
-    "word": "きもい",
-    "reading": "きもい",
-    "meaning": "気持ち悪い",
-    "regionId": "tokai_tosan",
-    "prefecture": "岐阜県",
-    "category": "feeling",
-    "example": "",
-    "exampleMeaning": "",
-    "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
-    "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%8D%E3%82%82%E3%81%84",
-    "subArea": "県内全域・その他"
-  },
-  {
     "id": "wk-0466",
     "word": "おそがい",
     "reading": "おそがい",
@@ -7014,21 +6879,6 @@ const WIKTIONARY_DIALECT_WORDS = [
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
     "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E4%B8%80%E5%9B%9E",
-    "subArea": "県内全域・その他"
-  },
-  {
-    "id": "wk-0468",
-    "word": "しね",
-    "reading": "しね",
-    "meaning": "（食べ物が）ない",
-    "regionId": "tohoku",
-    "prefecture": "青森県",
-    "category": "action",
-    "example": "",
-    "exampleMeaning": "",
-    "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
-    "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%97%E3%81%AD",
     "subArea": "県内全域・その他"
   },
   {
@@ -7107,21 +6957,6 @@ const WIKTIONARY_DIALECT_WORDS = [
     "subArea": "県内全域・その他"
   },
   {
-    "id": "wk-0474",
-    "word": "いわす",
-    "reading": "いわす",
-    "meaning": "言うようにさせる",
-    "regionId": "kansai",
-    "prefecture": "近畿地方",
-    "category": "action",
-    "example": "",
-    "exampleMeaning": "",
-    "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
-    "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%84%E3%82%8F%E3%81%99",
-    "subArea": "県内全域・その他"
-  },
-  {
     "id": "wk-0475",
     "word": "やあ",
     "reading": "やあ",
@@ -7134,51 +6969,6 @@ const WIKTIONARY_DIALECT_WORDS = [
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
     "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%82%84%E3%81%82",
-    "subArea": "県内全域・その他"
-  },
-  {
-    "id": "wk-0476",
-    "word": "世界の窓",
-    "reading": "世界の窓",
-    "meaning": "社会の窓",
-    "regionId": "kyushu",
-    "prefecture": "九州地方",
-    "category": "daily",
-    "example": "",
-    "exampleMeaning": "",
-    "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
-    "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E4%B8%96%E7%95%8C%E3%81%AE%E7%AA%93",
-    "subArea": "県内全域・その他"
-  },
-  {
-    "id": "wk-0477",
-    "word": "あほんだら",
-    "reading": "あほんだら",
-    "meaning": "阿呆を強調した語。あほだら",
-    "regionId": "kansai",
-    "prefecture": "近畿地方",
-    "category": "daily",
-    "example": "",
-    "exampleMeaning": "",
-    "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
-    "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%82%E3%81%BB%E3%82%93%E3%81%A0%E3%82%89",
-    "subArea": "県内全域・その他"
-  },
-  {
-    "id": "wk-0478",
-    "word": "あほだら",
-    "reading": "あほだら",
-    "meaning": "阿呆を強調した語。あほんだら",
-    "regionId": "kansai",
-    "prefecture": "近畿地方",
-    "category": "daily",
-    "example": "",
-    "exampleMeaning": "",
-    "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
-    "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%82%E3%81%BB%E3%81%A0%E3%82%89",
     "subArea": "県内全域・その他"
   },
   {
@@ -7557,21 +7347,6 @@ const WIKTIONARY_DIALECT_WORDS = [
     "subArea": "県内全域・その他"
   },
   {
-    "id": "wk-0504",
-    "word": "しばく",
-    "reading": "しばく",
-    "meaning": "棒や鞭などで叩く",
-    "regionId": "kansai",
-    "prefecture": "近畿地方",
-    "category": "action",
-    "example": "",
-    "exampleMeaning": "",
-    "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
-    "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%97%E3%81%B0%E3%81%8F",
-    "subArea": "県内全域・その他"
-  },
-  {
     "id": "wk-0505",
     "word": "ひすい",
     "reading": "ひすい",
@@ -7584,21 +7359,6 @@ const WIKTIONARY_DIALECT_WORDS = [
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
     "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%B2%E3%81%99%E3%81%84",
-    "subArea": "県内全域・その他"
-  },
-  {
-    "id": "wk-0506",
-    "word": "こます",
-    "reading": "こます",
-    "meaning": "ある動作をしようという意志を表す。～してやる",
-    "regionId": "kansai",
-    "prefecture": "近畿地方",
-    "category": "action",
-    "example": "",
-    "exampleMeaning": "",
-    "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
-    "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%93%E3%81%BE%E3%81%99",
     "subArea": "県内全域・その他"
   },
   {
@@ -7782,21 +7542,6 @@ const WIKTIONARY_DIALECT_WORDS = [
     "subArea": "県内全域・その他"
   },
   {
-    "id": "wk-0519",
-    "word": "やっこ",
-    "reading": "やっこ",
-    "meaning": "江戸時代の刑罰の一つ。女性に対して課せられ人別帳から除き、個人に下げ渡し一種の奴婢身分とする身分刑。引取りを希望するものがあれば下げ渡し、多くはなどの娼婦として使役された",
-    "regionId": "kanto",
-    "prefecture": "東京都",
-    "category": "daily",
-    "example": "関所通り難き類山越え等いたし候もの 其の所に於いて磔 但し男に誘引され山越えいたし候女は奴（）",
-    "exampleMeaning": "江戸時代の刑罰の一つ。女性に対して課せられ人別帳から除き、個人に下げ渡し一種の奴婢身分とする身分刑。引取りを希望するものがあれば下げ渡し、多くはなどの娼婦として使役された",
-    "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
-    "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%82%84%E3%81%A3%E3%81%93",
-    "subArea": "下町・江戸（23区東部）地区"
-  },
-  {
     "id": "wk-0520",
     "word": "ほかす",
     "reading": "ほかす",
@@ -7914,21 +7659,6 @@ const WIKTIONARY_DIALECT_WORDS = [
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
     "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%BB%E3%82%93%E3%81%BE%E3%82%82%E3%82%93",
-    "subArea": "県内全域・その他"
-  },
-  {
-    "id": "wk-0528",
-    "word": "ポン",
-    "reading": "ポン",
-    "meaning": "大便",
-    "regionId": "chugoku",
-    "prefecture": "中国地方",
-    "category": "daily",
-    "example": "",
-    "exampleMeaning": "",
-    "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
-    "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%83%9D%E3%83%B3",
     "subArea": "県内全域・その他"
   },
   {
@@ -8457,21 +8187,6 @@ const WIKTIONARY_DIALECT_WORDS = [
     "subArea": "県内全域・その他"
   },
   {
-    "id": "wk-0564",
-    "word": "だぼ",
-    "reading": "だぼ",
-    "meaning": "馬鹿者",
-    "regionId": "tokai_tosan",
-    "prefecture": "新潟県",
-    "category": "daily",
-    "example": "",
-    "exampleMeaning": "",
-    "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
-    "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%A0%E3%81%BC",
-    "subArea": "県内全域・その他"
-  },
-  {
     "id": "wk-0565",
     "word": "いたましい",
     "reading": "いたましい",
@@ -8742,21 +8457,6 @@ const WIKTIONARY_DIALECT_WORDS = [
     "subArea": "県内全域・その他"
   },
   {
-    "id": "wk-0583",
-    "word": "おっこち",
-    "reading": "おっこち",
-    "meaning": "恋に落ちること。情人関係になること。また、その相手。情人。愛人",
-    "regionId": "kanto",
-    "prefecture": "関東地方",
-    "category": "daily",
-    "example": "",
-    "exampleMeaning": "",
-    "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
-    "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%8A%E3%81%A3%E3%81%93%E3%81%A1",
-    "subArea": "県内全域・その他"
-  },
-  {
     "id": "wk-0584",
     "word": "はんかくさい",
     "reading": "はんかくさい",
@@ -8769,21 +8469,6 @@ const WIKTIONARY_DIALECT_WORDS = [
     "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
     "source": "wiktionary",
     "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E3%81%AF%E3%82%93%E3%81%8B%E3%81%8F%E3%81%95%E3%81%84",
-    "subArea": "県内全域・その他"
-  },
-  {
-    "id": "wk-0585",
-    "word": "乱気",
-    "reading": "乱気",
-    "meaning": "気が狂うこと。発狂",
-    "regionId": "hokkaido",
-    "prefecture": "北海道",
-    "category": "daily",
-    "example": "",
-    "exampleMeaning": "",
-    "note": "出典：Wiktionary 日本語版（CC BY-SA 4.0）",
-    "source": "wiktionary",
-    "wiktionaryUrl": "https://ja.wiktionary.org/wiki/%E4%B9%B1%E6%B0%97",
     "subArea": "県内全域・その他"
   }
 ];

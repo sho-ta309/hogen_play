@@ -661,7 +661,7 @@ const TRANSLATE_PROFILES = {
       "非常に": "どえりゃあ",
       "めちゃくちゃ": "でら",
       "自転車": "ケッタ",
-      "熱い": "ちんちん",
+      "熱い": "でら熱い",
       "準備": "まわし",
       "支度": "まわし",
       "ばか": "たわけ",
@@ -1925,12 +1925,7 @@ function convertStandardToTarget(standardText, targetOrProfile, intensity, chang
   let unpacked = unpackTokens(tokenized, tokens);
 
   // 「とてもすごい」等が連続同一語（例：ごっついごっつい）になった場合の整理
-  unpacked = unpacked.replace(/(ごっつい|めっちゃ|ばり|なまら|たんげ|てげ|わっぜ)\1+/g, "$1");
-
-  // ナ形容詞系（例：ちんちん・でら・ばか）に「から」が直結した不自然な接続を補正
-  if (profile.id === "aichi_gifu") {
-    unpacked = unpacked.replace(/ちんちんから(?=[\s、。！？!?]|$)/g, "ちんちんだもんで");
-  }
+  unpacked = unpacked.replace(/(ごっつい|めっちゃ|ばり|なまら|たんげ|てげ|わっぜ|でら|どえらい)\1+/g, "$1");
 
   return unpacked;
 }
@@ -2048,7 +2043,7 @@ const SUBAREA_PROFILE_OVERRIDES = {
   // 21 岐阜県
   mino: { vocab: { "一緒にやろう": "やろまい", "準備": "まわし", "ばか": "たわけ" }, endings: { shiyou: "まい", dayo: "やて" }, point: "岐阜・西濃。尾張とも重なる「やろまい」「まわし」「たわけ」" },
   chuno: { vocab: { "安心": "あんき", "大丈夫": "あんきだ" }, endings: { dayo: "やさ", dayone: "やさな" }, point: "関・郡上。「〜やさ（〜だよ）」「あんき」など素朴な中濃の語り口" },
-  tono: { vocab: { "熱い": "ちんちん", "とても熱い": "ちんちん" }, endings: { dayo: "だに", dayone: "だに" }, point: "多治見・中津川。木曽谷・三河に近く「〜だに」「ちんちん」を使う" },
+  tono: { vocab: { "熱い": "えらい熱い", "とても熱い": "えらい熱い" }, endings: { dayo: "だに", dayone: "だに" }, point: "多治見・中津川。木曽谷・三河に近く「〜だに」「えらい（疲れた）」を使う" },
   hida: { vocab: { "寂しい": "さぼしい", "ありがとう": "おおきに" }, endings: { dayo: "やさ", desuyo: "なも", dayone: "やさな" }, point: "高山・飛騨。京文化の雅やかさを残す「〜やさ」「〜なも」「さぼしい」" },
 
   // 22 静岡県
@@ -2058,10 +2053,10 @@ const SUBAREA_PROFILE_OVERRIDES = {
   enshu: { vocab: { "仕方がない": "しょんない", "とても": "ばか" }, endings: { darou: "だら", dayo: "だに", dayone: "だら" }, point: "浜松・遠州。東三河とつながる「〜だら」「〜だに」の軽やかな語尾" },
 
   // 23 愛知県
-  owari: { vocab: { "とても": "でら", "すごく": "でら", "自転車": "ケッタ", "熱い": "ちんちん" }, endings: { dayo: "だがや", nandayo: "なんだがや", darou: "だがね" }, point: "名古屋・尾張。「でら」「ちんちん」「〜だがや」の名古屋弁" },
+  owari: { vocab: { "とても": "でら", "すごく": "でら", "自転車": "ケッタ", "熱い": "でら熱い" }, endings: { dayo: "だがや", nandayo: "なんだがや", darou: "だがね" }, point: "名古屋・尾張。「でら」「ケッタ」「〜だがや」の名古屋弁" },
   chita: { vocab: { "自転車": "ケッタ", "とても": "でら" }, endings: { dayo: "だがや", shiyou: "まい" }, point: "知多半島。尾張語彙に加え三河系の「〜りん」なども交わる" },
   nishimikawa: { vocab: { "とても": "どえらい", "すごく": "どえらい" }, endings: { darou: "だら", dayone: "じゃん", dayo: "だに" }, point: "岡崎・豊田。「じゃん・だら・りん」の三河弁三種の神器" },
-  higashimikawa: { vocab: { "熱い": "ちんちん", "とても": "どえらい" }, endings: { dayone: "のん", dayo: "だに", darou: "だら" }, point: "豊橋・東三河。遠州と響き合う「〜のん」「〜だに」の柔らかな語尾" },
+  higashimikawa: { vocab: { "熱い": "どえらい熱い", "とても": "どえらい" }, endings: { dayone: "のん", dayo: "だに", darou: "だら" }, point: "豊橋・東三河。遠州と響き合う「〜のん」「〜だに」の柔らかな語尾" },
 
   // 24 三重県
   hokusei_chusei: { vocab: { "もろい": "やにこい", "しあさって": "ささって" }, endings: { dayo: "やに", dayone: "やんか" }, point: "四日市・津。「やにこい」「ささって」など東海と近畿の交差地帯" },
@@ -2712,7 +2707,7 @@ function parseClientJsonSafely(rawText) {
     if (s !== -1 && e > s) {
       return JSON.parse(cleaned.slice(s, e + 1));
     }
-    throw new Error("AI応答のJSON解析に失敗しました。");
+    throw new Error("応答データの解析に失敗しました。");
   }
 }
 
@@ -2949,7 +2944,7 @@ async function callGeminiDirectFromBrowser(action, payload, apiKey, signal = nul
     const data = await res.json();
     const rawText = extractClientCandidateText(data);
     if (!rawText) {
-      lastErrorMsg = "AIから有効なテキスト応答が得られませんでした。";
+      lastErrorMsg = "有効な応答が得られませんでした。";
       attemptErrors.push(`[${model}] ${lastErrorMsg}`);
       continue;
     }
@@ -3105,7 +3100,7 @@ async function detectDialectHybrid({
     if (err?.name === "AbortError") throw err;
     return {
       ...localResult,
-      aiNotice: `AI自動判定に失敗したため内蔵判定を使用しました（${err.message}）`,
+      aiNotice: `オンライン判定に接続できなかったため内蔵判定を使用しました（${err.message}）`,
     };
   }
 }
@@ -3283,7 +3278,7 @@ async function translateDialectHybrid({
       ...localResult,
       targetSubArea,
       engine: "local",
-      aiNotice: `AI変換に接続できなかったため内蔵ルール変換を使用しました（${err.message}）`,
+      aiNotice: `オンライン変換に接続できなかったため内蔵ルール変換を使用しました（${err.message}）`,
     };
   }
 }

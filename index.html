@@ -10,13 +10,13 @@
       href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;800&family=Shippori+Mincho:wght@600;700;800&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="./style.css?v=20261225-3" />
+    <link rel="stylesheet" href="./style.css?v=20261225-5" />
     <!-- マスターデータ・47都道府県SVGパス・変換エンジンを読み込み、次にアプリ本体（script.js）を読み込みます -->
-    <script src="./data.js?v=20261225-3" defer></script>
-    <script src="./japan-map-paths.js?v=20261225-3" defer></script>
-    <script src="./wiktionary-data.js?v=20261225-3" defer></script>
-    <script src="./translator.js?v=20261225-3" defer></script>
-    <script src="./script.js?v=20261225-3" defer></script>
+    <script src="./data.js?v=20261225-5" defer></script>
+    <script src="./japan-map-paths.js?v=20261225-5" defer></script>
+    <script src="./wiktionary-data.js?v=20261225-5" defer></script>
+    <script src="./translator.js?v=20261225-5" defer></script>
+    <script src="./script.js?v=20261225-5" defer></script>
   </head>
   <body>
     <div class="app-shell">
@@ -79,7 +79,7 @@
                 </button>
                 <button type="button" class="nav-tab" data-tab="dictionary">
                   <span>言葉図鑑</span>
-                  <span id="header-checked-badge" class="nav-badge">0/959</span>
+                  <span id="header-checked-badge" class="nav-badge">0/938</span>
                 </button>
                 <button type="button" class="nav-tab" data-tab="quiz">
                   <span>四択問答</span>
@@ -259,7 +259,7 @@
               <label for="dialect-search" class="filter-label dict-search-heading">キーワード検索</label>
               <div class="dict-compact-progress">
                 <span id="dict-progress-count" class="progress-count">
-                  0 / 959 語チェック済み
+                  0 / 938 語チェック済み
                 </span>
                 <span id="dict-progress-percent" class="progress-percent">0%</span>
                 <div class="progress-track dict-slim-track" aria-hidden="true">
@@ -349,7 +349,7 @@
 
           <div class="result-count-bar">
             <span>
-              該当件数：<strong id="result-count-num">959</strong> 語
+              該当件数：<strong id="result-count-num">938</strong> 語
             </span>
             <button
               type="button"
@@ -420,6 +420,7 @@
                 ／ 地図：国土交通省「国土数値情報」（<a href="https://github.com/smartnews-smri/japan-topography" target="_blank" rel="noopener noreferrer">smartnews-smri/japan-topography</a>, MIT）
               </span>
             </div>
+            <p class="footer-ai-note">※ 一部の方言変換・文脈判定には生成AI（Google Gemini）を利用しています。</p>
           </footer>
         </div>
       </div>

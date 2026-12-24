@@ -4182,6 +4182,14 @@ textarea {
   text-decoration: underline;
 }
 
+.footer-ai-note {
+  max-width: 1120px;
+  margin: 6px auto 0;
+  font-size: 0.7rem;
+  color: var(--text-light);
+  opacity: 0.85;
+}
+
 /* ---------------- レスポンシブ対応 ---------------- */
 
 @media (max-width: 960px) {

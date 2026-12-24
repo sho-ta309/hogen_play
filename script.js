@@ -4098,7 +4098,7 @@ function analyzeDialectInput(rawText) {
   } else if (confidenceLevel === "medium") {
     confidenceLabel = "可能性：中〜高（語尾・音の特徴が一致）";
   } else if (topEntry) {
-    confidenceLabel = "参考候補（一致度が低め・AI分析もご活用ください）";
+    confidenceLabel = "参考候補（一致度が低め・詳細分析もご活用ください）";
   }
 
   return {
@@ -4260,6 +4260,20 @@ function parseWiktLivePage(page) {
   };
 }
 
+const INAPPROPRIATE_WIKT_RE =
+  /まんこ|おまんこ|ちんこ|ちんぽ|ちんちん|陰部|陰茎|性器|生殖器|性交|セックス|オナニ|自慰|わいせつ|猥褻|売春|娼婦|痴漢|金玉|睾丸|大便|うんこ|うんち|きちがい|気違い|気狂い|発狂|めくら|つんぼ|びっこ|かたわ|乞食|穢多|しばく|ぶっ殺|死ね/i;
+
+function isSafeDialectCandidate(word, meaning, example = "") {
+  const w = String(word || "");
+  const m = String(meaning || "");
+  const ex = String(example || "");
+  return (
+    !INAPPROPRIATE_WIKT_RE.test(w) &&
+    !INAPPROPRIATE_WIKT_RE.test(m) &&
+    !INAPPROPRIATE_WIKT_RE.test(ex)
+  );
+}
+
 async function searchWiktionaryLive(query) {
   const q = String(query || "").trim();
   if (!q) return;
@@ -4296,7 +4310,9 @@ async function searchWiktionaryLive(query) {
     for (const page of Object.values(detailJson?.query?.pages || {})) {
       if (page.missing !== undefined) continue;
       const entry = parseWiktLivePage(page);
-      if (entry) parsedResults.push(entry);
+      if (entry && isSafeDialectCandidate(entry.word, entry.meaning, entry.example)) {
+        parsedResults.push(entry);
+      }
     }
 
     if (state.wiktLiveQuery === q) {
@@ -4528,10 +4544,10 @@ function renderChecker() {
         <div class="card checker-ai-waiting-card">
           <div class="checker-ai-waiting-row">
             <span class="refining-dot" aria-hidden="true"></span>
-            <span>「${escapeHtml(analysis.query)}」の文脈をAIで判定しています…</span>
+            <span>「${escapeHtml(analysis.query)}」を判定中…</span>
           </div>
           <p class="section-subtitle" style="margin:0;">
-            文章や複雑な表現は誤判定を防ぐため、AIの分析結果がまとまり次第表示します。
+            文章や複雑な表現は文脈を読み取ってから表示します。
           </p>
         </div>
       `;
@@ -4550,7 +4566,7 @@ function renderChecker() {
           <div class="verdict-top-row">
             <div class="verdict-main-col">
               <div class="dict-tags-group">
-                <span class="translate-engine-badge is-ai">${aiRes.fromCache ? "AI分析・記憶済" : "AI分析"}（確信度 ${escapeHtml(aiRes.confidence || "中")}）</span>
+                <span class="translate-engine-badge is-ai">${aiRes.fromCache ? "判定結果・記憶済" : "判定結果"}（確信度 ${escapeHtml(aiRes.confidence || "中")}）</span>
               </div>
               <h3 class="verdict-region-title">
                 「${escapeHtml(analysis.query)}」は
@@ -4601,7 +4617,7 @@ function renderChecker() {
                 <span class="verdict-confidence">${escapeHtml(analysis.confidenceLabel)}</span>
                 ${
                   state.checkerAiLoading
-                    ? `<span class="translate-engine-badge is-ai is-inline-loading">AIで文脈を確認中…</span>`
+                    ? `<span class="translate-engine-badge is-ai is-inline-loading">判定中…</span>`
                     : ""
                 }
               </div>
@@ -4674,7 +4690,7 @@ function renderChecker() {
                 <span class="verdict-confidence" style="background-color:var(--success-bg);color:var(--success);">標準語の意味から検索</span>
                 ${
                   state.checkerAiLoading
-                    ? `<span class="translate-engine-badge is-ai is-inline-loading">AIで文脈を確認中…</span>`
+                    ? `<span class="translate-engine-badge is-ai is-inline-loading">判定中…</span>`
                     : ""
                 }
               </div>
@@ -4703,13 +4719,13 @@ function renderChecker() {
           <p class="section-subtitle">
             ${
               analysis.isSentence
-                ? "無料AIを設定するか「AIで詳しく分析」を押すと、文章の文脈まで高精度に判定できます。"
+                ? "「詳しく分析する」を押すか、接続設定を行うと文章の文脈まで判定できます。"
                 : "ひらがなで試すか、下の「さらに調べる・図鑑に登録」から検索できます。"
             }
           </p>
           ${
             state.checkerAiLoading
-              ? `<div style="margin-top:8px;"><span class="translate-engine-badge is-ai is-inline-loading">AIで文脈を確認中…</span></div>`
+              ? `<div style="margin-top:8px;"><span class="translate-engine-badge is-ai is-inline-loading">判定中…</span></div>`
               : ""
           }
         </div>
@@ -4884,10 +4900,10 @@ function renderChecker() {
             showAiBtn
               ? hasFreeAi
                 ? `<button type="button" id="checker-ai-btn" class="btn-secondary checker-util-btn">
-                    AIで詳しく分析
+                    詳しく分析する
                   </button>`
                 : `<button type="button" id="checker-open-ai-settings-btn" class="btn-secondary checker-util-btn">
-                    無料AI設定を開く
+                    接続設定を開く
                   </button>`
               : ""
           }
@@ -5331,7 +5347,7 @@ function renderTranslate() {
   const hasBrowserAi = Boolean(String(state.aiBrowserKey || "").trim());
   const isAiReady = hasServerAi || hasBrowserAi;
 
-  const aiStatusText = isAiReady ? "AI接続中" : "内蔵変換";
+  const aiStatusText = isAiReady ? "高精度モード" : "標準モード";
 
   const targetIsPref = Boolean(
     state.translateTarget &&
@@ -5370,7 +5386,7 @@ function renderTranslate() {
     const detReg = REGION_BY_ID[detectInfo.regionId];
     const detEngineLabel =
       detectInfo.engine && detectInfo.engine.startsWith("ai")
-        ? "AI判定"
+        ? "自動判定"
         : "判定";
     const hasDetectDetail =
       Boolean(detectInfo.reason) ||
@@ -5452,10 +5468,10 @@ function renderTranslate() {
     const isRefining = Boolean(state.translateRefining);
     const badgeCls = usedAi ? "is-ai" : isRefining ? "is-refining" : "";
     const badgeLabel = isRefining
-      ? '<span class="refining-dot" aria-hidden="true"></span>AI仕上げ中…'
+      ? '<span class="refining-dot" aria-hidden="true"></span>変換中…'
       : usedAi
-      ? "AI"
-      : "内蔵";
+      ? "高精度"
+      : "標準";
 
     const detectedSrc = res.detectedSource;
     const detectedReasonLine =
@@ -5738,7 +5754,7 @@ function renderTranslate() {
                 ${escapeHtml(aiStatusText)}
               </span>
               <button type="button" id="translate-ai-settings-toggle" class="icon-action-btn">
-                ${state.aiSettingsOpen ? "閉じる" : "AI設定"}
+                ${state.aiSettingsOpen ? "閉じる" : "接続設定"}
               </button>
             </div>
           </div>
@@ -6661,7 +6677,7 @@ function setupEvents() {
         }
       } catch (err) {
         if (err?.name === "AbortError" || mySeq !== checkerAiSeq) return;
-        state.checkerAiError = err?.message || "AI分析に失敗しました。";
+        state.checkerAiError = err?.message || "詳細分析に失敗しました。";
       } finally {
         if (mySeq === checkerAiSeq) {
           state.checkerAiLoading = false;
