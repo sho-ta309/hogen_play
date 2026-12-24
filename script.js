@@ -71,6 +71,7 @@ const STORAGE_KEYS = {
   quizState: "dialect-map-quiz-state",
   userPrefs: "dialect-map-user-prefs",
   history: "dialect-map-history",
+  checkerAiCache: "dialect-map-checker-ai-cache",
 };
 
 const VALID_THEMES = ["kinari", "aizuri", "coffee", "sumi"];
@@ -311,6 +312,37 @@ function recordTranslateHistory(entry) {
     ...rest,
   ].slice(0, HISTORY_LIMITS.translate);
   saveHistory();
+}
+
+const CHECKER_AI_CACHE_LIMIT = 40;
+const CHECKER_AI_CACHE_TTL_MS = 30 * 24 * 60 * 60 * 1000;
+
+function getCachedCheckerAi(queryText) {
+  const key = String(queryText || "").trim();
+  if (!key) return null;
+  const cache = loadJsonStorage(STORAGE_KEYS.checkerAiCache, {});
+  const entry = cache && typeof cache === "object" ? cache[key] : null;
+  if (!entry || !entry.result || typeof entry.result !== "object") return null;
+  if (Date.now() - (Number(entry.cachedAt) || 0) > CHECKER_AI_CACHE_TTL_MS) {
+    return null;
+  }
+  return entry.result;
+}
+
+function setCachedCheckerAi(queryText, result) {
+  const key = String(queryText || "").trim();
+  if (!key || !result || typeof result !== "object") return;
+  const raw = loadJsonStorage(STORAGE_KEYS.checkerAiCache, {});
+  const cache = raw && typeof raw === "object" ? { ...raw } : {};
+  cache[key] = { result, cachedAt: Date.now() };
+  const keys = Object.keys(cache);
+  if (keys.length > CHECKER_AI_CACHE_LIMIT) {
+    keys.sort((a, b) => (cache[a]?.cachedAt || 0) - (cache[b]?.cachedAt || 0));
+    for (const oldKey of keys.slice(0, keys.length - CHECKER_AI_CACHE_LIMIT)) {
+      delete cache[oldKey];
+    }
+  }
+  saveJsonStorage(STORAGE_KEYS.checkerAiCache, cache);
 }
 
 function recordDictHistory(queryText) {
@@ -3691,10 +3723,29 @@ function longestCommonSubstringLen(a, b) {
   return maxLen;
 }
 
+const SENTENCE_AMBIGUOUS_WORDS = new Set([
+  "今日", "きょう", "いた", "うた", "たま", "いし", "んな", "なん", "けん", "ちゃ",
+  "んだ", "かじ", "せんど", "だから", "あんだ", "いる", "ある", "する", "こと",
+  "もの", "ない", "よい", "いい", "うまい", "こわい", "なおす", "ばか", "だいじ",
+  "さら", "たう", "うそ", "あめ", "はな", "やま", "かわ", "うみ", "そら", "ひと",
+  "とき", "とこ", "うち", "ここ", "そこ", "あれ", "これ", "それ", "あんた",
+]);
+
+function isSentenceQuery(query, inputNorm) {
+  return inputNorm.length >= 9 || /[、。！？!?\s]/.test(String(query || ""));
+}
+
 /**
  * 入力された言葉と1つの登録方言との「類似度（0〜100%）」と一致理由を計算します。
  */
-function computeWordSimilarity(inputNorm, inputFuzzy, inputPhon, wordItem, clauseText = "") {
+function computeWordSimilarity(
+  inputNorm,
+  inputFuzzy,
+  inputPhon,
+  wordItem,
+  clauseText = "",
+  isSentence = false
+) {
   const isSuffixWord = /^[〜~～]/.test(String(wordItem.word || "").trim());
   const candidates = [
     {
@@ -3717,11 +3768,12 @@ function computeWordSimilarity(inputNorm, inputFuzzy, inputPhon, wordItem, claus
   for (const target of candidates) {
     if (!target.norm) continue;
     const isSuffix = isSuffixWord || /^[〜~～]/.test(String(target.raw || "").trim());
+    const cleanRaw = String(target.raw || "").replace(/^[〜~～]+/, "").trim();
 
     let result = null;
     if (inputNorm === target.norm) {
       result = { score: 100, reason: "完全一致" };
-    } else if (inputFuzzy === target.fuzzy) {
+    } else if (!isSentence && inputFuzzy === target.fuzzy) {
       result = { score: 94, reason: "発音・濁音違いでほぼ一致" };
     } else if (isSuffix && inputNorm.length > target.norm.length) {
       // 「〜っち」「〜だべ」等の語尾見出しは、文節末・文末での一致のみ認める（語中誤爆を防止）
@@ -3737,6 +3789,20 @@ function computeWordSimilarity(inputNorm, inputFuzzy, inputPhon, wordItem, claus
               : Math.round(68 + ratio * 16);
           result = { score, reason: "文末・文節末の方言" };
         }
+      }
+    } else if (isSentence) {
+      // 文章モードでは、2文字語の誤爆や濁点無視の文中一致・編集距離の無理やり一致を抑止する
+      if (
+        target.norm.length >= 3 &&
+        !SENTENCE_AMBIGUOUS_WORDS.has(target.norm) &&
+        !SENTENCE_AMBIGUOUS_WORDS.has(cleanRaw) &&
+        inputNorm.includes(target.norm)
+      ) {
+        const ratio = target.norm.length / inputNorm.length;
+        result = {
+          score: Math.round(80 + ratio * 14),
+          reason: "文中に含まれる方言",
+        };
       }
     } else if (
       inputNorm.length >= 2 &&
@@ -3844,6 +3910,7 @@ function analyzeDialectInput(rawText) {
   const inputFuzzy = toFuzzyKana(query);
   const inputPhon = kanaToPhonemes(query);
   const allWords = getAllWords();
+  const isSentence = isSentenceQuery(query, inputNorm);
 
   if (!inputNorm) {
     return null;
@@ -3857,7 +3924,8 @@ function analyzeDialectInput(rawText) {
       inputFuzzy,
       inputPhon,
       item,
-      clauseText
+      clauseText,
+      isSentence
     );
     if (match) {
       similarWords.push({
@@ -4035,6 +4103,7 @@ function analyzeDialectInput(rawText) {
 
   return {
     query,
+    isSentence,
     similarWords: similarWords.slice(0, 9),
     matchedPatterns: matchedPatterns.slice(0, 6),
     meaningMatches: meaningMatches.slice(0, 12),
@@ -4447,9 +4516,26 @@ function renderChecker() {
       `
       : "";
 
-    // 1. 統合判定カード（AI結果がある場合は1枚に統合し、内蔵判定は折りたたみへ）
+    // 1. 統合判定カード（AI結果がある場合は1枚に統合し、文章・低確信度のAI判定待ちでは誤推測を出さない）
+    const deferLocalToAi =
+      state.checkerAiLoading &&
+      !state.checkerAiResult &&
+      (analysis.isSentence || analysis.confidenceLevel !== "high");
+
     let verdictHtml = "";
-    if (state.checkerAiResult) {
+    if (deferLocalToAi) {
+      verdictHtml = `
+        <div class="card checker-ai-waiting-card">
+          <div class="checker-ai-waiting-row">
+            <span class="refining-dot" aria-hidden="true"></span>
+            <span>「${escapeHtml(analysis.query)}」の文脈をAIで判定しています…</span>
+          </div>
+          <p class="section-subtitle" style="margin:0;">
+            文章や複雑な表現は誤判定を防ぐため、AIの分析結果がまとまり次第表示します。
+          </p>
+        </div>
+      `;
+    } else if (state.checkerAiResult) {
       const aiRes = state.checkerAiResult;
       const aiReg = REGION_BY_ID[aiRes.regionId];
       const aiPrefName = PREF_BY_NAME[aiRes.prefecture] ? aiRes.prefecture : "";
@@ -4464,7 +4550,7 @@ function renderChecker() {
           <div class="verdict-top-row">
             <div class="verdict-main-col">
               <div class="dict-tags-group">
-                <span class="translate-engine-badge is-ai">AI分析（確信度 ${escapeHtml(aiRes.confidence || "中")}）</span>
+                <span class="translate-engine-badge is-ai">${aiRes.fromCache ? "AI分析・記憶済" : "AI分析"}（確信度 ${escapeHtml(aiRes.confidence || "中")}）</span>
               </div>
               <h3 class="verdict-region-title">
                 「${escapeHtml(analysis.query)}」は
@@ -4609,9 +4695,17 @@ function renderChecker() {
     } else {
       verdictHtml = `
         <div class="card checker-section-card">
-          <h3 class="section-title">一致する方言候補が見つかりませんでした</h3>
+          <h3 class="section-title">${
+            analysis.isSentence
+              ? "この文章から明確な方言特徴を特定できませんでした"
+              : "一致する方言候補が見つかりませんでした"
+          }</h3>
           <p class="section-subtitle">
-            ひらがなで試すか、下の「さらに調べる・図鑑に登録」から検索できます。
+            ${
+              analysis.isSentence
+                ? "無料AIを設定するか「AIで詳しく分析」を押すと、文章の文脈まで高精度に判定できます。"
+                : "ひらがなで試すか、下の「さらに調べる・図鑑に登録」から検索できます。"
+            }
           </p>
           ${
             state.checkerAiLoading
@@ -4804,7 +4898,9 @@ function renderChecker() {
       </div>
     `;
 
-    resultHtml = `${verdictHtml}${similarHtml}${meaningHtml}${wiktResultHtml}${utilityBarHtml}`;
+    resultHtml = deferLocalToAi
+      ? `${verdictHtml}${utilityBarHtml}`
+      : `${verdictHtml}${similarHtml}${meaningHtml}${wiktResultHtml}${utilityBarHtml}`;
   }
 
   container.innerHTML = `
@@ -6560,6 +6656,7 @@ function setupEvents() {
         if (mySeq !== checkerAiSeq || state.checkerQuery !== targetQuery) return;
         state.checkerAiResult = result;
         if (result) {
+          setCachedCheckerAi(targetQuery, result);
           recordCheckerHistory(targetQuery, result);
         }
       } catch (err) {
@@ -6593,8 +6690,30 @@ function setupEvents() {
       const res = state.checkerQuery
         ? analyzeDialectInput(state.checkerQuery)
         : null;
+      const cachedAi = state.checkerQuery
+        ? getCachedCheckerAi(state.checkerQuery)
+        : null;
+      if (cachedAi) {
+        state.checkerAiResult = { ...cachedAi, fromCache: true };
+        recordCheckerHistory(state.checkerQuery, cachedAi);
+        renderChecker();
+        return;
+      }
+
+      const hasFreeAi =
+        state.aiServerConfigured || Boolean(String(state.aiBrowserKey || "").trim());
+      const isShortExactMatch =
+        state.checkerQuery.length <= 6 &&
+        res &&
+        res.bestWord &&
+        res.bestWord.score === 100;
+      const shouldAutoAi = Boolean(state.checkerQuery) && hasFreeAi && !isShortExactMatch;
+
       if (state.checkerQuery) {
         recordCheckerHistory(state.checkerQuery, res);
+      }
+      if (shouldAutoAi) {
+        state.checkerAiLoading = true;
       }
       renderChecker();
 
@@ -6603,17 +6722,10 @@ function setupEvents() {
           res &&
           ((res.bestWord && res.bestWord.score >= 94) ||
             res.meaningMatches.length > 0);
-        if (!hasStrongLocalMatch) {
+        if (!hasStrongLocalMatch && !res?.isSentence) {
           searchWiktionaryLive(state.checkerQuery);
         }
-        const hasFreeAi =
-          state.aiServerConfigured || Boolean(String(state.aiBrowserKey || "").trim());
-        const isShortExactMatch =
-          state.checkerQuery.length <= 6 &&
-          res &&
-          res.bestWord &&
-          res.bestWord.score === 100;
-        if (hasFreeAi && !isShortExactMatch) {
+        if (shouldAutoAi) {
           runCheckerAiAnalysis();
         }
       }

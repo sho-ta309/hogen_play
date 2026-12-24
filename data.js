@@ -2253,6 +2253,16 @@ const DIALECT_PATTERNS = [
   { pattern: "やんか", regionId: "kansai", label: "〜やんか", position: "end", matchRegex: /やんか(?:ぁ|な|ね)?(?=[\s、。！？!?,.]|$)/, weightBonus: 14, note: "関西圏で「〜じゃないか」と念押しする語尾" },
   { pattern: "だっせ", regionId: "kansai", label: "〜だっせ", position: "end", matchRegex: /だっせ(?=[\s、。！？!?,.]|$)/, weightBonus: 16, note: "大阪（河内・船場など）で使われる「〜ですよ」を表す表現" },
   { pattern: "どないしたん", regionId: "kansai", label: "〜したん／なんや", position: "end", matchRegex: /(?:どないしたん|なんやねん|なんやそれ|なにしてんねん|何してんねん|あほちゃうか|しばくぞ)/, weightBonus: 18, note: "関西圏でよく使われる定型の問いかけ・ツッコミ表現" },
+  { pattern: "てんけど", regionId: "kansai", label: "〜てんけど／ねんけど", matchRegex: /(?:てん|ねん|しとん|しとったん)けど/, weightBonus: 14, note: "関西圏で会話をつなぐ「〜したんだけど／〜なんだけど」の表現" },
+  { pattern: "がな", regionId: "kansai", label: "〜がな", position: "end", matchRegex: /(?:ない|やん|ん|だ|や|る|た|い|す|ま)がな(?=[\s、。！？!?,.]|$)/, weightBonus: 16, note: "関西圏で念押し・ツッコミを表す語尾（〜じゃないか／〜だよ）" },
+  { pattern: "よし", regionId: "kansai", label: "〜よし", position: "end", matchRegex: /(?:行き|いき|食べ|たべ|見|み|し|来|き|やり|待ち|寝|起き|帰り)よし(?=[\s、。！？!?,.]|$)/, weightBonus: 16, note: "京都・大阪など関西で「〜しなさい／〜していきなさい」を表す柔らかい命令・勧め" },
+  { pattern: "かて", regionId: "kansai", label: "〜かて", matchRegex: /(?:言うた|ゆうた|した|行った|見た|食べた|それ|あんた|うち|わし)かて/, weightBonus: 14, note: "関西圏で「〜だって／〜ても」を意味する助詞" },
+  { pattern: "しゃあない", regionId: "kansai", label: "しゃあない", weightBonus: 14, note: "関西圏で「仕方がない」を意味する表現" },
+  { pattern: "しんどい", regionId: "kansai", label: "しんどい", matchRegex: /しんど(?:い|く|かっ|さ|なる|う)/, weightBonus: 8, note: "関西から広まった「疲れた・つらい」を表す表現" },
+  { pattern: "行こか", regionId: "kansai", label: "〜行こか／食べよか", position: "end", matchRegex: /(?:行こ|いこ|食べよ|たべよ|しよ|みよ|帰ろ|かえろ|飲も|のも)か(?=[\s、。！？!?,.]|$)/, weightBonus: 8, note: "関西圏でよく使われる勧誘表現（〜しようか）" },
+  { pattern: "んと", regionId: "kansai", label: "〜んと（〜しないと）", matchRegex: /(?:帰ら|かえら|行か|いか|せ|食べ|たべ|やら|言わ|見)んと(?:あかん|怒られ|間に合|いけん|だめ)/, weightBonus: 12, note: "関西・西日本で「〜しないと（ダメ・怒られる）」を表す否定条件の表現" },
+  { pattern: "はよう", regionId: "kansai", label: "はよう", matchRegex: /(?:^|[\s、。！？!?,.])はよ(?:う|ぉ)?(?:せ|し|行|い|帰|かえ|来|こ|食|たべ|寝)/, weightBonus: 12, note: "関西・西日本で「早く」を意味する表現" },
+  { pattern: "そんなん", regionId: "kansai", label: "そんなん／こんなん", matchRegex: /(?:そんなん|こんなん|あんなん|どんなん)/, weightBonus: 12, note: "関西圏で「そんなの／こんなの」を表す表現" },
 
   // 中国
   { pattern: "じゃけぇ", regionId: "chugoku", label: "〜じゃけぇ", position: "end", matchRegex: /じゃけ(?:ぇ|え)(?:な|ね|よ)?(?=[\s、。！？!?,.]|$)/, weightBonus: 18, note: "広島・山口など山陽地方を代表する理由の語尾（〜だから）" },
@@ -2265,6 +2275,7 @@ const DIALECT_PATTERNS = [
   { pattern: "だんだん", regionId: "chugoku", label: "だんだん", matchRegex: /(?:^|[\s、。！？!?,.])だんだん(?:ね|な|です|ございます)?(?=[\s、。！？!?,.]|$)/, weightBonus: 10, note: "島根（出雲地方）で使われる感謝の挨拶（ありがとう）" },
   { pattern: "たう", regionId: "chugoku", label: "たう／たわん", matchRegex: /(?:手が|そこに|まで)?たわ(?:ん|ない)|(?<![あ-ん])たう(?=[\s、。！？!?,.]|$)/, weightBonus: 8, note: "広島・岡山など中国地方で「（手が）届く」を意味する動詞" },
   { pattern: "じゃろ", regionId: "chugoku", label: "〜じゃろ", position: "end", matchRegex: /じゃろ(?:う|ぉ|が|な|ね|ぅ)?(?=[\s、。！？!?,.]|$)/, weightBonus: 12, note: "広島・岡山・山口などで「〜だろう」を表す推量の語尾" },
+  { pattern: "てみ", regionId: "chugoku", label: "〜てみ", matchRegex: /(?:食べ|たべ|見|み|行っ|いっ|やっ|聞い|飲ん)てみ(?:ぃ|い)?(?=[\s、。！？!?,.]|$)/, weightBonus: 8, note: "中国・四国など西日本で「〜してみて」を表す勧誘表現" },
 
   // 四国
   { pattern: "やき", regionId: "shikoku", label: "〜やき", position: "end", matchRegex: /(?:や|だ|る|た|い|ん|ない|じゃ)?やき(?:ね|な|に|え|よ)?(?=[\s、。！？!?,.]|$)/, weightBonus: 14, note: "高知（土佐弁）で「〜だから」を表す理由の語尾" },
@@ -2272,7 +2283,7 @@ const DIALECT_PATTERNS = [
   { pattern: "よる", regionId: "shikoku", label: "〜よる", position: "end", matchRegex: /(?:降り|食べ|飲み|行き|言い|やり|見|し|き|走り|歩き|待ち|書き|読み|鳴り|吹き|遊び|寝|起き|話し|働き|帰り)よる(?:けん|わ|ぞ|よ|ね|な|ん)?(?=[\s、。！？!?,.]|$)/, weightBonus: 14, note: "四国・中国地方で「今〜している最中」を表す進行形" },
   { pattern: "でないで", regionId: "shikoku", label: "〜でないで", position: "end", matchRegex: /でないで(?=[\s、。！？!?,.]|$)/, weightBonus: 18, note: "徳島（阿波弁）で「〜じゃないか」を表す特徴的な語尾" },
   { pattern: "こじゃんと", regionId: "shikoku", label: "こじゃんと", weightBonus: 18, note: "高知（土佐弁）で「思いっきり・たっぷりと」を表す副詞" },
-  { pattern: "けん", regionId: "shikoku", label: "〜けん", position: "end", matchRegex: /(?<!し|じ|み|い|お|ち|は|せ|や|り|か|さ|た|な|ま|ら|わ|ほ|と|に|の|ふ|へ|も|ゆ|よ|れ|ろ|ん|き|け|す|つ|ぬ|る|ぱ|び|ぶ|べ|ぼ|が|ぎ|ぐ|げ|ご|ざ|ず|ぜ|ぞ|だ|づ|で|ど)(?:や|だ|じゃ|る|た|い|ん|ない|よる|とる|ちょる|っ|し)けん(?:な|ね|よ|さ|ぞ)?(?=[\s、。！？!?,.]|$)/, weightBonus: 10, note: "四国・九州・中国地方で広く使われる理由の語尾（〜だから）" },
+  { pattern: "けん", regionId: "shikoku", label: "〜けん", position: "end", matchRegex: /(?:や|だ|じゃ|る|た|ない|よる|とる|ちょる|っ|おいしい|うまい|さむい|あつい|たかい|やすい|ひろい|せまい|つよい|よわい|はやい|おそい|すごい|いい|よい|わるい|かわいい|たのしい|うれしい|かなしい|さびしい|むずかしい|やさしい|いそがしい|しんどい|ねむい|だるい|いたい|こわい|つらい|おもい|かるい|ながい|みじかい|おおきい|ちいさい|あたらしい|ふるい|近い|遠い|高い|安い|寒い|暑い|旨い|美味い|多い|少ない)けん(?:な|ね|よ|さ|ぞ)?(?=[\s、。！？!?,.]|$)/, weightBonus: 10, note: "四国・九州・中国地方で広く使われる理由の語尾（〜だから）" },
   { pattern: "まっこと", regionId: "shikoku", label: "まっこと", weightBonus: 16, note: "高知（土佐弁）で「本当に・まったく」を表す副詞" },
   { pattern: "やけん", regionId: "shikoku", label: "〜やけん", position: "end", matchRegex: /やけん(?:な|ね|よ|ぞ)?(?=[\s、。！？!?,.]|$)/, weightBonus: 16, note: "愛媛・香川・徳島など四国で広く使われる理由の語尾（〜だから）" },
   { pattern: "なんしょん", regionId: "shikoku", label: "なんしょん", weightBonus: 16, note: "香川（讃岐弁）・愛媛などで「何をしているの？」を表す表現" },
@@ -2294,6 +2305,10 @@ const DIALECT_PATTERNS = [
   { pattern: "じゃっど", regionId: "kyushu", label: "〜じゃっど", position: "end", matchRegex: /(?:じゃっど|ごわんど|もす|じゃんど)(?=[\s、。！？!?,.]|$)/, weightBonus: 18, note: "鹿児島（薩摩弁）を代表する断定の語尾" },
   { pattern: "せからしか", regionId: "kyushu", label: "せからしか", weightBonus: 16, note: "福岡・長崎・佐賀など九州北部で「うるさい・煩わしい」を意味する表現" },
   { pattern: "むしゃんよか", regionId: "kyushu", label: "むしゃんよか", weightBonus: 18, note: "熊本で「かっこいい・凛々しい」を意味する表現" },
+  { pattern: "とよ", regionId: "kyushu", label: "〜とよ", position: "end", matchRegex: /(?:た|る|い|ん|っ|だ|や|とっ|しよっ|よっ)とよ(?=[\s、。！？!?,.]|$)/, weightBonus: 18, note: "福岡（博多弁）など九州北部で「〜なんだよ／〜だよ」を表す語尾" },
+  { pattern: "とった", regionId: "kyushu", label: "〜とった", matchRegex: /(?:行っ|いっ|待っ|まっ|食べ|たべ|見|み|し|言っ|寝|起き|座っ|立っ|乗っ|走っ|遊ん)とった(?:ん|と|ばい|たい|よ|ね|ろ)?/, weightBonus: 16, note: "九州・西日本で「〜していた」を表す表現" },
+  { pattern: "とる", regionId: "kyushu", label: "〜とる", position: "end", matchRegex: /(?:し|い|き|み|たべ|っ|ん|待っ|行っ)とる(?:と|ばい|たい|よ|けん|ん)?(?=[\s、。！？!?,.]|$)/, weightBonus: 10, note: "九州・西日本で「〜している」を表す進行・状態表現" },
+  { pattern: "ちゃけど", regionId: "kyushu", label: "〜ちゃけど", matchRegex: /ちゃけど/, weightBonus: 14, note: "九州（福岡・大分・宮崎など）で「〜なんだけど」を表す接続表現" },
 
   // 琉球・沖縄
   { pattern: "やさ", regionId: "ryukyu", label: "〜やさ", position: "end", matchRegex: /(?:る|い|だ|や|ん|た|な|ない|し|るん)?やさ(?:ぁ|ね|よ)?(?=[\s、。！？!?,.]|$)/, weightBonus: 12, note: "沖縄で「〜だね・〜だよ」を表す柔らかい語尾" },
