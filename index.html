@@ -10,13 +10,13 @@
       href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;800&family=Shippori+Mincho:wght@600;700;800&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="./style.css?v=20261224-1" />
+    <link rel="stylesheet" href="./style.css?v=20261225-1" />
     <!-- マスターデータ・47都道府県SVGパス・変換エンジンを読み込み、次にアプリ本体（script.js）を読み込みます -->
-    <script src="./data.js?v=20261224-1" defer></script>
-    <script src="./japan-map-paths.js?v=20261224-1" defer></script>
-    <script src="./wiktionary-data.js?v=20261224-1" defer></script>
-    <script src="./translator.js?v=20261224-1" defer></script>
-    <script src="./script.js?v=20261224-1" defer></script>
+    <script src="./data.js?v=20261225-1" defer></script>
+    <script src="./japan-map-paths.js?v=20261225-1" defer></script>
+    <script src="./wiktionary-data.js?v=20261225-1" defer></script>
+    <script src="./translator.js?v=20261225-1" defer></script>
+    <script src="./script.js?v=20261225-1" defer></script>
   </head>
   <body>
     <div class="app-shell">
@@ -98,10 +98,13 @@
         <!-- ==================== 主画面：方言変換 ==================== -->
         <section id="tab-translate" class="page-section translate-page-wrap" aria-label="方言変換画面" hidden>
           <div class="page-topbar">
-            <button type="button" class="back-home-btn" data-go-home>
-              ← ホームへ戻る
-            </button>
-            <span class="page-topbar-title">方言変換</span>
+            <div class="page-topbar-head">
+              <button type="button" class="back-home-btn" data-go-home>
+                ← 目次
+              </button>
+              <span class="page-topbar-title">方言変換</span>
+            </div>
+            <p class="page-purpose-lead">文章を入力して、好きな都道府県・地区の方言に変換します。</p>
           </div>
 
           <div id="translate-container"></div>
@@ -115,10 +118,13 @@
           hidden
         >
           <div class="page-topbar">
-            <button type="button" class="back-home-btn" data-go-home>
-              ← ホームへ戻る
-            </button>
-            <span class="page-topbar-title">方言判定</span>
+            <div class="page-topbar-head">
+              <button type="button" class="back-home-btn" data-go-home>
+                ← 目次
+              </button>
+              <span class="page-topbar-title">方言判定</span>
+            </div>
+            <p class="page-purpose-lead">聞いた言葉やフレーズから、使われている地域と意味を調べます。</p>
           </div>
 
           <div id="checker-container"></div>
@@ -127,13 +133,16 @@
         <!-- ==================== 副画面2：日本地図（方言マップ） ==================== -->
         <section id="tab-map" class="page-section" aria-label="方言マップ画面" hidden>
           <div class="page-topbar">
-            <button type="button" class="back-home-btn" data-go-home>
-              ← ホームへ戻る
-            </button>
-            <button type="button" id="map-return-quiz-btn" class="back-quiz-btn" hidden>
-              ← クイズ結果へ戻る
-            </button>
-            <span class="page-topbar-title">日本地図</span>
+            <div class="page-topbar-head">
+              <button type="button" class="back-home-btn" data-go-home>
+                ← 目次
+              </button>
+              <button type="button" id="map-return-quiz-btn" class="back-quiz-btn" hidden>
+                ← クイズ結果へ戻る
+              </button>
+              <span class="page-topbar-title">日本地図</span>
+            </div>
+            <p class="page-purpose-lead">地方 → 都道府県 → 地区の順に選んで、地域ごとの方言をたどります。</p>
           </div>
 
           <div id="map-workspace" class="map-workspace">
@@ -236,102 +245,104 @@
           hidden
         >
           <div class="page-topbar">
-            <button type="button" class="back-home-btn" data-go-home>
-              ← ホームへ戻る
-            </button>
-            <span class="page-topbar-title">言葉図鑑</span>
+            <div class="page-topbar-head">
+              <button type="button" class="back-home-btn" data-go-home>
+                ← 目次
+              </button>
+              <span class="page-topbar-title">言葉図鑑</span>
+            </div>
+            <p class="page-purpose-lead">全国の方言をキーワードや地域で絞り込んで探せます。</p>
           </div>
 
-          <div class="card dictionary-hero">
-            <div class="dictionary-hero-top">
-              <div>
-                <h2 class="section-title">日本の方言図鑑</h2>
-              </div>
-              <div class="progress-summary">
+          <div class="card dict-search-card">
+            <div class="dict-search-top">
+              <label for="dialect-search" class="filter-label dict-search-heading">キーワード検索</label>
+              <div class="dict-compact-progress">
                 <span id="dict-progress-count" class="progress-count">
                   0 / 959 語チェック済み
                 </span>
                 <span id="dict-progress-percent" class="progress-percent">0%</span>
+                <div class="progress-track dict-slim-track" aria-hidden="true">
+                  <div
+                    id="dict-progress-fill"
+                    class="progress-fill"
+                    style="width: 0%"
+                  ></div>
+                </div>
               </div>
             </div>
-            <div class="progress-track" aria-hidden="true">
-              <div
-                id="dict-progress-fill"
-                class="progress-fill"
-                style="width: 0%"
-              ></div>
-            </div>
-          </div>
 
-          <!-- 検索・絞り込みツールバー -->
-          <div class="card filter-toolbar">
-            <div class="filter-group filter-search-wide">
-              <label for="dialect-search" class="filter-label">
-                キーワード検索
-              </label>
-              <input
-                id="dialect-search"
-                type="text"
-                class="text-input"
-                placeholder="例：なまら、津軽、片付ける、北海道..."
-              />
-            </div>
+            <input
+              id="dialect-search"
+              type="text"
+              class="text-input techo-focus-input"
+              placeholder="例：なまら、津軽、ありがとう、北海道..."
+            />
 
-            <div class="filter-group">
-              <label for="region-select" class="filter-label">
-                方言区画（10分類）
-              </label>
-              <select id="region-select" class="select-input"></select>
-            </div>
+            <details id="dict-filter-disclosure" class="ui-disclosure dict-filter-disclosure">
+              <summary class="ui-disclosure-summary">
+                <span class="disclosure-when-closed">地域・カテゴリ・学習状況で絞り込む</span>
+                <span class="disclosure-when-open">絞り込みを閉じる</span>
+                <span id="dict-active-filter-badge" class="dict-active-filter-badge" hidden>絞り込み中</span>
+              </summary>
+              <div class="ui-disclosure-body dict-filter-grid">
+                <div class="filter-group">
+                  <label for="region-select" class="filter-label">
+                    方言区画（10分類）
+                  </label>
+                  <select id="region-select" class="select-input"></select>
+                </div>
 
-            <div class="filter-group">
-              <label for="pref-select" class="filter-label">
-                都道府県（47都道府県）
-              </label>
-              <select id="pref-select" class="select-input"></select>
-            </div>
+                <div class="filter-group">
+                  <label for="pref-select" class="filter-label">
+                    都道府県（47都道府県）
+                  </label>
+                  <select id="pref-select" class="select-input"></select>
+                </div>
 
-            <div class="filter-group">
-              <label for="subarea-select" class="filter-label">
-                地区（〇〇地区）
-              </label>
-              <select id="subarea-select" class="select-input" disabled></select>
-            </div>
+                <div class="filter-group">
+                  <label for="subarea-select" class="filter-label">
+                    地区（〇〇地区）
+                  </label>
+                  <select id="subarea-select" class="select-input" disabled></select>
+                </div>
 
-            <div class="filter-group">
-              <label for="category-select" class="filter-label">
-                カテゴリ
-              </label>
-              <select id="category-select" class="select-input"></select>
-            </div>
+                <div class="filter-group">
+                  <label for="category-select" class="filter-label">
+                    カテゴリ
+                  </label>
+                  <select id="category-select" class="select-input"></select>
+                </div>
 
-            <div class="filter-group filter-status-wide">
-              <span class="filter-label">学習ステータス</span>
-              <div
-                id="status-pills"
-                class="status-pills"
-                role="group"
-                aria-label="学習ステータス"
-              >
-                <button
-                  type="button"
-                  class="status-pill is-active"
-                  data-status="all"
-                >
-                  すべて
-                </button>
-                <button type="button" class="status-pill" data-status="checked">
-                  覚えた
-                </button>
-                <button
-                  type="button"
-                  class="status-pill"
-                  data-status="unchecked"
-                >
-                  まだ
-                </button>
+                <div class="filter-group filter-status-wide">
+                  <span class="filter-label">学習ステータス</span>
+                  <div
+                    id="status-pills"
+                    class="status-pills"
+                    role="group"
+                    aria-label="学習ステータス"
+                  >
+                    <button
+                      type="button"
+                      class="status-pill is-active"
+                      data-status="all"
+                    >
+                      すべて
+                    </button>
+                    <button type="button" class="status-pill" data-status="checked">
+                      覚えた
+                    </button>
+                    <button
+                      type="button"
+                      class="status-pill"
+                      data-status="unchecked"
+                    >
+                      まだ
+                    </button>
+                  </div>
+                </div>
               </div>
-            </div>
+            </details>
           </div>
 
           <div class="result-count-bar">
@@ -360,10 +371,13 @@
           hidden
         >
           <div class="page-topbar">
-            <button type="button" class="back-home-btn" data-go-home>
-              ← ホームへ戻る
-            </button>
-            <span class="page-topbar-title">四択問答</span>
+            <div class="page-topbar-head">
+              <button type="button" class="back-home-btn" data-go-home>
+                ← 目次
+              </button>
+              <span class="page-topbar-title">四択問答</span>
+            </div>
+            <p class="page-purpose-lead">意味・区画・都道府県の4択クイズで方言を楽しく覚えましょう。</p>
           </div>
 
           <div class="quiz-page">
@@ -379,10 +393,13 @@
           hidden
         >
           <div class="page-topbar">
-            <button type="button" class="back-home-btn" data-go-home>
-              ← ホームへ戻る
-            </button>
-            <span class="page-topbar-title">語彙追加・外部連携</span>
+            <div class="page-topbar-head">
+              <button type="button" class="back-home-btn" data-go-home>
+                ← 目次
+              </button>
+              <span class="page-topbar-title">語彙追加・外部連携</span>
+            </div>
+            <p class="page-purpose-lead">新しい方言の登録や、CSV・スプレッドシートからの取り込みができます。</p>
           </div>
 
           <div id="manage-container"></div>

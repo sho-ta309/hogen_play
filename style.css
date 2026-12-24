@@ -848,11 +848,25 @@ textarea {
 
 .page-topbar {
   display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+  padding-bottom: 11px;
+  border-bottom: 1.5px solid var(--border-strong);
+}
+
+.page-topbar-head {
+  display: flex;
   align-items: center;
   gap: 12px;
   flex-wrap: wrap;
-  padding-bottom: 10px;
-  border-bottom: 1px solid var(--border-color);
+}
+
+.page-purpose-lead {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  line-height: 1.5;
 }
 
 .back-home-btn {
@@ -897,10 +911,10 @@ textarea {
 
 .page-topbar-title {
   font-family: var(--font-heading);
-  font-size: 0.96rem;
+  font-size: 1.16rem;
   font-weight: 800;
-  letter-spacing: 0.04em;
-  color: var(--text-muted);
+  letter-spacing: 0.05em;
+  color: var(--primary);
 }
 
 /* ---------------- ホーム画面（扉・罫線目次ページ） ---------------- */
@@ -4378,6 +4392,311 @@ textarea {
 
   .word-modal-dialog {
     padding: 18px 16px;
+  }
+}
+
+/* ---------------- 視認性・操作階層ユーティリティ（目的・入力欄・ボタン整理） ---------------- */
+
+.techo-focus-input {
+  border: 1.5px solid var(--border-strong) !important;
+  background-color: var(--bg-card) !important;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.04);
+  transition: border-color 0.14s ease, box-shadow 0.14s ease;
+}
+
+.techo-focus-input:focus {
+  outline: none;
+  border-color: var(--accent) !important;
+  box-shadow: 0 0 0 3px var(--accent-bg);
+}
+
+.spread-step-heading {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.step-badge {
+  width: 20px;
+  height: 20px;
+  flex: 0 0 20px;
+  border-radius: 50%;
+  background-color: var(--primary);
+  color: var(--on-primary);
+  font-size: 0.72rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
+.route-field-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.route-field-label {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.spread-output-actions {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+  padding-top: 2px;
+}
+
+.translate-out-btn {
+  flex: 0 0 auto;
+  min-width: auto;
+  padding: 5px 11px;
+  font-size: 0.78rem;
+}
+
+.translate-output-box {
+  font-size: 1.18rem;
+  padding: 14px 16px;
+}
+
+.subarea-card-detail {
+  margin-top: 2px;
+}
+
+.checker-input-label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 0.84rem;
+  color: var(--primary);
+}
+
+.verdict-main-col {
+  flex: 1 1 280px;
+  min-width: 0;
+}
+
+.verdict-primary-btn {
+  flex: 0 0 auto;
+  min-width: 158px;
+}
+
+.verdict-secondary-btn {
+  flex: 0 0 auto;
+  min-width: 112px;
+}
+
+.is-inline-loading {
+  font-size: 0.7rem;
+  padding: 2px 8px;
+}
+
+.similar-word-card.is-compact-card {
+  gap: 6px;
+  padding: 12px 14px;
+}
+
+.compact-card-hint {
+  margin-top: auto;
+  padding-top: 4px;
+  font-size: 0.73rem;
+  font-weight: 700;
+  color: var(--text-light);
+  text-align: right;
+}
+
+.similar-word-card.is-compact-card:hover .compact-card-hint {
+  color: var(--accent);
+}
+
+.checker-utility-bar {
+  padding: 13px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  background-color: var(--bg-elevated);
+}
+
+.checker-utility-head {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.checker-utility-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.checker-util-btn {
+  flex: 0 0 auto;
+  min-width: auto;
+  padding: 6px 12px;
+  font-size: 0.8rem;
+}
+
+.dict-search-card {
+  padding: 15px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.dict-search-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.dict-search-heading {
+  font-size: 0.86rem;
+  color: var(--primary);
+}
+
+.dict-compact-progress {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.76rem;
+  color: var(--text-muted);
+}
+
+.dict-slim-track {
+  width: 92px;
+  height: 6px;
+}
+
+.dict-filter-disclosure {
+  padding-top: 2px;
+}
+
+.dict-filter-grid {
+  margin-top: 10px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  padding: 12px;
+  border-radius: var(--radius-md);
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border-color);
+}
+
+.dict-filter-grid .filter-status-wide {
+  grid-column: 1 / -1;
+}
+
+.dict-active-filter-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background-color: var(--accent-bg);
+  color: var(--accent);
+  border: 1px solid var(--accent);
+  font-size: 0.68rem;
+  font-weight: 800;
+}
+
+.dict-card-tap-hint {
+  font-size: 0.74rem;
+  color: var(--text-light);
+}
+
+.review-title-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.review-status-pill {
+  width: 22px;
+  height: 22px;
+  flex: 0 0 22px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.86rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.review-status-pill.is-correct {
+  background-color: var(--success);
+  color: var(--on-primary);
+}
+
+.review-status-pill.is-wrong {
+  background-color: var(--danger);
+  color: var(--on-primary);
+}
+
+.manage-essential-box {
+  padding: 14px 16px;
+  border-radius: var(--radius-md);
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border-strong);
+  border-left: 3px solid var(--primary);
+}
+
+.manage-essential-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.manage-optional-disclosure {
+  padding: 4px 0;
+}
+
+@media (max-width: 960px) {
+  .dict-filter-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .manage-essential-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .route-field-group {
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 3px;
+  }
+
+  .spread-output-actions .translate-out-btn {
+    flex: 1 1 auto;
+  }
+
+  .checker-utility-bar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .checker-utility-actions .checker-util-btn {
+    flex: 1 1 auto;
+  }
+
+  .dict-filter-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .dict-slim-track {
+    display: none;
   }
 
   .region-score-item {
