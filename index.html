@@ -10,72 +10,88 @@
       href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;800&family=Shippori+Mincho:wght@600;700;800&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="./style.css?v=20261218-5" />
+    <link rel="stylesheet" href="./style.css?v=20261224-1" />
     <!-- マスターデータ・47都道府県SVGパス・変換エンジンを読み込み、次にアプリ本体（script.js）を読み込みます -->
-    <script src="./data.js?v=20261218-5" defer></script>
-    <script src="./japan-map-paths.js?v=20261218-5" defer></script>
-    <script src="./wiktionary-data.js?v=20261218-5" defer></script>
-    <script src="./translator.js?v=20261218-5" defer></script>
-    <script src="./script.js?v=20261218-5" defer></script>
+    <script src="./data.js?v=20261224-1" defer></script>
+    <script src="./japan-map-paths.js?v=20261224-1" defer></script>
+    <script src="./wiktionary-data.js?v=20261224-1" defer></script>
+    <script src="./translator.js?v=20261224-1" defer></script>
+    <script src="./script.js?v=20261224-1" defer></script>
   </head>
   <body>
     <div class="app-shell">
-      <!-- ==================== 活版手帖マストヘッド ==================== -->
-      <header class="app-header">
-        <div class="masthead-colophon">
-          <span id="colophon-meta-text" class="colophon-meta">47都道府県・178地区 ことば組版</span>
-          <div
-            id="theme-switcher"
-            class="edition-switcher"
-            role="group"
-            aria-label="紙面の色調を切り替え"
-          >
-            <span class="edition-label">紙面：</span>
-            <button type="button" class="theme-btn edition-btn is-active" data-theme-choice="kinari">生成り</button>
-            <button type="button" class="theme-btn edition-btn" data-theme-choice="aizuri">藍摺</button>
-            <button type="button" class="theme-btn edition-btn" data-theme-choice="coffee">珈琲</button>
-            <button type="button" class="theme-btn edition-btn" data-theme-choice="sumi">墨夜</button>
-          </div>
+      <div class="notebook-book">
+        <!-- 背表紙・糸綴じステッチ装飾 -->
+        <div class="notebook-spine" aria-hidden="true">
+          <span class="spine-stitch"></span>
+          <span class="spine-band is-top"></span>
+          <span class="spine-band is-bottom"></span>
         </div>
 
-        <div class="masthead-main">
-          <button type="button" id="brand-btn" class="brand-button">
-            <span class="brand-seal" aria-hidden="true">言</span>
-            <span class="brand-text-group">
-              <span class="brand-title">方言手帖</span>
-              <span class="brand-rule" aria-hidden="true"></span>
-              <span class="brand-subtitle">にほん方言変換</span>
-            </span>
-          </button>
+        <!-- 方眼紙面・小口・しおり紐を含む手帳本体 -->
+        <div class="notebook-paper">
+          <div class="notebook-ribbon" aria-hidden="true"></div>
 
-          <nav class="nav-tabs" aria-label="メインメニュー">
-            <button type="button" class="nav-tab is-active" data-tab="home">
-              <span>ホーム</span>
-            </button>
-            <button type="button" class="nav-tab is-primary-tab" data-tab="translate">
-              <span>方言変換</span>
-            </button>
-            <button type="button" class="nav-tab" data-tab="checker">
-              <span>方言判定</span>
-            </button>
-            <button type="button" class="nav-tab" data-tab="map">
-              <span>日本地図</span>
-            </button>
-            <button type="button" class="nav-tab" data-tab="dictionary">
-              <span>言葉図鑑</span>
-              <span id="header-checked-badge" class="nav-badge">0/959</span>
-            </button>
-            <button type="button" class="nav-tab" data-tab="quiz">
-              <span>四択問答</span>
-            </button>
-            <button type="button" class="nav-tab" data-tab="manage">
-              <span>語彙追加</span>
-            </button>
-          </nav>
-        </div>
-      </header>
+          <!-- ==================== 手帖ランニングヘッダー & インデックスタブ ==================== -->
+          <header class="app-header">
+            <div class="masthead-colophon">
+              <div class="colophon-left">
+                <span id="notebook-date-stamp" class="notebook-date-stamp">2026.12.24 THU</span>
+                <span id="notebook-folio-label" class="notebook-folio-label">P.01 目次</span>
+                <span id="colophon-meta-text" class="colophon-meta">47都道府県・178地区 ことば組版</span>
+              </div>
+              <div
+                id="theme-switcher"
+                class="edition-switcher"
+                role="group"
+                aria-label="表紙と紙面の色調を切り替え"
+              >
+                <span class="edition-label">表紙・紙面：</span>
+                <button type="button" class="theme-btn edition-btn is-active" data-theme-choice="kinari">生成り</button>
+                <button type="button" class="theme-btn edition-btn" data-theme-choice="aizuri">藍摺</button>
+                <button type="button" class="theme-btn edition-btn" data-theme-choice="coffee">珈琲</button>
+                <button type="button" class="theme-btn edition-btn" data-theme-choice="sumi">墨夜</button>
+              </div>
+            </div>
 
-      <main class="main-container">
+            <div class="masthead-main">
+              <button type="button" id="brand-btn" class="brand-button">
+                <span class="brand-seal" aria-hidden="true">言</span>
+                <span class="brand-text-group">
+                  <span class="brand-title">方言手帖</span>
+                  <span class="brand-rule" aria-hidden="true"></span>
+                  <span class="brand-subtitle">にほん方言変換</span>
+                </span>
+              </button>
+
+              <nav class="nav-tabs" aria-label="メインメニュー">
+                <button type="button" class="nav-tab is-active" data-tab="home">
+                  <span>ホーム</span>
+                </button>
+                <button type="button" class="nav-tab is-primary-tab" data-tab="translate">
+                  <span>方言変換</span>
+                </button>
+                <button type="button" class="nav-tab" data-tab="checker">
+                  <span>方言判定</span>
+                </button>
+                <button type="button" class="nav-tab" data-tab="map">
+                  <span>日本地図</span>
+                </button>
+                <button type="button" class="nav-tab" data-tab="dictionary">
+                  <span>言葉図鑑</span>
+                  <span id="header-checked-badge" class="nav-badge">0/959</span>
+                </button>
+                <button type="button" class="nav-tab" data-tab="quiz">
+                  <span>四択問答</span>
+                </button>
+                <button type="button" class="nav-tab" data-tab="manage">
+                  <span>語彙追加</span>
+                </button>
+              </nav>
+            </div>
+          </header>
+
+          <main class="main-container">
         <!-- ==================== ホーム画面 ==================== -->
         <section id="tab-home" class="page-section home-page" aria-label="ホーム画面"></section>
 
@@ -373,18 +389,21 @@
         </section>
       </main>
 
-      <!-- ==================== 奥付（出典・ライセンス表記） ==================== -->
-      <footer class="app-footer">
-        <div class="footer-inner">
-          <span>方言手帖｜全国四十七都道府県・県内地区別 ことば変換・図鑑</span>
-          <span>
-            語彙の一部：
-            <a href="https://ja.wiktionary.org/" target="_blank" rel="noopener noreferrer">Wiktionary 日本語版</a>
-            （<a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ja" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>）
-            ／ 地図：国土交通省「国土数値情報」（<a href="https://github.com/smartnews-smri/japan-topography" target="_blank" rel="noopener noreferrer">smartnews-smri/japan-topography</a>, MIT）
-          </span>
+          <!-- ==================== 奥付（出典・ライセンス表記） ==================== -->
+          <footer class="app-footer">
+            <div id="notebook-footer-folio" class="notebook-footer-folio">— 01 —</div>
+            <div class="footer-inner">
+              <span>方言手帖｜全国四十七都道府県・県内地区別 ことば変換・図鑑</span>
+              <span>
+                語彙の一部：
+                <a href="https://ja.wiktionary.org/" target="_blank" rel="noopener noreferrer">Wiktionary 日本語版</a>
+                （<a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ja" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>）
+                ／ 地図：国土交通省「国土数値情報」（<a href="https://github.com/smartnews-smri/japan-topography" target="_blank" rel="noopener noreferrer">smartnews-smri/japan-topography</a>, MIT）
+              </span>
+            </div>
+          </footer>
         </div>
-      </footer>
+      </div>
     </div>
 
     <!-- 全画面共通：言葉の詳しい解説ポップアップ（モーダル） -->

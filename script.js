@@ -462,6 +462,25 @@ function buildHomeAtlasSvgMarkup() {
   `;
 }
 
+const NOTEBOOK_FOLIO_MAP = {
+  home: { num: "01", label: "目次" },
+  translate: { num: "02", label: "方言変換" },
+  checker: { num: "03", label: "方言判定" },
+  map: { num: "04", label: "日本地図" },
+  dictionary: { num: "05", label: "言葉図鑑" },
+  quiz: { num: "06", label: "四択問答" },
+  manage: { num: "07", label: "語彙追加" },
+};
+
+function formatNotebookDateStamp(date = new Date()) {
+  const days = ["SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"];
+  const y = date.getFullYear();
+  const m = String(date.getMonth() + 1).padStart(2, "0");
+  const d = String(date.getDate()).padStart(2, "0");
+  const w = days[date.getDay()] || "";
+  return `${y}.${m}.${d} ${w}`;
+}
+
 function renderHeader() {
   const allWords = getAllWords();
   const badge = document.getElementById("header-checked-badge");
@@ -471,6 +490,20 @@ function renderHeader() {
   const colophon = document.getElementById("colophon-meta-text");
   if (colophon) {
     colophon.textContent = `47都道府県・${getTotalSubAreaCount()}地区 ことば組版`;
+  }
+
+  const folio = NOTEBOOK_FOLIO_MAP[state.activeTab] || NOTEBOOK_FOLIO_MAP.home;
+  const dateStampEl = document.getElementById("notebook-date-stamp");
+  if (dateStampEl) {
+    dateStampEl.textContent = formatNotebookDateStamp();
+  }
+  const folioLabelEl = document.getElementById("notebook-folio-label");
+  if (folioLabelEl) {
+    folioLabelEl.textContent = `P.${folio.num} ${folio.label}`;
+  }
+  const footerFolioEl = document.getElementById("notebook-footer-folio");
+  if (footerFolioEl) {
+    footerFolioEl.textContent = `— ${folio.num} —`;
   }
 
   document.querySelectorAll(".nav-tab").forEach((btn) => {
@@ -501,6 +534,7 @@ function renderHome() {
     {
       tab: "translate",
       num: "一",
+      pageNum: "p.02",
       title: "方言変換",
       desc: "自分の文章を好きな地域の方言に変換（自動判定・音声入力対応）",
       badge: "",
@@ -508,6 +542,7 @@ function renderHome() {
     {
       tab: "checker",
       num: "二",
+      pageNum: "p.03",
       title: "方言判定",
       desc: "聞いた言葉から使われている地域や似た表現を検索",
       badge: "",
@@ -515,6 +550,7 @@ function renderHome() {
     {
       tab: "map",
       num: "三",
+      pageNum: "p.04",
       title: "日本地図",
       desc: "地方から都道府県・地区へと拡大して方言を一覧",
       badge: "47都道府県",
@@ -522,6 +558,7 @@ function renderHome() {
     {
       tab: "dictionary",
       num: "四",
+      pageNum: "p.05",
       title: "言葉図鑑",
       desc: "地域・地区・カテゴリ・キーワードで方言を検索",
       badge: `${checkedCount}/${allWords.length}`,
@@ -529,6 +566,7 @@ function renderHome() {
     {
       tab: "quiz",
       num: "五",
+      pageNum: "p.06",
       title: "四択問答",
       desc: "意味・都道府県・方言区画を4択クイズで出題",
       badge: quizSummary ? `前回 ${quizSummary.score}/${quizSummary.total}` : "",
@@ -536,6 +574,7 @@ function renderHome() {
     {
       tab: "manage",
       num: "六",
+      pageNum: "p.07",
       title: "語彙追加",
       desc: "地元の方言の登録やCSV・外部URL連携",
       badge: "",
@@ -557,6 +596,8 @@ function renderHome() {
               ? `<span class="home-menu-row-badge">${escapeHtml(item.badge)}</span>`
               : ""
           }
+          <span class="home-menu-row-leader" aria-hidden="true"></span>
+          <span class="home-menu-row-folio">${escapeHtml(item.pageNum)}</span>
           <span class="home-menu-row-arrow" aria-hidden="true">→</span>
         </span>
       </button>
@@ -571,8 +612,8 @@ function renderHome() {
           <span class="disclosure-when-closed">今日のことば抄：${escapeHtml(pickup.word)}（${escapeHtml(pickup.prefecture)}）</span>
           <span class="disclosure-when-open">今日のことば抄を閉じる</span>
         </summary>
-        <div class="ui-disclosure-body" style="margin-top:10px;">
-          <div class="pickup-word-box is-tappable-card" data-open-word-modal="${escapeHtml(pickup.id)}">
+        <div class="ui-disclosure-body" style="margin-top:12px;">
+          <div class="pickup-word-box techo-memo-note is-tappable-card" data-open-word-modal="${escapeHtml(pickup.id)}">
             <div class="pickup-header">
               <div class="pickup-top-tags" style="margin-bottom:0;">
                 ${
@@ -614,12 +655,18 @@ function renderHome() {
     `
     : "";
 
+  const dateStamp = formatNotebookDateStamp();
   container.innerHTML = `
     <div class="home-index-shell">
       <header class="card home-intro">
-        <div class="home-intro-kicker">47都道府県・${totalSubAreas}地区 ことば目録</div>
-        <h1 class="home-intro-title">方言手帖</h1>
-        <p class="home-intro-sub">使う機能を選んで開始してください</p>
+        <div class="home-intro-head">
+          <div>
+            <div class="home-intro-kicker">EX LIBRIS ・ 47都道府県・${totalSubAreas}地区 ことば目録</div>
+            <h1 class="home-intro-title">方言手帖</h1>
+            <p class="home-intro-sub">${escapeHtml(dateStamp)} ／ 使う機能を選んで頁を開いてください</p>
+          </div>
+          <div class="home-bookplate-seal" aria-hidden="true">言</div>
+        </div>
         <div class="home-intro-meta">
           <span>収録語彙 <strong>${allWords.length}</strong> 語</span>
           <span aria-hidden="true">／</span>
@@ -630,6 +677,10 @@ function renderHome() {
       </header>
 
       <nav class="home-vertical-menu" aria-label="機能一覧">
+        <div class="home-toc-caption">
+          <span>目次</span>
+          <span class="home-toc-caption-en">TABLE OF CONTENTS</span>
+        </div>
         ${menuHtml}
       </nav>
 
